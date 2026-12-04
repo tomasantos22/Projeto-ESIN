@@ -41,6 +41,10 @@ CREATE TABLE Member (
     registration_date TEXT NOT NULL
 );
 
+-- REFERENCES User(id) estabelece a relação Member -> User
+-- ON DELETE CASCADE significa que, se um utilizador for eliminado,
+-- o respetivo registo de membro também é eliminado automaticamente.
+
 CREATE TABLE Trainer (
     id             INTEGER PRIMARY KEY REFERENCES User(id) ON DELETE CASCADE,
     specialization TEXT NOT NULL,
@@ -154,6 +158,7 @@ CREATE TABLE Session_Equipment (
 
 -- =====================================================================
 -- TRIGGERS: constraints from the model that a CHECK cannot express.
+
 -- Cancelled sessions/consultations do not count as overlapping.
 -- Two time slots overlap when: A.start < B.end AND A.end > B.start
 -- (so 10:00-11:00 followed by 11:00-12:00 is allowed).
