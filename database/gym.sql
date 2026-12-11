@@ -140,14 +140,29 @@ CREATE TABLE Equipment (
 );
 
 CREATE TABLE Review (
-    review_id     INTEGER PRIMARY KEY,
-    comment       TEXT,
-    date          TEXT NOT NULL,
-    rating        INTEGER NOT NULL,
-    member        INTEGER NOT NULL REFERENCES Member(id) ON DELETE CASCADE,
-    fitness_class INTEGER NOT NULL REFERENCES Fitness_Class(class_id) ON DELETE CASCADE,
+    review_id       INTEGER PRIMARY KEY,
+    comment         TEXT,
+    date            TEXT NOT NULL,
+    rating          INTEGER NOT NULL,
+    member          INTEGER NOT NULL REFERENCES Member(id) ON DELETE CASCADE,
+
+    fitness_class   INTEGER REFERENCES Fitness_Class(class_id) ON DELETE CASCADE,
+    personal_session INTEGER REFERENCES Personal_Training_Session(personal_session_id) ON DELETE CASCADE,
+    consultation    INTEGER REFERENCES Nutrition_Consultation(consultation_id) ON DELETE CASCADE,
+
     CHECK (rating >= 1 AND rating <= 5),
-    UNIQUE (member, fitness_class)
+
+    -- A review só pode pertencer a um serviço
+    CHECK (
+        (fitness_class IS NOT NULL) +
+        (personal_session IS NOT NULL) +
+        (consultation IS NOT NULL) = 1
+    ),
+
+    -- Um membro só pode avaliar cada serviço uma vez
+    UNIQUE (member, fitness_class),
+    UNIQUE (member, personal_session),
+    UNIQUE (member, consultation)
 );
 
 CREATE TABLE Session_Equipment (
@@ -155,141 +170,6 @@ CREATE TABLE Session_Equipment (
     equipment                 INTEGER REFERENCES Equipment(equipment_id) ON DELETE CASCADE,
     PRIMARY KEY (personal_training_session, equipment)
 );
-
--- =====================================================================
--- TRIGGERS: constraints from the model that a CHECK cannot express.
-
--- Cancelled sessions/consultations do not count as overlapping.
--- Two time slots overlap when: A.start < B.end AND A.end > B.start
--- (so 10:00-11:00 followed by 11:00-12:00 is allowed).
--- =====================================================================
-
--- 1) Active enrollments for a session must be <= its capacity -------------
-CREATE TRIGGER enrollment_capacity_insert
-BEFORE INSERT ON Class_Enrollment
-FOR EACH ROW
-WHEN NEW.status = 'Active'
- AND (SELECT COUNT(*) FROM Class_Enrollment
-      WHERE class_session = NEW.class_session AND status = 'Active')
-     >= (SELECT capacity FROM Class_Session WHERE session_id = NEW.class_session)
-BEGIN
-    SELECT RAISE(ABORT, 'This session is full.');
-END;
-
-CREATE TRIGGER enrollment_capacity_update
-BEFORE UPDATE OF status, class_session ON Class_Enrollment
-FOR EACH ROW
-WHEN NEW.status = 'Active'
- AND (SELECT COUNT(*) FROM Class_Enrollment
-      WHERE class_session = NEW.class_session AND status = 'Active'
-        AND NOT (member = OLD.member AND class_session = OLD.class_session))
-     >= (SELECT capacity FROM Class_Session WHERE session_id = NEW.class_session)
-BEGIN
-    SELECT RAISE(ABORT, 'This session is full.');
-END;
-
--- 2) Personal training: no overlap for the same member or trainer,
---    and no overlap with the member's nutrition consultations ------------
-CREATE TRIGGER pt_no_overlap_insert
-BEFORE INSERT ON Personal_Training_Session
-FOR EACH ROW
-WHEN NEW.status <> 'Cancelled'
- AND (EXISTS (SELECT 1 FROM Personal_Training_Session p
-              WHERE p.status <> 'Cancelled'
-                AND p.date = NEW.date
-                AND (p.member = NEW.member OR p.trainer = NEW.trainer)
-                AND NEW.start_time < p.end_time AND NEW.end_time > p.start_time)
-   OR EXISTS (SELECT 1 FROM Nutrition_Consultation c
-              WHERE c.status <> 'Cancelled'
-                AND c.date = NEW.date
-                AND c.member = NEW.member
-                AND NEW.start_time < c.end_time AND NEW.end_time > c.start_time))
-BEGIN
-    SELECT RAISE(ABORT, 'This personal training session overlaps another booking.');
-END;
-
-CREATE TRIGGER pt_no_overlap_update
-BEFORE UPDATE OF date, start_time, end_time, status, member, trainer ON Personal_Training_Session
-FOR EACH ROW
-WHEN NEW.status <> 'Cancelled'
- AND (EXISTS (SELECT 1 FROM Personal_Training_Session p
-              WHERE p.personal_session_id <> NEW.personal_session_id
-                AND p.status <> 'Cancelled'
-                AND p.date = NEW.date
-                AND (p.member = NEW.member OR p.trainer = NEW.trainer)
-                AND NEW.start_time < p.end_time AND NEW.end_time > p.start_time)
-   OR EXISTS (SELECT 1 FROM Nutrition_Consultation c
-              WHERE c.status <> 'Cancelled'
-                AND c.date = NEW.date
-                AND c.member = NEW.member
-                AND NEW.start_time < c.end_time AND NEW.end_time > c.start_time))
-BEGIN
-    SELECT RAISE(ABORT, 'This personal training session overlaps another booking.');
-END;
-
--- 3) Nutrition consultations: no overlap for the same member or
---    nutritionist, and no overlap with the member's PT sessions ----------
-CREATE TRIGGER consultation_no_overlap_insert
-BEFORE INSERT ON Nutrition_Consultation
-FOR EACH ROW
-WHEN NEW.status <> 'Cancelled'
- AND (EXISTS (SELECT 1 FROM Nutrition_Consultation c
-              WHERE c.status <> 'Cancelled'
-                AND c.date = NEW.date
-                AND (c.member = NEW.member OR c.nutritionist = NEW.nutritionist)
-                AND NEW.start_time < c.end_time AND NEW.end_time > c.start_time)
-   OR EXISTS (SELECT 1 FROM Personal_Training_Session p
-              WHERE p.status <> 'Cancelled'
-                AND p.date = NEW.date
-                AND p.member = NEW.member
-                AND NEW.start_time < p.end_time AND NEW.end_time > p.start_time))
-BEGIN
-    SELECT RAISE(ABORT, 'This consultation overlaps another booking.');
-END;
-
-CREATE TRIGGER consultation_no_overlap_update
-BEFORE UPDATE OF date, start_time, end_time, status, member, nutritionist ON Nutrition_Consultation
-FOR EACH ROW
-WHEN NEW.status <> 'Cancelled'
- AND (EXISTS (SELECT 1 FROM Nutrition_Consultation c
-              WHERE c.consultation_id <> NEW.consultation_id
-                AND c.status <> 'Cancelled'
-                AND c.date = NEW.date
-                AND (c.member = NEW.member OR c.nutritionist = NEW.nutritionist)
-                AND NEW.start_time < c.end_time AND NEW.end_time > c.start_time)
-   OR EXISTS (SELECT 1 FROM Personal_Training_Session p
-              WHERE p.status <> 'Cancelled'
-                AND p.date = NEW.date
-                AND p.member = NEW.member
-                AND NEW.start_time < p.end_time AND NEW.end_time > p.start_time))
-BEGIN
-    SELECT RAISE(ABORT, 'This consultation overlaps another booking.');
-END;
-
--- 4) A member can only review a class after being enrolled in one of its sessions
-CREATE TRIGGER review_requires_enrollment_insert
-BEFORE INSERT ON Review
-FOR EACH ROW
-WHEN NOT EXISTS (SELECT 1 FROM Class_Enrollment e
-                 JOIN Class_Session s ON s.session_id = e.class_session
-                 WHERE e.member = NEW.member
-                   AND e.status = 'Active'
-                   AND s.fitness_class = NEW.fitness_class)
-BEGIN
-    SELECT RAISE(ABORT, 'You can only review a class you have been enrolled in.');
-END;
-
-CREATE TRIGGER review_requires_enrollment_update
-BEFORE UPDATE OF member, fitness_class ON Review
-FOR EACH ROW
-WHEN NOT EXISTS (SELECT 1 FROM Class_Enrollment e
-                 JOIN Class_Session s ON s.session_id = e.class_session
-                 WHERE e.member = NEW.member
-                   AND e.status = 'Active'
-                   AND s.fitness_class = NEW.fitness_class)
-BEGIN
-    SELECT RAISE(ABORT, 'You can only review a class you have been enrolled in.');
-END;
 
 -- =====================================================================
 -- SAMPLE DATA
@@ -372,12 +252,23 @@ INSERT INTO Class_Enrollment (member, class_session, enrollment_date, status) VA
 (11, 7, '2026-12-02', 'Active'),
 (7,  8, '2026-12-03', 'Active');
 
-INSERT INTO Review (review_id, comment, date, rating, member, fitness_class) VALUES
-(1, 'Great way to start the day, very calm atmosphere.', '2026-11-20', 5, 7,  1),
-(2, 'Good class, but the room was a bit crowded.',       '2026-11-21', 4, 8,  1),
-(3, 'Exhausting but worth it!',                          '2026-11-25', 5, 9,  2),
-(4, NULL,                                                '2026-11-26', 3, 7,  2),
-(5, 'Helped a lot with my back pain.',                   '2026-11-28', 4, 10, 4);
+INSERT INTO Review (review_id, comment, date, rating, member, fitness_class, personal_session, consultation) VALUES
+(1, 'Great way to start the day, very calm atmosphere.', '2026-11-20', 5, 7,  1, NULL, NULL),
+(2, 'Good class, but the room was a bit crowded.',       '2026-11-21', 4, 8,  1, NULL, NULL),
+(3, 'Exhausting but worth it!',                          '2026-11-25', 5, 9,  2, NULL, NULL),
+(4, NULL,                                                '2026-11-26', 3, 7,  2, NULL, NULL),
+(5, 'Helped a lot with my back pain.',                   '2026-11-28', 4, 10, 4, NULL, NULL),
+
+INSERT INTO Review
+(review_id, comment, date, rating, member, fitness_class, personal_session, consultation) VALUES
+(1, 'Great way to start the day, very calm atmosphere.','2026-11-20', 5, 7, 1, NULL, NULL),
+(2, 'Good class, but the room was a bit crowded.','2026-11-21', 4, 8, 1, NULL, NULL),
+(3, 'Exhausting but worth it!','2026-11-25', 5, 9, 2, NULL, NULL),
+(4, NULL, '2026-11-26', 3, 7, 2, NULL, NULL),
+(5, 'Helped a lot with my back pain.','2026-11-28', 4, 10, 4, NULL, NULL),
+(6, 'Excellent training session. The trainer was very helpful.','2026-11-19', 5, 7, NULL, 1, NULL),
+(7, 'Great workout. The trainer helped me improve my technique.','2026-11-27', 5, 8, NULL, 2, NULL),
+(8, 'I learned a lot about nutrition and meal planning.','2026-11-20', 5, 7, NULL, NULL, 1);
 
 INSERT INTO Equipment (equipment_id, name, type, availability) VALUES
 (1, 'Treadmill',            'Cardio',       'Available'),
