@@ -1,35 +1,43 @@
 <?php
 declare(strict_types=1);
 
-// Include required files
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/csrf.php';
 
+// Criar variáveis para armazenar erros e valores do formulário de registo
 $errors = [];
 
 $name = '';
 $email = '';
 $phone = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi submetido através do método POST
 
-    // Validate CSRF token
+    // Valida o token  CSRF
     verifyCsrf();
 
-    // Get form data
-    $name = trim($_POST['name'] ?? '');
-    $email = strtolower(trim($_POST['email'] ?? ''));
-    $phone = trim($_POST['phone'] ?? '');
-
+    // Recolher os dados introduzidos no formulário
+    $name = $_POST['name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $phone = $_POST['phone'] ?? '';
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
-    // Validate name
+    // Verificar se os dados recebidos são strings
+    $name = is_string($name) ? trim($name) : ''; // trim() remove espaços em branco no início e no fim da string
+    $email = is_string($email) ? strtolower(trim($email)) : ''; // Converte o email para minúsculas
+    $phone = is_string($phone) ? trim($phone) : '';
+    $password = is_string($password) ? $password : '';
+    $confirmPassword = is_string($confirmPassword) ? $confirmPassword : '';
+
+    // Verifica se o nome está vazio ou se excede 100 caracteres
+    // || operador lógico "ou"
     if ($name === '' || strlen($name) > 100) {
         $errors[] = 'Please enter a valid name.';
     }
 
-    // Validate email
+    // Verifica se o email tem um formato reconhecido como válido e se não excede 254 caracteres
+    // filter_var() é uma função que valida e filtra dados e FILTER_VALIDATE_EMAIL é uma constante predefinida do php
     if (
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         strlen($email) > 254
@@ -37,12 +45,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please enter a valid email address.';
     }
 
-    // Validate phone
+    // Verifica se o número de telefone não excede 30 caracteres
     if (strlen($phone) > 30) {
         $errors[] = 'Phone number is too long.';
     }
 
-    // Validate password
+    // Verifica se a palavra-passe tem pelo menos 8 caracteres
     if (strlen($password) < 8) {
         $errors[] = 'Password must have at least 8 characters.';
     }
@@ -51,52 +59,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Passwords do not match.';
     }
 
-    // Register user if there are no validation errors
+    // Verificar se existem erros antes de registar o utilizador na base de dados
     if (empty($errors)) {
 
         $db = getDatabaseConnection();
 
         try {
 
-            // Check if email already exists
+            // Verifica se o email já está registado na base de dados
             $stmt = $db->prepare(
-                'SELECT id FROM User WHERE email = ?'
+                'SELECT id FROM User WHERE email = ?' // Espaço reservado (placeholder) para o email do utilizador que está a tentar registar-se ($email)
             );
 
             $stmt->execute([$email]);
 
-            if ($stmt->fetch()) {
+            if ($stmt->fetch()) { // Se encontrar um utilizador com aquele email, devolve os dados da linha, se não encontrar nenhum, devolve false
 
                 $errors[] = 'This email is already registered.';
 
             } else {
 
-                // Hash password
-                $passwordHash = password_hash(
+                // Transformar a palavra-passe do utilizador num hash seguro antes de guardar na base de dados
+                $passwordHash = password_hash( // password_hash() é uma função predifinida do php que cria um hash seguro da palavra-passe
                     $password,
-                    PASSWORD_DEFAULT
+                    PASSWORD_DEFAULT // PASSWORD_DEFAULT é uma constante predefinida do php que indica o algoritmo de hashing a ser usado (atualmente bcrypt)
                 );
 
-                // Start transaction
+                // Começar uma transação que é um conjunto de operações que devem ser tratadas como uma única unidade na base de dados
                 $db->beginTransaction();
 
-                // Insert user
+                // Guardar os dados do utilizador na tabela User
                 $stmt = $db->prepare(
                     'INSERT INTO User (name, phone, email, password_hash)
-                     VALUES (?, ?, ?, ?)'
+                     VALUES (?, ?, ?, ?)' // Espaços reservados (placeholders) para os dados do utilizador que está a tentar registar-se ($name, $phone, $email, $passwordHash)
                 );
 
                 $stmt->execute([
                     $name,
-                    $phone !== '' ? $phone : null,
+                    $phone !== '' ? $phone : null, // Se o número de telefone estiver vazio, guarda null na base de dados
                     $email,
                     $passwordHash
                 ]);
 
-                // Get new user ID
+                // Obter o ID do utilizador recém-criado
                 $userId = (int) $db->lastInsertId();
 
-                // Create Member profile
+                // Guardar o ID do utilizador na tabela Member com a data de registo
                 $stmt = $db->prepare(
                     'INSERT INTO Member (id, registration_date)
                      VALUES (?, ?)'
@@ -107,10 +115,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     date('Y-m-d')
                 ]);
 
-                // Confirm transaction
+                // Commit - confirma a transação para guardar as alterações na base de dados
                 $db->commit();
 
-                // Success message
+                // Redirecionar o utilizador para a página de login com uma mensagem de sucesso
                 addMessage(
                     'success',
                     'Registration successful! You can now log in.'
@@ -121,12 +129,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } catch (PDOException $e) {
 
-            // Undo changes if something goes wrong
+            // Se ocorrer um erro durante a transação, desfaz todas as alterações feitas na base de dados
             if ($db->inTransaction()) {
                 $db->rollBack();
             }
 
-            // Save error in server log
+            // Registar o erro no log do servidor para análise posterior
             error_log($e->getMessage());
 
             $errors[] = 'Registration could not be completed. Please try again.';
@@ -135,49 +143,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
+<?php
+$pageTitle = 'Register - Gym Management';
+require_once __DIR__ . '/templates/header.php';
+?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<h1>Register</h1>
 
-    <title>Register | Gym Management</title>
+<?php if (!empty($errors)): ?>
+    <?php foreach ($errors as $error): ?>
+        <p class="error">
+            <?= e($error) ?>
+        </p>
+    <?php endforeach; ?>
+<?php endif; ?>
 
-    <link rel="stylesheet" href="/css/style.css">
-</head>
+<form method="POST" action="/register.php">
+    <?php csrfField(); ?>
 
-<body>
-
-<main class="auth-container">
-
-    <h1>Create an Account</h1>
-
-    <p>Join our gym community!</p>
-
-    <!-- Display errors -->
-    <?php if (!empty($errors)): ?>
-
-        <div class="error">
-
-            <?php foreach ($errors as $error): ?>
-
-                <p><?= e($error) ?></p>
-
-            <?php endforeach; ?>
-
-        </div>
-
-    <?php endif; ?>
-
-
-    <!-- Registration form -->
-    <form method="POST" action="/register.php">
-
-        <?php csrfField(); ?>
-
-        <label for="name">Full Name</label>
-
+    <div>
+        <label for="name">Name</label>
         <input
             type="text"
             id="name"
@@ -186,10 +171,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             maxlength="100"
             required
         >
+    </div>
 
-
+    <div>
         <label for="email">Email</label>
-
         <input
             type="email"
             id="email"
@@ -198,10 +183,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             maxlength="254"
             required
         >
+    </div>
 
-
-        <label for="phone">Phone Number</label>
-
+    <div>
+        <label for="phone">Phone</label>
         <input
             type="tel"
             id="phone"
@@ -209,10 +194,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             value="<?= e($phone) ?>"
             maxlength="30"
         >
+    </div>
 
-
+    <div>
         <label for="password">Password</label>
-
         <input
             type="password"
             id="password"
@@ -220,10 +205,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             minlength="8"
             required
         >
+    </div>
 
-
+    <div>
         <label for="confirm_password">Confirm Password</label>
-
         <input
             type="password"
             id="confirm_password"
@@ -231,21 +216,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             minlength="8"
             required
         >
+    </div>
 
+    <button type="submit">Register</button>
+</form>
 
-        <button type="submit">
-            Register
-        </button>
+<p>
+    Already have an account?
+    <a href="/login.php">Login here</a>
+</p>
 
-    </form>
-
-
-    <p>
-        Already have an account?
-        <a href="/login.php">Log in</a>
-    </p>
-
-</main>
-
-</body>
-</html>
+<?php require_once __DIR__ . '/templates/footer.php'; ?>

@@ -72,8 +72,8 @@ CREATE TABLE Fitness_Class (
 );
 
 CREATE TABLE Trainer_Assignment (
-    trainer       INTEGER REFERENCES Trainer(id) ON DELETE CASCADE,
-    fitness_class INTEGER REFERENCES Fitness_Class(class_id) ON DELETE CASCADE,
+    trainer       INTEGER NOT NULL REFERENCES Trainer(id) ON DELETE CASCADE,
+    fitness_class INTEGER NOT NULL REFERENCES Fitness_Class(class_id) ON DELETE CASCADE,
     start_date    TEXT NOT NULL,
     administrator INTEGER NOT NULL REFERENCES Administrator(id),
     PRIMARY KEY (trainer, fitness_class)
@@ -93,12 +93,12 @@ CREATE TABLE Class_Session (
 );
 
 CREATE TABLE Class_Enrollment (
-    member          INTEGER REFERENCES Member(id) ON DELETE CASCADE,
-    class_session   INTEGER REFERENCES Class_Session(session_id) ON DELETE CASCADE,
+    member          INTEGER NOT NULL REFERENCES Member(id) ON DELETE CASCADE,
+    class_session   INTEGER NOT NULL REFERENCES Class_Session(session_id) ON DELETE CASCADE,
     enrollment_date TEXT NOT NULL,
     status          TEXT NOT NULL,
     PRIMARY KEY (member, class_session),
-    CHECK (status IN ('Active', 'Cancelled'))
+    CHECK (status IN ('Active', 'Cancelled', 'Completed'))
 );
 
 -- ---------------------------------------------------------------------
@@ -111,7 +111,7 @@ CREATE TABLE Personal_Training_Session (
     end_time            TEXT NOT NULL,
     status              TEXT NOT NULL,
     member              INTEGER NOT NULL REFERENCES Member(id) ON DELETE CASCADE,
-    trainer             INTEGER NOT NULL REFERENCES Trainer(id) ON DELETE CASCADE,
+    trainer             INTEGER NOT NULL REFERENCES Trainer(id),
     CHECK (end_time > start_time),
     CHECK (status IN ('Scheduled', 'Completed', 'Cancelled'))
 );
@@ -123,7 +123,7 @@ CREATE TABLE Nutrition_Consultation (
     end_time        TEXT NOT NULL,
     status          TEXT NOT NULL,
     member          INTEGER NOT NULL REFERENCES Member(id) ON DELETE CASCADE,
-    nutritionist    INTEGER NOT NULL REFERENCES Nutritionist(id) ON DELETE CASCADE,
+    nutritionist    INTEGER NOT NULL REFERENCES Nutritionist(id),
     CHECK (end_time > start_time),
     CHECK (status IN ('Scheduled', 'Completed', 'Cancelled'))
 );
@@ -166,8 +166,8 @@ CREATE TABLE Review (
 );
 
 CREATE TABLE Session_Equipment (
-    personal_training_session INTEGER REFERENCES Personal_Training_Session(personal_session_id) ON DELETE CASCADE,
-    equipment                 INTEGER REFERENCES Equipment(equipment_id) ON DELETE CASCADE,
+    personal_training_session INTEGER NOT NULL REFERENCES Personal_Training_Session(personal_session_id) ON DELETE CASCADE,
+    equipment                 INTEGER NOT NULL REFERENCES Equipment(equipment_id) ON DELETE CASCADE,
     PRIMARY KEY (personal_training_session, equipment)
 );
 
@@ -228,22 +228,24 @@ INSERT INTO Trainer_Assignment (trainer, fitness_class, start_date, administrato
 
 INSERT INTO Class_Session (session_id, date, start_time, end_time, capacity, status, fitness_class) VALUES
 (1, '2026-11-20', '09:00', '10:00', 15, 'Completed', 1),
-(2, '2026-12-10', '09:00', '10:00', 15, 'Scheduled', 1),
+(2, '2027-02-11', '09:00', '10:00', 15, 'Scheduled', 1),
 (3, '2026-11-25', '18:00', '18:45', 12, 'Completed', 2),
-(4, '2026-12-09', '18:00', '18:45',  2, 'Scheduled', 2),
-(5, '2026-12-11', '19:00', '20:00', 20, 'Scheduled', 3),
+(4, '2027-02-12', '18:00', '18:45',  2, 'Scheduled', 2),
+(5, '2027-02-13', '19:00', '20:00', 20, 'Scheduled', 3),
 (6, '2026-11-27', '10:00', '11:00', 10, 'Completed', 4),
-(7, '2026-12-12', '10:00', '11:00', 10, 'Scheduled', 4),
-(8, '2026-12-15', '17:00', '18:00',  8, 'Scheduled', 5),
+(7, '2027-02-12', '10:00', '11:00', 10, 'Scheduled', 4),
+(8, '2027-02-15', '17:00', '18:00',  8, 'Scheduled', 5),
 (9, '2026-12-05', '19:00', '20:00', 20, 'Cancelled', 3);
 
 -- Session 4 has capacity 2 and ends up full (useful to test the capacity rule)
 INSERT INTO Class_Enrollment (member, class_session, enrollment_date, status) VALUES
-(7,  1, '2026-11-15', 'Active'),
-(8,  1, '2026-11-16', 'Active'),
-(9,  3, '2026-11-20', 'Active'),
-(7,  3, '2026-11-21', 'Active'),
-(10, 6, '2026-11-22', 'Active'),
+(7,  1, '2026-11-15', 'Completed'),
+(8,  1, '2026-11-16', 'Completed'),
+(9,  3, '2026-11-20', 'Completed'),
+(10, 3, '2026-11-21', 'Completed'),
+(7,  3, '2026-11-21', 'Completed'),
+(8,  3, '2026-11-22', 'Completed'),
+(10, 6, '2026-11-22', 'Completed'),
 (11, 6, '2026-11-22', 'Cancelled'),
 (8,  4, '2026-12-01', 'Active'),
 (9,  4, '2026-12-02', 'Active'),
@@ -252,28 +254,10 @@ INSERT INTO Class_Enrollment (member, class_session, enrollment_date, status) VA
 (11, 7, '2026-12-02', 'Active'),
 (7,  8, '2026-12-03', 'Active');
 
-INSERT INTO Review (review_id, comment, date, rating, member, fitness_class, personal_session, consultation) VALUES
-(1, 'Great way to start the day, very calm atmosphere.', '2026-11-20', 5, 7,  1, NULL, NULL),
-(2, 'Good class, but the room was a bit crowded.',       '2026-11-21', 4, 8,  1, NULL, NULL),
-(3, 'Exhausting but worth it!',                          '2026-11-25', 5, 9,  2, NULL, NULL),
-(4, NULL,                                                '2026-11-26', 3, 7,  2, NULL, NULL),
-(5, 'Helped a lot with my back pain.',                   '2026-11-28', 4, 10, 4, NULL, NULL),
-
-INSERT INTO Review
-(review_id, comment, date, rating, member, fitness_class, personal_session, consultation) VALUES
-(1, 'Great way to start the day, very calm atmosphere.','2026-11-20', 5, 7, 1, NULL, NULL),
-(2, 'Good class, but the room was a bit crowded.','2026-11-21', 4, 8, 1, NULL, NULL),
-(3, 'Exhausting but worth it!','2026-11-25', 5, 9, 2, NULL, NULL),
-(4, NULL, '2026-11-26', 3, 7, 2, NULL, NULL),
-(5, 'Helped a lot with my back pain.','2026-11-28', 4, 10, 4, NULL, NULL),
-(6, 'Excellent training session. The trainer was very helpful.','2026-11-19', 5, 7, NULL, 1, NULL),
-(7, 'Great workout. The trainer helped me improve my technique.','2026-11-27', 5, 8, NULL, 2, NULL),
-(8, 'I learned a lot about nutrition and meal planning.','2026-11-20', 5, 7, NULL, NULL, 1);
-
 INSERT INTO Equipment (equipment_id, name, type, availability) VALUES
 (1, 'Treadmill',            'Cardio',       'Available'),
 (2, 'Rowing Machine',       'Cardio',       'Available'),
-(3, 'Bench Press',          'Strength',     'In use'),
+(3, 'Bench Press',          'Strength',     'Available'),
 (4, 'Dumbbell Set 2-30 kg', 'Free Weights', 'Available'),
 (5, 'Kettlebell Set',       'Free Weights', 'Available'),
 (6, 'Spin Bike',            'Cardio',       'Maintenance'),
@@ -283,16 +267,16 @@ INSERT INTO Equipment (equipment_id, name, type, availability) VALUES
 INSERT INTO Personal_Training_Session (personal_session_id, date, start_time, end_time, status, member, trainer) VALUES
 (1, '2026-11-18', '10:00', '11:00', 'Completed', 7,  2),
 (2, '2026-11-26', '15:00', '16:00', 'Completed', 8,  4),
-(3, '2026-12-08', '10:00', '11:00', 'Scheduled', 7,  2),
-(4, '2026-12-08', '11:00', '12:00', 'Scheduled', 9,  2),
-(5, '2026-12-10', '17:00', '18:00', 'Scheduled', 10, 3),
+(3, '2027-02-09', '10:00', '11:00', 'Scheduled', 7,  2),
+(4, '2027-02-08', '11:00', '12:00', 'Scheduled', 9,  2),
+(5, '2027-02-10', '17:00', '18:00', 'Scheduled', 10, 3),
 (6, '2026-12-04', '09:00', '10:00', 'Cancelled', 11, 4);
 
 INSERT INTO Nutrition_Consultation (consultation_id, date, start_time, end_time, status, member, nutritionist) VALUES
 (1, '2026-11-19', '14:00', '14:45', 'Completed', 7,  5),
-(2, '2026-12-08', '11:00', '11:45', 'Scheduled', 7,  5),
-(3, '2026-12-09', '16:00', '16:45', 'Scheduled', 8,  6),
-(4, '2026-12-11', '09:30', '10:15', 'Scheduled', 12, 6);
+(2, '2027-02-08', '11:00', '11:45', 'Scheduled', 7,  5),
+(3, '2027-02-09', '16:00', '16:45', 'Scheduled', 8,  6),
+(4, '2027-02-11', '10:30', '11:15', 'Scheduled', 12, 6);
 
 INSERT INTO Session_Equipment (personal_training_session, equipment) VALUES
 (1, 3), (1, 4),
@@ -300,3 +284,11 @@ INSERT INTO Session_Equipment (personal_training_session, equipment) VALUES
 (3, 7), (3, 4),
 (4, 5),
 (5, 2);
+
+INSERT INTO Review
+(review_id, comment, date, rating, member, fitness_class, personal_session, consultation) VALUES
+(1, 'Great way to start the day, very calm atmosphere.','2026-11-20', 5, 7, 1, NULL, NULL),
+(2, 'Good class, but the room was a bit crowded.','2026-11-21', 4, 8, 1, NULL, NULL),
+(3, 'Exhausting but worth it!','2026-11-25', 5, 9, 2, NULL, NULL),
+(4, NULL, '2026-11-26', 3, 7, 2, NULL, NULL),
+(5, 'Helped a lot with my back pain.','2026-11-28', 4, 10, 4, NULL, NULL);

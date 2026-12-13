@@ -1,14 +1,14 @@
-
 <?php
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/csrf.php';
 
+// Criar variáveis para armazenar erros e valores do formulário de login
 $error = '';
 $email = '';
 
-// If the user is already logged in, redirect according to their role.
+// Verifica se o utilizador já tem sessão iniciada e redireciona para o dashboard(painel visual) correspondente
 if (isLoggedIn()) {
     if (currentUserHasRole('admin')) {
         redirect('/admin/dashboard.php');
@@ -18,28 +18,29 @@ if (isLoggedIn()) {
         redirect('/nutritionist/dashboard.php');
     } elseif (currentUserHasRole('member')) {
         redirect('/member/dashboard.php');
-    } else {
+    } else { // Se o utilizador não tiver um papel atribuído, termina a sessão
         logoutUser();
     }
 }
 
+// Verifica se o formulário do login foi submetido através do método POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    verifyCsrf();
+    verifyCsrf(); // Verifica se o token CSRF enviado pelo formulário é válido
 
-    $email = strtolower(trim($_POST['email'] ?? ''));
-    $password = $_POST['password'] ?? '';
+    $email = strtolower(trim($_POST['email'] ?? '')); // Recolher o email introduzido no formulário
+    $password = $_POST['password'] ?? ''; // Recolher a palavra-passe introduzida no formulário
 
     if (
-        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-        !is_string($password) ||
-        $password === ''
+        !filter_var($email, FILTER_VALIDATE_EMAIL) || // Verifica se o email tem um formato válido
+        !is_string($password) || // Verifica se a palavra-passe é uma string
+        $password === '' // Verifica se a palavra-passe está vazia
     ) {
         $error = 'Invalid email or password.';
     } else {
-        $userId = checkCredentials($email, $password);
+        $userId = checkCredentials($email, $password); // Verifica se as credenciais do utilizador são válidas (estão na base de dados) e retorna o ID do utilizador se forem válidas, caso contrário retorna null
 
-        if ($userId !== null) {
-            loginUser($userId);
+        if ($userId !== null) { //Verifica se o ID do utilizador não é nulo, ou seja, se as credenciais são válidas
+            loginUser($userId); // Inicia a sessão do utilizador autenticado, utilizando o seu ID
 
             if (currentUserHasRole('admin')) {
                 redirect('/admin/dashboard.php');
@@ -50,67 +51,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (currentUserHasRole('member')) {
                 redirect('/member/dashboard.php');
             } else {
-                logoutUser();
+                logoutUser(); 
                 $error = 'Your account has no assigned role.';
             }
-        } else {
+        } else { // Se as credenciais forem inválidas
             $error = 'Invalid email or password.';
         }
     }
 }
-?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Gym Management</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+$pageTitle = 'Login - Gym Management';
+require_once __DIR__ . '/templates/header.php';
 
-    <main>
-        <h1>Login</h1>
+foreach (takeMessages() as $message): ?>
+    <p class="<?= e($message['type']) ?>">
+        <?= e($message['text']) ?>
+    </p>
+<?php endforeach; ?>
 
-        <?php if ($error !== ''): ?>
-            <p class="error">
-                <?= e($error) ?>
-            </p>
-        <?php endif; ?>
+<h1>Login</h1>
 
-        <form method="POST" action="/login.php">
-            <?php csrfField() ?>
+<?php if ($error !== ''): ?>
+    <p class="error">
+        <?= e($error) ?>
+    </p>
+<?php endif; ?>
 
-            <div>
-                <label for="email">Email</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="<?= e($email) ?>"
-                    required
-                >
-            </div>
+<form method="POST" action="/login.php">
+    <?php csrfField(); ?>
 
-            <div>
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
-                >
-            </div>
+    <div>
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            value="<?= e($email) ?>"
+            required
+        >
+    </div>
 
-            <button type="submit">Login</button>
-        </form>
+    <div>
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+        >
+    </div>
 
-        <p>
-            Don't have an account?
-            <a href="/register.php">Register here</a>
-        </p>
-    </main>
+    <button type="submit">Login</button>
+</form>
 
-</body>
-</html>
+<p>
+    Don't have an account?
+    <a href="/register.php">Register here</a>
+</p>
+
+<?php require_once __DIR__ . '/templates/footer.php'; ?>
