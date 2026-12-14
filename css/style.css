@@ -1,0 +1,213 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #263238;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. BARRA DE NAVEGAÇÃO
+========================================= */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 8%;
+    background-color: #172b4d;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #38d39f;
+}
+
+/* Formulário de logout na navegação */
+nav form {
+    margin: 0 0 0 auto;
+}
+
+nav button {
+    background-color: #38a879;
+    padding: 9px 18px;
+}
+
+nav button:hover {
+    background-color: #2b8963;
+}
+
+/* =========================================
+   3. CONTEÚDO PRINCIPAL
+========================================= */
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    min-height: 70vh;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #172b4d;
+    font-size: 30px;
+}
+
+h2, h3 {
+    color: #172b4d;
+}
+
+/* =========================================
+   4. FORMULÁRIOS
+========================================= */
+
+main form {
+    max-width: 500px;
+}
+
+main form div {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #344563;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #38a879;
+    box-shadow: 0 0 0 3px rgba(56, 168, 121, 0.15);
+}
+
+/* =========================================
+   5. BOTÕES
+========================================= */
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    background-color: #38a879;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #2b8963;
+}
+
+/* =========================================
+   6. MENSAGENS
+========================================= */
+
+.error {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-left: 4px solid #dc3545;
+    border-radius: 5px;
+    background-color: #fce8e8;
+    color: #a3212d;
+}
+
+.success {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-left: 4px solid #28a36a;
+    border-radius: 5px;
+    background-color: #e5f6ed;
+    color: #176b43;
+}
+
+/* =========================================
+   7. LINKS
+========================================= */
+
+a {
+    color: #26865f;
+}
+
+a:hover {
+    color: #176b43;
+}
+
+/* =========================================
+   8. RODAPÉ
+========================================= */
+
+footer {
+    padding: 20px;
+    background-color: #172b4d;
+    color: white;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* =========================================
+   9. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    nav form {
+        margin-left: 0;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
