@@ -31,14 +31,10 @@ $mainClass = 'home-main';
 require_once __DIR__ . '/templates/header.php';
 ?>
 
-<!-- HERO SECTION -->
+<!-- Secção Hero -->
 <section class="hero">
 
     <div class="hero-content">
-
-        <span class="hero-label">
-            GRIND GYM
-        </span>
 
         <h1>
             NÃO TREINES APENAS.<br>
@@ -72,7 +68,7 @@ require_once __DIR__ . '/templates/header.php';
 </section>
 
 
-<!-- ABOUT SECTION -->
+<!-- Secção Sobre Nós -->
 <section class="about-section" id="sobre">
 
     <div class="section-heading">
@@ -94,8 +90,8 @@ require_once __DIR__ . '/templates/header.php';
 
 </section>
 
+<!-- Secção de Serviços -->
 
-<!-- SERVICES SECTION -->
 <section class="services-section" id="servicos">
 
     <div class="section-heading">
@@ -147,8 +143,7 @@ require_once __DIR__ . '/templates/header.php';
 
 </section>
 
-
-<!-- CALL TO ACTION -->
+<!--Chamada de atenção-->
 <section class="cta-section">
 
     <span>ESTÁS PRONTO?</span>

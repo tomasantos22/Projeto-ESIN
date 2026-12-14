@@ -149,7 +149,7 @@ $pageTitle = 'Registo';
 require_once __DIR__ . '/templates/header.php';
 ?>
 
-<h1>Criar conta - Dados pessoais</h1>
+<h1>Criar conta</h1>
 
 <?php if (!empty($errors)): ?>
     <?php foreach ($errors as $error): ?>
