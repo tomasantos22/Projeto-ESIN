@@ -3,211 +3,616 @@
    1. CONFIGURAÇÕES GERAIS
 ========================================= */
 
+:root {
+    --black: #101010;
+    --dark: #181818;
+    --dark-card: #202020;
+    --white: #ffffff;
+    --grey: #aaaaaa;
+    --lime: #d7ff00;
+}
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f9;
-    color: #263238;
+    background: var(--black);
+    color: var(--white);
     line-height: 1.6;
 }
 
-/* =========================================
-   2. BARRA DE NAVEGAÇÃO
-========================================= */
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 18px 8%;
-    background-color: #172b4d;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   2. HEADER E NAVEGAÇÃO
+========================================= */
+
+.site-header {
+    background: var(--black);
+    border-bottom: 1px solid #292929;
+    position: relative;
+    z-index: 10;
+}
+
+.navbar {
+    max-width: 1300px;
+    min-height: 90px;
+    margin: auto;
+    padding: 10px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand img {
+    width: 115px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #dddddd;
+    font-size: 14px;
     font-weight: bold;
+    text-transform: uppercase;
     transition: color 0.2s;
 }
 
-nav a:hover {
-    color: #38d39f;
+.nav-links a:hover {
+    color: var(--lime);
 }
 
-/* Formulário de logout na navegação */
-nav form {
-    margin: 0 0 0 auto;
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-nav button {
-    background-color: #38a879;
-    padding: 9px 18px;
-}
-
-nav button:hover {
-    background-color: #2b8963;
-}
-
-/* =========================================
-   3. CONTEÚDO PRINCIPAL
-========================================= */
-
-main {
-    width: 90%;
-    max-width: 1000px;
-    min-height: 70vh;
-    margin: 40px auto;
-    padding: 35px;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-}
-
-h1 {
-    margin-top: 0;
-    margin-bottom: 25px;
-    color: #172b4d;
-    font-size: 30px;
-}
-
-h2, h3 {
-    color: #172b4d;
-}
-
-/* =========================================
-   4. FORMULÁRIOS
-========================================= */
-
-main form {
-    max-width: 500px;
-}
-
-main form div {
-    margin-bottom: 18px;
-}
-
-label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-    color: #344563;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd2d9;
-    border-radius: 6px;
-    font-size: 15px;
-    background-color: #fff;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    outline: none;
-    border-color: #38a879;
-    box-shadow: 0 0 0 3px rgba(56, 168, 121, 0.15);
-}
-
-/* =========================================
-   5. BOTÕES
-========================================= */
-
-button {
-    border: none;
-    border-radius: 6px;
-    padding: 12px 24px;
-    background-color: #38a879;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-button:hover {
-    background-color: #2b8963;
-}
-
-/* =========================================
-   6. MENSAGENS
-========================================= */
-
-.error {
-    margin: 12px 0;
-    padding: 12px 15px;
-    border-left: 4px solid #dc3545;
-    border-radius: 5px;
-    background-color: #fce8e8;
-    color: #a3212d;
-}
-
-.success {
-    margin: 12px 0;
-    padding: 12px 15px;
-    border-left: 4px solid #28a36a;
-    border-radius: 5px;
-    background-color: #e5f6ed;
-    color: #176b43;
-}
-
-/* =========================================
-   7. LINKS
-========================================= */
-
-a {
-    color: #26865f;
-}
-
-a:hover {
-    color: #176b43;
-}
-
-/* =========================================
-   8. RODAPÉ
-========================================= */
-
-footer {
-    padding: 20px;
-    background-color: #172b4d;
-    color: white;
-    text-align: center;
-}
-
-footer p {
+.nav-actions form {
     margin: 0;
 }
 
+
 /* =========================================
-   9. RESPONSIVIDADE
+   3. BOTÕES
 ========================================= */
 
-@media (max-width: 600px) {
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 
-    nav {
+    padding: 12px 23px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    border: 1px solid var(--lime);
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--lime);
+    color: var(--black);
+}
+
+.btn-primary:hover {
+    background: white;
+    border-color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--lime);
+    color: var(--black);
+}
+
+
+/* =========================================
+   4. PÁGINAS DE LOGIN E REGISTO
+========================================= */
+
+.page-main {
+    width: 90%;
+    max-width: 650px;
+    min-height: 65vh;
+
+    margin: 50px auto;
+    padding: 40px;
+
+    background: var(--dark);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.page-main h1 {
+    color: var(--lime);
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.page-main p {
+    margin-top: 15px;
+}
+
+.page-main form {
+    width: 100%;
+}
+
+.page-main form div {
+    margin-bottom: 20px;
+}
+
+.page-main label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.page-main input,
+.page-main select,
+.page-main textarea {
+    width: 100%;
+    padding: 13px;
+
+    background: #101010;
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: 4px;
+
+    font-size: 15px;
+}
+
+.page-main input:focus,
+.page-main select:focus,
+.page-main textarea:focus {
+    outline: none;
+    border-color: var(--lime);
+    box-shadow: 0 0 0 2px rgba(215, 255, 0, 0.15);
+}
+
+.page-main button {
+    padding: 13px 25px;
+    background: var(--lime);
+    color: var(--black);
+
+    border: none;
+    border-radius: 4px;
+
+    font-weight: bold;
+}
+
+.page-main button:hover {
+    background: white;
+}
+
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+
+.home-main {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+
+    background: var(--black);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 100px 10%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(215, 255, 0, 0.10),
+            transparent 40%
+        ),
+        linear-gradient(120deg, #101010, #191919);
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label,
+.section-heading > span,
+.cta-section > span {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.cta-section h2 span {
+    color: var(--lime);
+}
+
+.hero-content > p {
+    color: #bbbbbb;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-number {
+    position: absolute;
+    right: 10%;
+    bottom: 60px;
+    text-align: right;
+}
+
+.hero-number span {
+    font-size: 90px;
+    line-height: 1;
+    color: rgba(215, 255, 0, 0.12);
+    font-weight: 900;
+}
+
+.hero-number p {
+    color: var(--grey);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   6. SOBRE NÓS
+========================================= */
+
+.about-section {
+    padding: 100px 12%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+
+    background: #171717;
+}
+
+.section-heading h2 {
+    color: var(--white);
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+.about-text {
+    color: #bbbbbb;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   7. SERVIÇOS
+========================================= */
+
+.services-section {
+    padding: 100px 10%;
+    background: var(--black);
+}
+
+.services-section .section-heading {
+    margin-bottom: 45px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    min-height: 260px;
+    padding: 30px;
+
+    background: var(--dark-card);
+    border: 1px solid #333;
+
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--lime);
+}
+
+.service-number {
+    color: var(--lime);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.service-card h3 {
+    color: var(--white);
+    font-size: 21px;
+    margin: 35px 0 15px;
+}
+
+.service-card p {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   8. CHAMADA À AÇÃO
+========================================= */
+
+.cta-section {
+    padding: 100px 20px;
+    text-align: center;
+
+    background: var(--dark);
+}
+
+.cta-section h2 {
+    color: var(--white);
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 35px;
+}
+
+.cta-section .btn-primary {
+    display: inline-flex;
+}
+
+
+/* =========================================
+   9. FOOTER
+========================================= */
+
+.site-footer {
+    background: #080808;
+    border-top: 1px solid #292929;
+    padding: 60px 10% 20px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand img {
+    width: 125px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.footer-brand p {
+    color: var(--grey);
+    margin-top: 10px;
+    max-width: 250px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    color: var(--lime);
+    font-size: 15px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.footer-links a {
+    color: var(--grey);
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--lime);
+}
+
+.footer-bottom {
+    border-top: 1px solid #292929;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   10. MENSAGENS
+========================================= */
+
+.error {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 4px solid #dc3545;
+    background: #3a1717;
+    color: #ffaaaa;
+}
+
+.success {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 4px solid var(--lime);
+    background: #29320b;
+    color: var(--lime);
+}
+
+
+/* =========================================
+   11. RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+
+    .hero-number {
+        display: none;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 75px 8%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .brand img {
+        width: 95px;
+        height: 65px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
         flex-wrap: wrap;
         gap: 15px;
-        padding: 15px 5%;
     }
 
-    nav form {
-        margin-left: 0;
+    .nav-links a {
+        font-size: 11px;
     }
 
-    main {
+    .nav-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-section,
+    .services-section {
+        padding: 65px 7%;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .page-main {
         width: 94%;
-        margin: 20px auto;
-        padding: 22px;
-    }
-
-    h1 {
-        font-size: 25px;
+        margin: 25px auto;
+        padding: 25px;
     }
 }

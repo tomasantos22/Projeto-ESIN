@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
     // Verifica se o nome está vazio ou se excede 100 caracteres
     // || operador lógico "ou"
     if ($name === '' || strlen($name) > 100) {
-        $errors[] = 'Please enter a valid name.';
+        $errors[] = 'Porfavor, introduza um nome válido.';
     }
 
     // Verifica se o email tem um formato reconhecido como válido e se não excede 254 caracteres
@@ -42,21 +42,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         strlen($email) > 254
     ) {
-        $errors[] = 'Please enter a valid email address.';
+        $errors[] = 'Porfavor, introduza um email válido.';
     }
 
     // Verifica se o número de telefone não excede 30 caracteres
     if (strlen($phone) > 30) {
-        $errors[] = 'Phone number is too long.';
+        $errors[] = 'O número de telefone é muito longo.';
     }
 
     // Verifica se a palavra-passe tem pelo menos 8 caracteres
     if (strlen($password) < 8) {
-        $errors[] = 'Password must have at least 8 characters.';
+        $errors[] = 'A palavra-passe deve ter pelo menos 8 caracteres.';
     }
 
     if ($password !== $confirmPassword) {
-        $errors[] = 'Passwords do not match.';
+        $errors[] = 'As palavras-passe não coincidem.';
     }
 
     // Verificar se existem erros antes de registar o utilizador na base de dados
@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
 
             if ($stmt->fetch()) { // Se encontrar um utilizador com aquele email, devolve os dados da linha, se não encontrar nenhum, devolve false
 
-                $errors[] = 'This email is already registered.';
+                $errors[] = 'Este email já está registado.';
 
             } else {
 
@@ -118,37 +118,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
                 // Commit - confirma a transação para guardar as alterações na base de dados
                 $db->commit();
 
-                // Redirecionar o utilizador para a página de login com uma mensagem de sucesso
+                // Adicionar uma mensagem de sucesso à sessão
                 addMessage(
                     'success',
-                    'Registration successful! You can now log in.'
+                    'Sucesso no registo! Agora pode iniciar sessão.'
                 );
 
+                // Redirecionar o utilizador para a página de login
                 redirect('/login.php');
-            }
 
-        } catch (PDOException $e) {
+                }
 
-            // Se ocorrer um erro durante a transação, desfaz todas as alterações feitas na base de dados
-            if ($db->inTransaction()) {
-                $db->rollBack();
-            }
+                } catch (PDOException $e) {
+                    // Se ocorrer um erro durante a transação, desfaz todas as alterações feitas na base de dados
+                    if ($db->inTransaction()) {
+                        $db->rollBack();
+                    }
 
-            // Registar o erro no log do servidor para análise posterior
-            error_log($e->getMessage());
+                    // Registar o erro no log do servidor para análise posterior
+                    error_log($e->getMessage());
 
-            $errors[] = 'Registration could not be completed. Please try again.';
+                    $errors[] = 'O registo não pôde ser concluído. Por favor, tente novamente.';
         }
     }
 }
 ?>
 
 <?php
-$pageTitle = 'Register - Gym Management';
+$pageTitle = 'Registo';
 require_once __DIR__ . '/templates/header.php';
 ?>
 
-<h1>Register</h1>
+<h1>Criar conta - Dados pessoais</h1>
 
 <?php if (!empty($errors)): ?>
     <?php foreach ($errors as $error): ?>
@@ -162,7 +163,7 @@ require_once __DIR__ . '/templates/header.php';
     <?php csrfField(); ?>
 
     <div>
-        <label for="name">Name</label>
+        <label for="name">Nome</label>
         <input
             type="text"
             id="name"
@@ -186,7 +187,7 @@ require_once __DIR__ . '/templates/header.php';
     </div>
 
     <div>
-        <label for="phone">Phone</label>
+        <label for="phone">Telefone</label>
         <input
             type="tel"
             id="phone"
@@ -197,7 +198,7 @@ require_once __DIR__ . '/templates/header.php';
     </div>
 
     <div>
-        <label for="password">Password</label>
+        <label for="password">Palavra-passe</label>
         <input
             type="password"
             id="password"
@@ -208,7 +209,7 @@ require_once __DIR__ . '/templates/header.php';
     </div>
 
     <div>
-        <label for="confirm_password">Confirm Password</label>
+        <label for="confirm_password">Confirmar Palavra-passe</label>
         <input
             type="password"
             id="confirm_password"
@@ -218,12 +219,12 @@ require_once __DIR__ . '/templates/header.php';
         >
     </div>
 
-    <button type="submit">Register</button>
+    <button type="submit">Registar</button>
 </form>
 
 <p>
-    Already have an account?
-    <a href="/login.php">Login here</a>
+    Já tem uma conta?
+    <a href="/login.php">Iniciar sessão aqui</a>
 </p>
 
 <?php require_once __DIR__ . '/templates/footer.php'; ?>
