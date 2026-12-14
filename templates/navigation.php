@@ -1,30 +1,63 @@
-<nav>
-    <a href="/index.php">Home</a>
+<header class="site-header">
 
-    <?php if (isLoggedIn()): ?>
+    <nav class="navbar">
 
-        <?php if (currentUserHasRole('admin')): ?>
-            <a href="/admin/dashboard.php">Dashboard</a>
+        <a href="/index.php" class="brand">
+            <img src="/images/logo.png" alt="GRIND">
+        </a>
 
-        <?php elseif (currentUserHasRole('trainer')): ?>
-            <a href="/trainer/dashboard.php">Dashboard</a>
+        <div class="nav-links">
+            <a href="/index.php">Início</a>
+            <a href="/index.php#servicos">Serviços</a>
+            <a href="/index.php#sobre">Sobre nós</a>
+        </div>
 
-        <?php elseif (currentUserHasRole('nutritionist')): ?>
-            <a href="/nutritionist/dashboard.php">Dashboard</a>
+        <div class="nav-actions">
 
-        <?php elseif (currentUserHasRole('member')): ?>
-            <a href="/member/dashboard.php">Dashboard</a>
-        <?php endif; ?>
+            <?php if (isLoggedIn()): ?>
 
-        <form method="POST" action="/logout.php">
-            <?php csrfField(); ?>
-            <button type="submit">Logout</button>
-        </form>
+                <?php if (currentUserHasRole('admin')): ?>
+                    <a href="/admin/dashboard.php" class="btn-outline">
+                        Dashboard
+                    </a>
 
-    <?php else: ?>
+                <?php elseif (currentUserHasRole('trainer')): ?>
+                    <a href="/trainer/dashboard.php" class="btn-outline">
+                        Dashboard
+                    </a>
 
-        <a href="/login.php">Login</a>
-        <a href="/register.php">Register</a>
+                <?php elseif (currentUserHasRole('nutritionist')): ?>
+                    <a href="/nutritionist/dashboard.php" class="btn-outline">
+                        Dashboard
+                    </a>
 
-    <?php endif; ?>
-</nav>
+                <?php elseif (currentUserHasRole('member')): ?>
+                    <a href="/member/dashboard.php" class="btn-outline">
+                        Dashboard
+                    </a>
+                <?php endif; ?>
+
+                <form method="POST" action="/logout.php">
+                    <?php csrfField(); ?>
+                    <button type="submit" class="btn-primary">
+                        Sair
+                    </button>
+                </form>
+
+            <?php else: ?>
+
+                <a href="/login.php" class="btn-outline">
+                    Entrar
+                </a>
+
+                <a href="/register.php" class="btn-primary">
+                    Criar conta
+                </a>
+
+            <?php endif; ?>
+
+        </div>
+
+    </nav>
+
+</header>

@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         !is_string($password) || // Verifica se a palavra-passe é uma string
         $password === '' // Verifica se a palavra-passe está vazia
     ) {
-        $error = 'Invalid email or password.';
+        $error = '.';
     } else {
         $userId = checkCredentials($email, $password); // Verifica se as credenciais do utilizador são válidas (estão na base de dados) e retorna o ID do utilizador se forem válidas, caso contrário retorna null
 
@@ -52,15 +52,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 redirect('/member/dashboard.php');
             } else {
                 logoutUser(); 
-                $error = 'Your account has no assigned role.';
+                $error = 'A sua conta não tem um papel atribuído.';
             }
         } else { // Se as credenciais forem inválidas
-            $error = 'Invalid email or password.';
+            $error = 'Email ou palavra-passe inválidos.';
         }
     }
 }
 
-$pageTitle = 'Login - Gym Management';
+$pageTitle = 'Entrar';
 require_once __DIR__ . '/templates/header.php';
 
 foreach (takeMessages() as $message): ?>
@@ -69,7 +69,7 @@ foreach (takeMessages() as $message): ?>
     </p>
 <?php endforeach; ?>
 
-<h1>Login</h1>
+<h1>Iniciar sessão</h1>
 
 <?php if ($error !== ''): ?>
     <p class="error">
@@ -92,7 +92,7 @@ foreach (takeMessages() as $message): ?>
     </div>
 
     <div>
-        <label for="password">Password</label>
+        <label for="password">Palavra-passe</label>
         <input
             type="password"
             id="password"
@@ -101,12 +101,12 @@ foreach (takeMessages() as $message): ?>
         >
     </div>
 
-    <button type="submit">Login</button>
+    <button type="submit">Entrar</button>
 </form>
 
 <p>
-    Don't have an account?
-    <a href="/register.php">Register here</a>
+    Não tem uma conta?
+    <a href="/register.php">Registe-se aqui</a>
 </p>
 
 <?php require_once __DIR__ . '/templates/footer.php'; ?>

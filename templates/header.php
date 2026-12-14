@@ -5,11 +5,12 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/csrf.php';
 
 // Permite definir um título diferente em cada página
-$pageTitle = $pageTitle ?? 'Gym Bros';
+$pageTitle = $pageTitle ?? 'GRIND | Gym';
+$mainClass = $mainClass ?? 'page-main';
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,8 +19,9 @@ $pageTitle = $pageTitle ?? 'Gym Bros';
 
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
 
     <?php require __DIR__ . '/navigation.php'; ?>
 
-    <main>
+    <main class="<?= e($mainClass) ?>">

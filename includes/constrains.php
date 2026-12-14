@@ -80,36 +80,43 @@ function validatePersonalTrainingOverlapInsert(
     // Verificar se existe sobreposição com outro treino personalizado do mesmo membro ou treinador
     // Só consideramos sessões que não estejam canceladas. O operador <> significa diferente de
     // Verificar se existe sobreposição com uma consulta de nutrição do mesmo membro
+    // p é um alias para a tabela Personal_Training_Session, usado para simplificar a referência à tabela na consulta SQL
+    // c substitui a tabela Nutrition_Consultation
 
     $stmt = $pdo->prepare(
         "SELECT EXISTS (
             SELECT 1
             FROM Personal_Training_Session p
             WHERE p.status <> 'Cancelled'
-            AND p.date = :date
+            AND p.date = :datePT
             AND (p.member = :member OR p.trainer = :trainer)
-            AND :startTime < p.end_time
-            AND :endTime > p.start_time
+            AND :startTimePT < p.end_time
+            AND :endTimePT > p.start_time
         )
-     
+
         OR EXISTS (
             SELECT 1
             FROM Nutrition_Consultation c
             WHERE c.status <> 'Cancelled'
-            AND c.date = :date
-            AND c.member = :member
-            AND :startTime < c.end_time
-            AND :endTime > c.start_time
+            AND c.date = :dateConsultation
+            AND c.member = :memberConsultation
+            AND :startTimeConsultation < c.end_time
+            AND :endTimeConsultation > c.start_time
         )"
     );
 
     // Executa a consulta com os parâmetros fornecidos na base de dados
     $stmt->execute([
-        ':date' => $date,
+        ':datePT' => $date,
         ':member' => $member,
         ':trainer' => $trainer,
-        ':startTime' => $startTime,
-        ':endTime' => $endTime
+        ':startTimePT' => $startTime,
+        ':endTimePT' => $endTime,
+
+        ':dateConsultation' => $date,
+        ':memberConsultation' => $member,
+        ':startTimeConsultation' => $startTime,
+        ':endTimeConsultation' => $endTime
     ]);
 
     // A consulta SQL retorna 1 se houver sobreposição e 0 caso contrário. O resultado é convertido para inteiro e armazenado na variável $hasOverlap
@@ -144,6 +151,7 @@ function validateConsultationOverlapUpdate(
     // Verificar sobreposição com outras consultas de nutrição do mesmo membro ou nutricionista
     // Excluir a própria consulta que está a ser atualizada
     // Verificar sobreposição com outros treinos personalizados do mesmo membro
+
     $stmt = $pdo->prepare(
         "SELECT EXISTS (
             SELECT 1
