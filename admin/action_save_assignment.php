@@ -1,5 +1,6 @@
 <?php
 // AÇÃO: atribui um treinador a uma aula. Nunca escreve HTML.
+//ABRE PHP EM MODO ESTRITO, CARREGA AUTH E CSRF, EXIGE ADMINISTRADOR, GARANTE O POST E VALIDA TOKEN CSRF
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -15,21 +16,23 @@ verifyCsrf();
 
 // Verifica se o texto é uma data válida YYYY-MM-DD (o PHP "corrige" datas impossíveis,
 // por isso comparamos o resultado com o texto original).
-function isValidDate(string $value): bool
+function isValidDate(string $value): bool //VALIDA A DATA COMPRANDO COM STRING ORIGINAL
 {
     $d = DateTime::createFromFormat('Y-m-d', $value);
     return $d !== false && $d->format('Y-m-d') === $value;
 }
 
+//LE TRAINER E FITNESS CLASS COMO INTEIROS COM O FILTRO E O START DATE
 $trainerId = filter_var($_POST['trainer'] ?? null, FILTER_VALIDATE_INT);
 $classId   = filter_var($_POST['fitness_class'] ?? null, FILTER_VALIDATE_INT);
 $startDate = trim((string) ($_POST['start_date'] ?? ''));
 
-$db = getDatabaseConnection();
-$errors = [];
+$db = getDatabaseConnection(); //LIGACAO A BASE DE DADOS
+$errors = []; //ARRAY DE ERROS
 
 // O treinador tem de ser um número E existir na tabela Trainer.
 // (Um utilizador que não seja treinador não pode ser atribuído a uma aula.)
+//VERIFICA SE É INTEIRO E SE EXISTE MESMO NA TABELA TRAINER
 if ($trainerId === false) {
     $errors[] = 'Escolha um treinador.';
 } else {
@@ -41,6 +44,7 @@ if ($trainerId === false) {
 }
 
 // A aula tem de existir.
+//VERIFICA SE É INTEIRO E SE EXISTE NA TABELA DE FITNESS CLASS
 if ($classId === false) {
     $errors[] = 'Escolha uma aula.';
 } else {
@@ -51,12 +55,15 @@ if ($classId === false) {
     }
 }
 
+//CONFIRMA QUE A DATA É VALIDA
 if (!isValidDate($startDate)) {
     $errors[] = 'A data de início é inválida.';
 }
 
 // Só guarda um registo por par treinador-aula (chave primária composta do esquema).
 // Verificamos antes para dar uma mensagem clara em vez de um erro técnico da base de dados.
+//VERIFICA SE JA EXISTE UMA LINHA EM TRAINER ASSIGNMENT COM O MESMO PAR TRAINER+FITNESS CLASS
+//SE JA EXISTIR GUARDA MENSAGEM
 if (!$errors) {
     $check = $db->prepare('SELECT 1 FROM Trainer_Assignment WHERE trainer = ? AND fitness_class = ?');
     $check->execute([$trainerId, $classId]);
@@ -65,6 +72,7 @@ if (!$errors) {
     }
 }
 
+//SE HOUVER ERROS GUARDA A MENSAGEM E REDIRECIONA PARA ASSIGNMENTES PHP
 if ($errors) {
     foreach ($errors as $error) {
         addMessage('error', $error);
@@ -72,6 +80,7 @@ if ($errors) {
     redirect('/admin/assignments.php');
 }
 
+//INSERE NA TABELA TRAINER ASSIGNMENT PASSANDO CURRENTUSERID COMO ADM RESPONSAVEL E DEFINE MENSAGEM DE SUCESSO OU ERRO
 try {
     // A coluna "administrator" é NOT NULL: regista quem fez a atribuição (o admin atual),
     // como o enunciado pede ("registar os administradores responsáveis").
@@ -85,4 +94,4 @@ try {
     addMessage('error', 'Não foi possível guardar a atribuição.');
 }
 
-redirect('/admin/assignments.php');
+redirect('/admin/assignments.php'); //REDIRECIONA

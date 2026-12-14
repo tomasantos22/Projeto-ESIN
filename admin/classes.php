@@ -58,41 +58,41 @@ require __DIR__ . '/../templates/admin_header.php'; //Insere no topo da janela o
 
         <?php /* O formulário submete para o script de AÇÃO, e não para esta página */ ?>
         <form method="post" action="/admin/action_save_class.php"> <!-- CRIA O POST QUE VAI ENVIAR OS DADOS PARA SAVE CLASS QUANDO SUBMETIDO -->
-            <?php csrfField(); ?>
+            <?php csrfField(); ?> <!-- CRIA CAMPO OCULTO COM CSRF PARA PROTEGER A SUBMISSAO DO FORMULARIO -->
 
-            <?php if ($editClass): ?>
+            <?php if ($editClass): ?> <!-- SO APARECE SE TIVER A EIDTAR -->
                 <?php /* Só existe ao editar. O script de ação usa-o para decidir entre UPDATE e INSERT */ ?>
                 <input type="hidden" name="class_id" value="<?= (int) $editClass['class_id'] ?>">
-            <?php endif; ?>
+            <?php endif; ?> <!-- FICA ESCONDIDO DENTRO DO FORMULARIO, QUANDO SE CARREGA EM GUARDAR O CLASS ID VAI NO POST PARA SAVE CLASS PARA SE FAZER O UPDATE EM EVZ DE INSERT NOVA AULA -->
 
-            <div class="form-group mb-3">
+            <div class="form-group mb-3"> <!-- DESENHA A ETIQUETA NOME E A CAIXA DE TEXTO MAX 100 CARACTERES -->
                 <label for="name">Nome</label>
                 <input class="form-control" id="name" name="name" maxlength="100" required
                        value="<?= e($editClass['name'] ?? '') ?>">
             </div>
-            <div class="form-group mb-3">
+            <div class="form-group mb-3"> <!-- DESENHA A ETIQUETA DESCRIÇÃO E A CAIXA DE TEXTO -->
                 <label for="description">Descrição</label>
                 <textarea class="form-control" id="description" name="description" rows="3"><?= e($editClass['description'] ?? '') ?></textarea>
             </div>
 
-            <button class="btn btn-primary" type="submit"><?= $editClass ? 'Guardar' : 'Criar aula' ?></button>
+            <button class="btn btn-primary" type="submit"><?= $editClass ? 'Guardar' : 'Criar aula' ?></button> <!-- BOTÃO PRINCIPAL  DE SUBMISSAO ONDE DIZ GUARDAR SE SE TIVER A EDITAR OU CRIAR AULA SE SE TIVER A CRIAR -->
             <?php if ($editClass): ?>
-                <a class="btn btn-secondary" href="/admin/classes.php">Cancelar</a>
+                <a class="btn btn-secondary" href="/admin/classes.php">Cancelar</a> <!-- QUANDO SE ESTA A EDITAR UMA AULA, BOTAO CANCELAR, NAO GUARDA ALTERAÇOES -->
             <?php endif; ?>
         </form>
     </div>
-</div>
+</div> <!-- FECHA O FORMULARIO -->
 
-<table class="table table-striped">
+<table class="table table-striped"> <!-- INICIA A TABELA PARA LISTAR AS AULAS -->
     <thead>
         <tr><th>Nome</th><th>Descrição</th><th>Sessões</th><th>Treinadores</th><th></th></tr>
-    </thead>
+    </thead> <!-- CABEÇADO DAS COLUNAS, ULTIMA COLUNA SEM TITULO PARA OS BOTOES DE EDITAR ETC -->
     <tbody>
-    <?php foreach ($classes as $class): ?>
+    <?php foreach ($classes as $class): ?>  <!-- CICLO QUE CRIA UMA LINHA PARA CADA AULA EXISTENTE -->
         <tr>
-            <td><?= e($class['name']) ?></td>
-            <td><?= e($class['description']) ?></td>
-            <td><?= (int) $class['sessions'] ?></td>
+            <td><?= e($class['name']) ?></td> <!-- ESCREVE NA PRIMEIRA COLUNA O NOME DA AULA -->
+            <td><?= e($class['description']) ?></td> <!-- ESCREVE NA SEGUNDA COLUNA A DESCRIÇAO DA AULA -->
+            <td><?= (int) $class['sessions'] ?></td> <!-- ESCREVE NA TERCEIRA COLUNA O NUMERO DE SESSOES DE AULA CONVERTIDO PARA INTEIRO -->
             <?php /* Nomes dos treinadores; se for NULL (sem atribuições) mostra um aviso */ ?>
             <td>
                 <?php if ($class['trainer_names'] !== null): ?>
@@ -101,24 +101,25 @@ require __DIR__ . '/../templates/admin_header.php'; //Insere no topo da janela o
                     <span class="text-muted">Sem treinador</span>
                 <?php endif; ?>
             </td>
-            <td class="text-end">
-                <a class="btn btn-sm btn-primary"
+            <td class="text-end"> <!-- 5 COLUNA A DIREITA PARA OS BOTOES -->
+                <!-- DESENHA O BOTAO AZUL EDITAR QUE ABRE O CLASSESPHP E CARREGA A AULA NO FORMULARIO DE CIMA -->
+                <a class="btn btn-sm btn-primary" 
                    href="/admin/classes.php?edit=<?= (int) $class['class_id'] ?>">Editar</a>
 
                 <?php /* Eliminar: formulário POST para o script de ação, com token CSRF */ ?>
                 <form method="post" action="/admin/action_delete_class.php" class="d-inline"
                       onsubmit="return confirm('Eliminar esta aula apaga também as sessões, inscrições e avaliações. Continuar?');">
                     <?php csrfField(); ?>
-                    <input type="hidden" name="class_id" value="<?= (int) $class['class_id'] ?>">
-                    <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-    <?php if (!$classes): ?>
+                    <input type="hidden" name="class_id" value="<?= (int) $class['class_id'] ?>">  <!-- GUARDA ESCONDIDO O CLASS ID DA AULA A ELIMINAR -->
+                    <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>  <!-- DESENHA O BOTAO DE ELIMINAR -->
+                </form>  <!-- FECHA O FORMULAROO DE ELIMINACAO -->
+            </td>  <!-- FECHA AS COLUNAS DOS BOTOES -->
+        </tr>  <!-- FECHA A LINHA DAS AULAS -->
+    <?php endforeach; ?> <!-- TERMINA O CICLO FOREACH SOBRE AS AULAS -->
+    <?php if (!$classes): ?>  <!-- SE NAO HOUVER AULAS MOSTRA UMA LINHA A OCUPAR AS 5 COLUNAS A DIZER QUE AINDA NAO HA AULAS -->
         <tr><td colspan="5" class="text-center text-muted">Ainda não há aulas.</td></tr>
-    <?php endif; ?>
+    <?php endif; ?> 
     </tbody>
 </table>
 
-<?php require __DIR__ . '/../templates/admin_footer.php'; ?>
+<?php require __DIR__ . '/../templates/admin_footer.php'; ?> <!-- INSERE O RODAPE HTML COMUM E FECHA A ESTRUTURA DA JANELA -->

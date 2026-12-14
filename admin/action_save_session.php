@@ -1,6 +1,6 @@
 <?php
 // AÇÃO: recebe o formulário de criar/editar uma sessão, valida, guarda e redireciona.
-// Nunca escreve HTML.
+// declara, carrega e exige perfil administrador e confirma que o pedido veio do post e se nao vier redireciona para sessions php
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirect('/admin/sessions.php');
 }
 
-verifyCsrf();
+verifyCsrf(); //VALIDA TOKEN CSRF
 
 // Estados permitidos (têm de ser iguais ao CHECK da tabela Class_Session).
 const SESSION_STATUSES = ['Scheduled', 'Completed', 'Cancelled'];
@@ -33,6 +33,8 @@ function isValidTime(string $value): bool
 }
 
 // Se o formulário trouxe um session_id, estamos a EDITAR; senão, a CRIAR.
+// DETETA SE É ATUALIZAÇÃO
+// VALIDA SESSION ID, FITNESS CLASS E CAPACITY COM O FILTER VALIDATE E LIMPA E CONVERTE DATE START TIME END TIME E STATUS
 $isUpdate  = isset($_POST['session_id']);
 $sessionId = filter_var($_POST['session_id'] ?? null, FILTER_VALIDATE_INT);
 
@@ -48,17 +50,17 @@ $backUrl = ($isUpdate && $sessionId !== false)
     ? '/admin/sessions.php?edit=' . $sessionId
     : '/admin/sessions.php';
 
-$db = getDatabaseConnection();
+$db = getDatabaseConnection(); //LIGACAO A BASE DE DADOS
 
 // Juntamos todos os erros numa lista para mostrar tudo de uma vez.
 $errors = [];
 
-if ($isUpdate && $sessionId === false) {
+if ($isUpdate && $sessionId === false) {  //VALIDA SE SESSION ID É INTEIRO QUANDO ISUPDATE É VERDADEIRO
     $errors[] = 'Sessão inválida.';
 }
 
 // A aula tem de ser um número e existir na base de dados.
-if ($classId === false) {
+if ($classId === false) {  //VERIFICA SE CLASS ID É INTEIRO VALIDO E SE ESSA AULA EXISTE NA TABELA
     $errors[] = 'Escolha uma aula.';
 } else {
     $check = $db->prepare('SELECT 1 FROM Fitness_Class WHERE class_id = ?');
@@ -68,7 +70,7 @@ if ($classId === false) {
     }
 }
 
-if (!isValidDate($date)) {
+if (!isValidDate($date)) {  //VALIDA DATA, HORAS DE INICIO E FIM E GARANTE QUE END>START
     $errors[] = 'A data é inválida.';
 }
 if (!isValidTime($start) || !isValidTime($end)) {
@@ -77,15 +79,16 @@ if (!isValidTime($start) || !isValidTime($end)) {
     // Horas HH:MM com zeros à esquerda comparam-se bem como texto.
     $errors[] = 'A hora de fim tem de ser depois da hora de início.';
 }
-if ($capacity === false || $capacity < 1) {
+if ($capacity === false || $capacity < 1) {  //GARANTE QUE A CAPACIDADE É UM INTEIRO MAIOR QUE ZERO
     $errors[] = 'A capacidade tem de ser um número maior que 0.';
 }
-if (!in_array($status, SESSION_STATUSES, true)) {
+if (!in_array($status, SESSION_STATUSES, true)) { //GARANTE QUE O STATUS ESTA EM SESSIONS STATUSES
     $errors[] = 'O estado é inválido.';
 }
 
 // Ao editar, a capacidade não pode ficar abaixo das inscrições ativas.
 // (O trigger da base de dados só impede NOVAS inscrições numa sessão cheia.)
+//CONTA QUANTAS INSCRICOES ACTIVE EXISTEM NO CLASS ENROLLMENT PARA A SESSAO X E IMPEDE QUE A CAPACIDADE FIQUE INFERIOR A ESSE NUMERO
 if ($isUpdate && $sessionId !== false && $capacity !== false && $capacity >= 1) {
     $count = $db->prepare(
         "SELECT COUNT(*) FROM Class_Enrollment WHERE class_session = ? AND status = 'Active'"
@@ -106,6 +109,8 @@ if ($errors) {
 }
 
 // Tudo válido: guardar com prepared statements.
+// SE ISUPDATE FOR VERDADEIRO EXECUTA O UPDATE E GUARDA MENSAGEM DE SUCESSO
+// CASO CONTRARIO EXECUTA INSERT INTO E GUARDA MENSAGEM DE SUCESSO
 try {
     if ($isUpdate) {
         $stmt = $db->prepare(
@@ -123,9 +128,9 @@ try {
         $stmt->execute([$date, $start, $end, $capacity, $status, $classId]);
         addMessage('success', 'Sessão criada.');
     }
-} catch (PDOException $ex) {
+} catch (PDOException $ex) {    //SE HOUVER ERRO NA BASE DE DADOS, REGISTA O ERRO E VOLTA
     addMessage('error', 'Não foi possível guardar as alterações.');
     redirect($backUrl);
 }
 
-redirect('/admin/sessions.php');
+redirect('/admin/sessions.php');  //REDIRECIONA PARA A LOISTA DE SESSOES
