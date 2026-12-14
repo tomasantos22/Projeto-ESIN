@@ -13,7 +13,7 @@ require_once __DIR__ . '/utils.php';
 
 function checkCredentials(string $email, string $password): ?int
 {
-    $stmt = getDatabaseConnection()->prepare('SELECT id, password_hash FROM User WHERE email = ?');
+    $stmt = getDatabaseConnection()->prepare('SELECT id, password_hash FROM User WHERE email = ?'); // Prepara a consulta na base de dados
     $stmt->execute([$email]); // Executa a consulta
     $user = $stmt->fetch(); // Obtém a primeira linha do resultado da consulta como um array associativo
 
@@ -71,12 +71,6 @@ function isLoggedIn(): bool // Verifica se existe um utilizador autenticado
     return currentUserId() !== null;
 }
 
-// ---------------------------------------------------------------------
-// Roles: 'member', 'trainer', 'nutritionist', 'admin'
-// Checked in the database on every call, so a role granted or removed
-// by an administrator takes effect immediately.
-// ---------------------------------------------------------------------
-
 // Criar uma constante ROLE_TABLES que mapeia os nomes das funções para os nomes das tabelas correspondentes na base de dados,
 // esta constante é usada para verificar se um utilizador tem uma função específica, consultando a tabela apropriada na base de dados.
 const ROLE_TABLES = [
@@ -92,7 +86,7 @@ function userHasRole(int $userId, string $role): bool
     if (!array_key_exists($role, ROLE_TABLES)) { // array_key_exists() verifica se uma determinada chave existe num array
         return false;
     }
-    // Table name comes from the fixed list above, never from user input
+    
     $stmt = getDatabaseConnection()->prepare('SELECT 1 FROM ' . ROLE_TABLES[$role] . ' WHERE id = ?'); // Prepara uma instrução SQL para selecionar 1 da tabela correspondente à função, onde o id do utilizador corresponde ao fornecido
     $stmt->execute([$userId]); // Executa a instrução SQL com o id do utilizador como parâmetro
     return $stmt->fetchColumn() !== false; // Verifica se a consulta encontrou algum resultado
@@ -105,10 +99,6 @@ function currentUserHasRole(string $role): bool
     return $userId !== null && userHasRole($userId, $role); // Devolve true se o utilizador estiver autenticado e tiver a função especificada, caso contrário devolve false
 }
 
-/**
- * Put at the top of any page that requires login.
- */
-
 // Esta função serve para proteger páginas que exigem que o utilizador tenha iniciado sessão
 function requireLogin(): void
 {
@@ -117,10 +107,6 @@ function requireLogin(): void
         redirect('/login.php');
     }
 }
-
-/**
- * Put at the top of any page/action restricted to one role.
- */
 
 // Esta função serve para proteger páginas que exigem que o utilizador tenha uma função específica
 function requireRole(string $role): void
