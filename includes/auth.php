@@ -103,7 +103,7 @@ function currentUserHasRole(string $role): bool
 function requireLogin(): void
 {
     if (!isLoggedIn()) { // Verifica se o utilizador não tem sessão iniciada
-        addMessage('error', 'Please log in to continue.');
+        addMessage('error', 'Porfavor faça login para continuar.');
         redirect('/login.php');
     }
 }
@@ -114,6 +114,6 @@ function requireRole(string $role): void
     requireLogin();
     if (!currentUserHasRole($role)) { // Verifica se o utilizador autenticado não tem a função especificada
         http_response_code(403);
-        exit('You do not have permission to access this page.');
+        exit('Não tem permissão para aceder a esta página.');
     }
 }

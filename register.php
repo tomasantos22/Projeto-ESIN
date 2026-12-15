@@ -6,7 +6,6 @@ require_once __DIR__ . '/includes/csrf.php';
 
 // Criar variáveis para armazenar erros e valores do formulário de registo
 $errors = [];
-
 $name = '';
 $email = '';
 $phone = '';
@@ -149,9 +148,15 @@ $pageTitle = 'Registo';
 require_once __DIR__ . '/templates/header.php';
 ?>
 
-<h1>Criar conta - Dados pessoais</h1>
+<<<<<<< Updated upstream
+<h1>Criar conta</h1>
 
 <?php if (!empty($errors)): ?>
+=======
+<?php
+// Mostrar mensagens de erro se existirem
+if (!empty($errors)): ?>
+>>>>>>> Stashed changes
     <?php foreach ($errors as $error): ?>
         <p class="error">
             <?= e($error) ?>
@@ -159,16 +164,21 @@ require_once __DIR__ . '/templates/header.php';
     <?php endforeach; ?>
 <?php endif; ?>
 
-<form method="POST" action="/register.php">
-    <?php csrfField(); ?>
+<h1>Criar conta</h1>
 
+<!-- Início do formulário HTML, através do método POST, 
+os dados do formulário serão enviados para a página register.php -->
+<!-- value guarda o valor do nome introduzido pelo utilizador no formulário,
+para que se mantenha preenchido caso haja erros -->
+
+<form method="POST" action="/register.php">
     <div>
-        <label for="name">Nome</label>
+        <label for="name">Nome</label> <!-- Criar etiqueta -->
         <input
             type="text"
             id="name"
             name="name"
-            value="<?= e($name) ?>"
+            value="<?= e($name) ?>" 
             maxlength="100"
             required
         >

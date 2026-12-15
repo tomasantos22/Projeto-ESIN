@@ -616,3 +616,144 @@ button {
         padding: 25px;
     }
 }
+
+
+/* =========================================
+   12. ÁREA DO MEMBRO
+   (só matéria dos slides de CSS: caixas, cores, variáveis, tabelas e flexbox)
+========================================= */
+
+/* Zona principal das páginas do membro: mais larga do que a do login */
+.member-main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px;
+    background: var(--dark);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.member-main h1 {
+    color: var(--lime);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.member-main h2 {
+    color: var(--white);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.member-main a {
+    color: var(--lime);
+}
+
+/* Menu de atalhos: os botões ficam lado a lado e passam para a linha seguinte se faltar espaço */
+.member-menu {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+/* A margem à direita e em baixo separa os botões uns dos outros */
+.member-menu a {
+    color: var(--white);
+    margin: 0 10px 10px 0;
+}
+
+.member-menu a:hover {
+    color: var(--black);
+}
+
+.member-section {
+    margin-top: 35px;
+}
+
+/* Tabelas com as marcações */
+.member-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.member-table th,
+.member-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #303030;
+}
+
+.member-table th {
+    color: var(--grey);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+/* Cartão de cada aula na página das aulas */
+.member-card {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--dark-card);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.member-card h2 {
+    color: var(--lime);
+}
+
+/* Texto secundário (por exemplo, a lista de treinadores) */
+.member-note {
+    color: var(--grey);
+    margin: 10px 0 15px 0;
+}
+
+/* Nome de um treinador dentro de uma "etiqueta" */
+.member-tag {
+    display: inline-block;
+    margin: 5px 5px 0 0;
+    padding: 3px 10px;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    color: var(--white);
+}
+
+/* Estados de uma sessão */
+.member-ok {
+    color: var(--lime);
+    font-weight: bold;
+}
+
+.member-full {
+    color: #ffaaaa;
+    font-weight: bold;
+}
+
+/* Botões dos formulários da área do membro (Inscrever, Cancelar, ...) */
+.member-button,
+.member-button-danger {
+    padding: 8px 18px;
+    border: 1px solid var(--lime);
+    border-radius: 4px;
+    background: var(--lime);
+    color: var(--black);
+    font-weight: bold;
+}
+
+.member-button:hover {
+    background: var(--white);
+    border-color: var(--white);
+}
+
+/* Botão para ações que desfazem algo (cancelar) */
+.member-button-danger {
+    background: transparent;
+    border-color: #dc3545;
+    color: #ffaaaa;
+}
+
+.member-button-danger:hover {
+    background: #dc3545;
+    color: var(--white);
+}
