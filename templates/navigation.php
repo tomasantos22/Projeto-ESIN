@@ -18,22 +18,22 @@
 
                 <?php if (currentUserHasRole('admin')): ?>
                     <a href="/admin/dashboard.php" class="btn-outline">
-                        Dashboard
+                        Conta
                     </a>
 
                 <?php elseif (currentUserHasRole('trainer')): ?>
                     <a href="/trainer/dashboard.php" class="btn-outline">
-                        Dashboard
+                        Conta
                     </a>
 
                 <?php elseif (currentUserHasRole('nutritionist')): ?>
                     <a href="/nutritionist/dashboard.php" class="btn-outline">
-                        Dashboard
+                        Conta
                     </a>
 
                 <?php elseif (currentUserHasRole('member')): ?>
                     <a href="/member/dashboard.php" class="btn-outline">
-                        Dashboard
+                        Conta
                     </a>
                 <?php endif; ?>
 

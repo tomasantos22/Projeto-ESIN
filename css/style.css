@@ -1,7 +1,5 @@
 
-/* =========================================
-   1. CONFIGURAÇÕES GERAIS
-========================================= */
+/* CONFIGURAÇÕES GERAIS */
 
 :root {
     --black: #101010;
@@ -40,9 +38,7 @@ button {
 }
 
 
-/* =========================================
-   2. HEADER E NAVEGAÇÃO
-========================================= */
+/* HEADER E NAVEGAÇÃO */
 
 .site-header {
     background: var(--black);
@@ -103,9 +99,7 @@ button {
 }
 
 
-/* =========================================
-   3. BOTÕES
-========================================= */
+/* BOTÕES */
 
 .btn-primary,
 .btn-outline {
@@ -143,9 +137,7 @@ button {
 }
 
 
-/* =========================================
-   4. PÁGINAS DE LOGIN E REGISTO
-========================================= */
+/* PÁGINAS DE LOGIN E REGISTO */
 
 .page-main {
     width: 90%;
@@ -223,9 +215,7 @@ button {
 }
 
 
-/* =========================================
-   5. HERO SECTION
-========================================= */
+/* HERO SECTION */
 
 .home-main {
     width: 100%;
@@ -325,9 +315,7 @@ button {
 }
 
 
-/* =========================================
-   6. SOBRE NÓS
-========================================= */
+/* SOBRE NÓS */
 
 .about-section {
     padding: 100px 12%;
@@ -353,9 +341,7 @@ button {
 }
 
 
-/* =========================================
-   7. SERVIÇOS
-========================================= */
+/* SERVIÇOS */
 
 .services-section {
     padding: 100px 10%;
@@ -406,9 +392,7 @@ button {
 }
 
 
-/* =========================================
-   8. CHAMADA À AÇÃO
-========================================= */
+/* CHAMADA À AÇÃO */
 
 .cta-section {
     padding: 100px 20px;
@@ -429,9 +413,7 @@ button {
 }
 
 
-/* =========================================
-   9. FOOTER
-========================================= */
+/* FOOTER */
 
 .site-footer {
     background: #080808;
@@ -495,9 +477,7 @@ button {
 }
 
 
-/* =========================================
-   10. MENSAGENS
-========================================= */
+/* MENSAGENS */
 
 .error {
     margin: 15px 0;
@@ -516,9 +496,7 @@ button {
 }
 
 
-/* =========================================
-   11. RESPONSIVIDADE
-========================================= */
+/* RESPONSIVIDADE */
 
 @media (max-width: 850px) {
 
@@ -618,10 +596,7 @@ button {
 }
 
 
-/* =========================================
-   12. ÁREA DO MEMBRO
-   (só matéria dos slides de CSS: caixas, cores, variáveis, tabelas e flexbox)
-========================================= */
+/*ÁREA DO MEMBRO (só matéria dos slides de CSS: caixas, cores, variáveis, tabelas e flexbox)*/
 
 /* Zona principal das páginas do membro: mais larga do que a do login */
 .member-main {
@@ -650,7 +625,7 @@ button {
     color: var(--lime);
 }
 
-/* Menu de atalhos: os botões ficam lado a lado e passam para a linha seguinte se faltar espaço */
+/*Menu de atalhos: os botões ficam lado a lado e passam para a linha seguinte se faltar espaço*/
 .member-menu {
     display: flex;
     flex-wrap: wrap;
