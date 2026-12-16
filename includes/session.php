@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+// Criar cookie de sessão seguro e iniciar a sessão do utilizador
 if (session_status() === PHP_SESSION_NONE) { // Se ainda não existir uma sessão iniciada
     session_set_cookie_params([ // Define os parâmetros do cookie da sessão
         'lifetime' => 0,     // cookie expira quando o navegador é fechado

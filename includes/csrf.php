@@ -4,12 +4,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/utils.php';
 
-// ---------------------------------------------------------------------
-// CSRF protection
-// Every form that uses POST must include csrfField(), and every action
-// that receives a POST must call verifyCsrf() before doing anything.
-// ---------------------------------------------------------------------
-
 // CSRF significa Cross-Site Request Forgery, ou falsificação de pedidos entre sites
 
 // Gerar e guardar o token CSRF na sessão do utilizador

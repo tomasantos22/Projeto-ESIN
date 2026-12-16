@@ -148,21 +148,15 @@ $pageTitle = 'Registo';
 require_once __DIR__ . '/templates/header.php';
 ?>
 
-<<<<<<< Updated upstream
-<h1>Criar conta</h1>
-
-<?php if (!empty($errors)): ?>
-=======
-<?php
+<?php 
 // Mostrar mensagens de erro se existirem
-if (!empty($errors)): ?>
->>>>>>> Stashed changes
-    <?php foreach ($errors as $error): ?>
-        <p class="error">
-            <?= e($error) ?>
-        </p>
+if (!empty($errors)): ?> 
+<?php foreach ($errors as $error): ?>
+    <p class="error">
+        <?= e($error) ?>
+    </p>
     <?php endforeach; ?>
-<?php endif; ?>
+    <?php endif; ?>
 
 <h1>Criar conta</h1>
 
