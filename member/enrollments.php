@@ -2,47 +2,47 @@
   // Página "As minhas inscrições": mostra as próximas inscrições do membro (com botão para cancelar)
   // e o histórico das inscrições antigas ou canceladas.
 
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: sessão, papéis, ligação, e() e csrfField()
+  // ADAPTAÇÃO AO CÓDIGO: sessão, papéis, ligação, e() e csrfField()
   require_once('../includes/auth.php');
-  require_once('../includes/csrf.php');
+  require_once('../includes/csrf.php'); //Por causa dos botões de cancelar
 
-  requireRole('member'); // ADAPTAÇÃO AO CÓDIGO DO COLEGA: só membros
+  requireRole('member'); // ADAPTAÇÃO AO CÓDIGO: só membros
 
-  $dbh = getDatabaseConnection(); // ADAPTAÇÃO AO CÓDIGO DO COLEGA: ligação à base de dados
+  $dbh = getDatabaseConnection(); // ADAPTAÇÃO AO CÓDIGO: ligação à base de dados
 
   require_once('../database/class_enrollment.php');
 
   $member_id = $_SESSION['user_id'];
 
   $error_msg = null;
-  try {
+  try { //Vai buscar as próximas e as antigas inscrições, se der erro apresenta a mensagem
     $upcoming = getUpcomingEnrollmentsByMember($member_id);
     $past = getPastEnrollmentsByMember($member_id);
   } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as inscrições. Tente novamente mais tarde.';
   }
 
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: variáveis usadas pelo header.php
+  // ADAPTAÇÃO AO CÓDIGO: variáveis usadas pelo header.php
   $pageTitle = 'As minhas inscrições';
   $mainClass = 'member-main';
   require_once('../templates/header.php');
 ?>
 
 <?php
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: mensagens guardadas na sessão (ex.: "Inscrição cancelada")
+  // ADAPTAÇÃO AO CÓDIGO: mostra as mensagens guardadas na sessão (ex.: "Inscrição cancelada")
   foreach (takeMessages() as $message) {
 ?>
   <p class="<?php echo e($message['type']) ?>"><?php echo e($message['text']) ?></p>
 <?php } ?>
 
-<p><a href="dashboard.php">&larr; Voltar ao painel</a></p>
+<p><a href="dashboard.php">&larr; Voltar ao painel</a></p> 
 <h1>As minhas inscrições</h1>
 
-<?php if ($error_msg != null) { ?>
+<?php if ($error_msg != null) { //Se der erro, mostra a respetiva mensagem?>
 
   <p class="error"><?php echo e($error_msg) ?></p>
 
-<?php } else { ?>
+<?php } else { //Se não der erro, mostra as duas tabelas?>
 
   <section class="member-section">
     <h2>Próximas sessões</h2>
@@ -79,7 +79,7 @@
 
   <section class="member-section">
     <h2>Histórico</h2>
-    <?php if (count($past) == 0) { ?>
+    <?php if (count($past) == 0) { //Se o histórico estiver vazio?>
       <p>Ainda não tens inscrições antigas.</p>
     <?php } else { ?>
       <table class="member-table">
