@@ -48,15 +48,15 @@ Responsável pelas funcionalidades internas do ginásio.
   Entidades principais: Fitness_Class, Trainer_Assignment, Equipment, Trainer, Nutritionist, Administrator.
   
 
-1	Ana Ribeiro	    ana.ribeiro@gym.pt	    Administrator
-2	Bruno Costa	    bruno.costa@gym.pt	    Administrator, Trainer
-3	Carla Mendes	carla.mendes@gym.pt	    Trainer, Member
-4	Diogo Ferreira	diogo.ferreira@gym.pt   Trainer
-5	Eva Martins	    eva.martins@gym.pt	    Nutritionist
-6	Filipe Sousa	filipe.sousa@gym.pt	    Nutritionist
-7	Gonçalo Almeida	goncalo.almeida@gym.pt	Member
-8	Helena Rocha	helena.rocha@gym.pt	    Member
-9	Inês Carvalho	ines.carvalho@gym.pt	Member
-10	João Pinto	    joao.pinto@gym.pt	    Member
-11	Laura Gomes	    laura.gomes@gym.pt	    Member
-12	Miguel Lopes	miguel.lopes@gym.pt	    Member
+1	Ana Ribeiro	      ana.ribeiro@gym.pt	     Administrator
+2	Bruno Costa	      bruno.costa@gym.pt	     Administrator, Trainer
+3	Carla Mendes	    carla.mendes@gym.pt	     Trainer, Member
+4	Diogo Ferreira	  diogo.ferreira@gym.pt    Trainer
+5	Eva Martins	      eva.martins@gym.pt	     Nutritionist
+6	Filipe Sousa	    filipe.sousa@gym.pt	     Nutritionist
+7	Gonçalo Almeida	  goncalo.almeida@gym.pt	 Member
+8	Helena Rocha	    helena.rocha@gym.pt	     Member
+9	Inês Carvalho	    ines.carvalho@gym.pt	   Member
+10 João Pinto	      joao.pinto@gym.pt	       Member
+11 Laura Gomes	    laura.gomes@gym.pt	     Member
+12 Miguel Lopes	    miguel.lopes@gym.pt	     Member
