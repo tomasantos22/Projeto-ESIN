@@ -1,5 +1,4 @@
 <?php
-<<<<<<< Updated upstream
   // Painel (dashboard) do membro: mostra as próximas aulas, treinos e consultas
   // e tem atalhos para as outras páginas da área do membro.
 
@@ -28,11 +27,11 @@
   // Vai buscar os dados à base de dados. Se houver um erro, guarda uma mensagem para mostrar.
   $error_msg = null;
   try {
-    $user = getUserById($member_id);
-    $enrollments = getUpcomingEnrollmentsByMember($member_id);
-    $personal_sessions = getUpcomingPersonalSessionsByMember($member_id);
-    $consultations = getUpcomingConsultationsByMember($member_id);
-  } catch (PDOException $e) {     //Se algo correr mal
+    $user = getUserById($member_id); //devolve os dados do membro
+    $enrollments = getUpcomingEnrollmentsByMember($member_id);  //devolve as aulas que estão inscritas
+    $personal_sessions = getUpcomingPersonalSessionsByMember($member_id);  //devolve as próximas sessões
+    $consultations = getUpcomingConsultationsByMember($member_id);  //devolve as próximas consultas
+  } catch (PDOException $e) {     //Se algo correr mal, ou seja, qualquer uma das 4 falhar
     $error_msg = 'Não foi possível carregar os dados. Tente novamente mais tarde.';
   }
 
@@ -57,8 +56,8 @@
 
 <?php } else { ?>
 
-  <!-- e() é o htmlspecialchars(): protege contra XSS -->   //Transforma caracteres especiais em texto
-  <h1>Olá, <?php echo e($user['name']) ?></h1>   //Se não dá erro, devolve olá e o nome dele
+  <!-- e() é o htmlspecialchars(): protege contra XSS, transforma caracteres especiais em texto. Se não der erro devolve olá e o nome dele -->   
+  <h1>Olá, <?php echo e($user['name']) ?></h1>  
   <p>Este é o teu painel. Aqui vês as tuas próximas marcações.</p>
 
   <!-- Atalhos para as outras páginas da área do membro. btn-outline é do CSS, para o aspeto do botão -->   
@@ -145,21 +144,3 @@
   // ADAPTAÇÃO AO CÓDIGO: o footer.php fecha o <main>, o <body> e o <html> abertos no header.php
   require_once('../templates/footer.php');  //Escreve o rodapé e fecha o html
 ?>
-=======
-declare(strict_types=1);
-
-require_once __DIR__ . '/../includes/auth.php';
-
-requireRole('member');
-
-$pageTitle = 'Member Dashboard';
-
-require_once __DIR__ . '/../templates/header.php';
-?>
-
-<h1>O Meu Perfil</h1>
-
-<p>Bem-vindo à área de membro do GRIND!</p>
-
-<?php require_once __DIR__ . '/../templates/footer.php'; ?>
->>>>>>> Stashed changes

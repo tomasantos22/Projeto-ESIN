@@ -26,7 +26,7 @@
     // Para cada aula, juntamos os treinadores e as próximas sessões.
     // Usamos "$key => $class" para poder acrescentar dados ao array $classes.
     foreach ($classes as $key => $class) {
-      $classes[$key]['trainers'] = getTrainersByClass($class['class_id']); //Vamos buscar o streinadores e guardámos dentro da própria aula
+      $classes[$key]['trainers'] = getTrainersByClass($class['class_id']); //Vamos buscar os treinadores e guardámos dentro da própria aula
 
       $sessions = getUpcomingSessionsByClass($class['class_id']); //Vamos buscar as próximas sessões
 
@@ -37,7 +37,7 @@
         $sessions[$session_key]['enrolled'] = isMemberEnrolled($member_id, $session['session_id']); //Se o menbro já estiver inscrito
       }
 
-      $classes[$key]['sessions'] = $sessions;
+      $classes[$key]['sessions'] = $sessions;  //Acresceta a lista de sessões a cada aula
     }
   } catch (PDOException $e) {  //Se algo correr mal, em vez de dar erro no site, aparece a mensagem
     $error_msg = 'Não foi possível carregar as aulas. Tente novamente mais tarde.';

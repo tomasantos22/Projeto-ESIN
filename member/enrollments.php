@@ -97,9 +97,9 @@
             <td>
               <?php
                 // Traduz o estado guardado na base de dados (em inglês) para português
-                if ($row['session_status'] == 'Cancelled') {
+                if ($row['session_status'] == 'Cancelled') {  //estado da sessão, controlada pelo ginásio
                   echo 'Sessão cancelada pelo ginásio';
-                } else if ($row['status'] == 'Cancelled') {
+                } else if ($row['status'] == 'Cancelled') {   //estado da inscrição, controlado pelo membro
                   echo 'Cancelada por ti';
                 } else if ($row['status'] == 'Completed') {
                   echo 'Concluída';
