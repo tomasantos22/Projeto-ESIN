@@ -2,7 +2,7 @@
   // Funções de acesso à tabela Personal_Training_Session (treinos pessoais).
 
   // Devolve os próximos treinos pessoais agendados do membro, com o nome do treinador.
-  function getUpcomingPersonalSessionsByMember($member) {
+  function getUpcomingPersonalSessionsByMember($member) {  //Próximos treinos
     global $dbh;
     $stmt = $dbh->prepare(
       "SELECT Personal_Training_Session.date, Personal_Training_Session.start_time,

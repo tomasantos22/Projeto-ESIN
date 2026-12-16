@@ -2,16 +2,16 @@
   // Painel (dashboard) do membro: mostra as próximas aulas, treinos e consultas
   // e tem atalhos para as outras páginas da área do membro.
 
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: o auth.php inicia a sessão (session.php),
+  // ADAPTAÇÃO AO CÓDIGO: o auth.php inicia a sessão (session.php),
   // e dá acesso à ligação à base de dados (db.php) e às funções e() e redirect() (utils.php).
   require_once('../includes/auth.php');
 
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: requireRole() manda para o login quem não tem sessão iniciada
+  // ADAPTAÇÃO AO CÓDIGO: requireRole() manda para o login quem não tem sessão iniciada
   // e bloqueia quem não é membro. Faz o mesmo que o "if (!isset($_SESSION['username']))"
   // dos exemplos das aulas, mas também verifica o papel na tabela Member.
   requireRole('member');
 
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: a ligação é criada pela função getDatabaseConnection() do db.php.
+  // ADAPTAÇÃO AO CÓDIGO: a ligação é criada pela função getDatabaseConnection() do db.php.
   // Guardamo-la em $dbh para as funções da pasta database/ a usarem com "global $dbh",
   // tal como no database/init.php dos exemplos das aulas.
   $dbh = getDatabaseConnection();
@@ -31,19 +31,19 @@
     $enrollments = getUpcomingEnrollmentsByMember($member_id);
     $personal_sessions = getUpcomingPersonalSessionsByMember($member_id);
     $consultations = getUpcomingConsultationsByMember($member_id);
-  } catch (PDOException $e) {
+  } catch (PDOException $e) {     //Se algo correr mal
     $error_msg = 'Não foi possível carregar os dados. Tente novamente mais tarde.';
   }
 
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: o header.php usa $pageTitle (título do separador)
+  // ADAPTAÇÃO AO CÓDIGO: o header.php usa $pageTitle (título do separador)
   // e $mainClass (classe CSS da zona principal da página).
   $pageTitle = 'Painel do membro';
   $mainClass = 'member-main';
-  require_once('../templates/header.php');
+  require_once('../templates/header.php');   //Escreve o início da página
 ?>
 
 <?php
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: takeMessages() devolve as mensagens guardadas na sessão
+  // ADAPTAÇÃO AO CÓDIGO: takeMessages() devolve as mensagens guardadas na sessão
   // (por exemplo "Inscrição feita") e apaga-as, para só aparecerem uma vez.
   foreach (takeMessages() as $message) {
 ?>
@@ -52,15 +52,15 @@
 
 <?php if ($error_msg != null) { ?>
 
-  <p class="error"><?php echo e($error_msg) ?></p>
+  <p class="error"><?php echo e($error_msg)    //Erro a ler a base de dados ?></p>   
 
 <?php } else { ?>
 
-  <!-- e() é o htmlspecialchars() dos slides de Web Security: protege contra XSS -->
-  <h1>Olá, <?php echo e($user['name']) ?></h1>
+  <!-- e() é o htmlspecialchars(): protege contra XSS -->   //Transforma caracteres especiais em texto
+  <h1>Olá, <?php echo e($user['name']) ?></h1>   //Se não dá erro, devolve olá e o nome dele
   <p>Este é o teu painel. Aqui vês as tuas próximas marcações.</p>
 
-  <!-- Atalhos para as outras páginas da área do membro -->
+  <!-- Atalhos para as outras páginas da área do membro. btn-outline é do CSS, para o aspeto do botão -->   
   <nav class="member-menu">
     <a href="classes.php" class="btn-outline">Aulas</a>
     <a href="enrollments.php" class="btn-outline">As minhas inscrições</a>
@@ -74,7 +74,7 @@
 
   <section class="member-section">
     <h2>Próximas aulas</h2>
-    <?php if (count($enrollments) == 0) { ?>
+    <?php if (count($enrollments) == 0) {   //Se a lista estiver vazia?>    
       <p>Não tens inscrições em aulas. <a href="classes.php">Ver aulas disponíveis</a></p>
     <?php } else { ?>
       <table class="member-table">
@@ -83,7 +83,7 @@
           <th>Data</th>
           <th>Hora</th>
         </tr>
-        <?php foreach ($enrollments as $row) { ?>
+        <?php foreach ($enrollments as $row) {     //Informação vista em forma de linha ?>   
           <tr>
             <td><?php echo e($row['class_name']) ?></td>
             <td><?php echo e($row['date']) ?></td>
@@ -141,6 +141,6 @@
 <?php } ?>
 
 <?php
-  // ADAPTAÇÃO AO CÓDIGO DO COLEGA: o footer.php fecha o <main>, o <body> e o <html> abertos no header.php
-  require_once('../templates/footer.php');
+  // ADAPTAÇÃO AO CÓDIGO: o footer.php fecha o <main>, o <body> e o <html> abertos no header.php
+  require_once('../templates/footer.php');  //Escreve o rodapé e fecha o html
 ?>

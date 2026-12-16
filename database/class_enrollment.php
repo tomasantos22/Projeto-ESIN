@@ -13,13 +13,13 @@
        JOIN Class_Session ON Class_Enrollment.class_session = Class_Session.session_id
        JOIN Fitness_Class ON Class_Session.fitness_class = Fitness_Class.class_id
        WHERE Class_Enrollment.member = ?
-         AND Class_Enrollment.status = 'Active'
-         AND Class_Session.status = 'Scheduled'
+         AND Class_Enrollment.status = 'Active'  --Inscrições que estão ativas--
+         AND Class_Session.status = 'Scheduled'  --Inscrições que estão agendadas--
          AND Class_Session.date >= date('now')
-       ORDER BY Class_Session.date, Class_Session.start_time"
+       ORDER BY Class_Session.date, Class_Session.start_time"  //coloca a mais próxima primeiro
     );
     // JOIN junta as três tabelas para obter o nome da aula de cada sessão.
-    // date('now') é a data de hoje no SQLite (slides de SQL DDL, funções de datas).
+    // date('now') é a data de hoje no SQLite
     // ORDER BY ordena pela data e, em caso de empate, pela hora de início.
     $stmt->execute(array($member));
     return $stmt->fetchAll(); // devolve todas as linhas (pode ser um array vazio)
