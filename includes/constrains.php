@@ -26,7 +26,7 @@ function validateEnrollmentCapacityInsert(
     $stmt = $pdo->prepare(
         'SELECT capacity
          FROM Class_Session
-         WHERE session_id = :session'
+         WHERE session_id = :session' // :session é um placeholder para o valor que será passado na execução da consulta
     );
 
     $stmt->execute([
@@ -37,10 +37,10 @@ function validateEnrollmentCapacityInsert(
 
     // Verificar se a sessão existe
     if ($capacity === false) {
-        throw new RuntimeException('Class session not found.');
+        throw new RuntimeException('A sessão da aula não foi encontrada.');
     }
 
-     //Contar as inscrições ativas existentes
+    // Contar as inscrições ativas existentes
     $stmt = $pdo->prepare(
         "SELECT COUNT(*)
          FROM Class_Enrollment
@@ -56,7 +56,7 @@ function validateEnrollmentCapacityInsert(
 
     // Verificar se a sessão atingiu a capacidade máxima
     if ($activeEnrollments >= (int) $capacity) {
-        throw new RuntimeException('This session is full.');
+        throw new RuntimeException('A sessão está cheia.');
     }
 }
 
@@ -125,7 +125,7 @@ function validatePersonalTrainingOverlapInsert(
     // Se existir uma sobreposição, impedir a marcação
     if ($hasOverlap === 1) {
         throw new RuntimeException(
-            'This personal training session overlaps another booking.'
+            'Esta sessão de treino personalizado tem sobreposição com outra marcação.'
         );
     }
 }
@@ -237,7 +237,7 @@ function validateReviewRequiresEnrollment(
     // Se não existir inscrição concluída, impedir a avaliação
     if ($hasEnrollment === 0) {
         throw new RuntimeException(
-            'You can only review a class you have completed.'
+            'Só pode avaliar uma aula que tenha concluído.'
         );
     }
 }
