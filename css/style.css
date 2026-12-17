@@ -757,3 +757,26 @@ button {
     background: #dc3545;
     color: var(--white);
 }
+
+/* Formulários de marcação (treinos e consultas): um campo por linha */
+.member-form div {
+    margin-bottom: 15px;
+}
+
+.member-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.member-form input,
+.member-form select,
+.member-form textarea {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid #444444;
+    border-radius: 4px;
+}

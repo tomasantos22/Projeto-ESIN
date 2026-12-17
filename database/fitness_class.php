@@ -24,4 +24,19 @@
     $stmt->execute(array($class));
     return $stmt->fetchAll();
   }
+
+  // Devolve as aulas que um treinador dá (o contrário da função anterior).
+  // Trainer_Assignment diz que treinador dá que aula; o nome da aula está em Fitness_Class.
+  function getClassesByTrainer($trainer) {
+    global $dbh;
+    $stmt = $dbh->prepare(
+      'SELECT Fitness_Class.class_id, Fitness_Class.name
+       FROM Trainer_Assignment
+       JOIN Fitness_Class ON Trainer_Assignment.fitness_class = Fitness_Class.class_id
+       WHERE Trainer_Assignment.trainer = ?
+       ORDER BY Fitness_Class.name'
+    );
+    $stmt->execute(array($trainer));
+    return $stmt->fetchAll();
+  }
 ?>
