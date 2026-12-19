@@ -241,3 +241,73 @@ function validateReviewRequiresEnrollment(
         );
     }
 }
+
+// Função validateReviewRequiresPersonalTraining verifica se um membro concluiu uma sessão de treino personalizado antes de permitir que faça uma avaliação
+function validateReviewRequiresPersonalTraining(
+    PDO $pdo,
+    int $member,
+    int $personalSession
+): void {
+
+    // Verificar se a sessão de treino personalizado pertence ao membro e está concluída
+    $stmt = $pdo->prepare(
+        "SELECT EXISTS (
+            SELECT 1
+            FROM Personal_Training_Session
+            WHERE personal_session_id = :personalSession
+            AND member = :member
+            AND status = 'Completed'
+        )"
+    );
+
+    // Enviar os valores para a consulta SQL
+    $stmt->execute([
+        ':personalSession' => $personalSession,
+        ':member' => $member
+    ]);
+
+    // Obter o resultado da verificação
+    $hasSession = (int) $stmt->fetchColumn();
+
+    // Se não existir uma sessão concluída, impedir a avaliação
+    if ($hasSession === 0) {
+        throw new RuntimeException(
+            'Só pode avaliar uma sessão de treino personalizado que tenha concluído.'
+        );
+    }
+}
+
+// Função validateReviewRequiresConsultation verifica se um membro concluiu uma consulta de nutrição antes de permitir que faça uma avaliação
+function validateReviewRequiresConsultation(
+    PDO $pdo,
+    int $member,
+    int $consultation
+): void {
+
+    // Verificar se a consulta de nutrição pertence ao membro e está concluída
+    $stmt = $pdo->prepare(
+        "SELECT EXISTS (
+            SELECT 1
+            FROM Nutrition_Consultation
+            WHERE consultation_id = :consultation
+            AND member = :member
+            AND status = 'Completed'
+        )"
+    );
+
+    // Enviar os valores para a consulta SQL
+    $stmt->execute([
+        ':consultation' => $consultation,
+        ':member' => $member
+    ]);
+
+    // Obter o resultado da verificação
+    $hasConsultation = (int) $stmt->fetchColumn();
+
+    // Se não existir uma consulta concluída, impedir a avaliação
+    if ($hasConsultation === 0) {
+        throw new RuntimeException(
+            'Só pode avaliar uma consulta de nutrição que tenha concluído.'
+        );
+    }
+}

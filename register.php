@@ -12,9 +12,6 @@ $phone = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi submetido através do método POST
 
-    // Valida o token  CSRF
-    verifyCsrf();
-
     // Recolher os dados introduzidos no formulário
     $name = $_POST['name'] ?? '';
     $email = $_POST['email'] ?? '';
