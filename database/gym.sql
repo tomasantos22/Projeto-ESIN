@@ -291,4 +291,9 @@ INSERT INTO Review
 (2, 'Good class, but the room was a bit crowded.','2026-11-21', 4, 8, 1, NULL, NULL),
 (3, 'Exhausting but worth it!','2026-11-25', 5, 9, 2, NULL, NULL),
 (4, NULL, '2026-11-26', 3, 7, 2, NULL, NULL),
-(5, 'Helped a lot with my back pain.','2026-11-28', 4, 10, 4, NULL, NULL);
+(5, 'Helped a lot with my back pain.','2026-11-28', 4, 10, 4, NULL, NULL),
+(6, 'Excelente sessão de treino. Os exercícios foram desafiantes e as explicações ajudaram a melhorar a técnica.','2026-11-20', 5, 7, NULL, 1, NULL),
+(7, 'Treino muito completo e bem organizado. Gostei da variedade dos exercícios e do acompanhamento durante a sessão.','2026-11-27', 5, 8, NULL, 2, NULL),
+(8, 'A consulta foi esclarecedora e ajudou-me a perceber melhor a minha alimentação. Recomendo!','2026-11-20', 5, 7, NULL, NULL, 1);
+
+
