@@ -1,0 +1,756 @@
+/* CONFIGURAÇÕES GERAIS */
+
+:root {
+    --black: #101010;
+    --dark: #181818;
+    --dark-card: #202020;
+    --white: #ffffff;
+    --grey: #aaaaaa;
+    --lime: #d7ff00;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* HEADER E NAVEGAÇÃO */
+
+.site-header {
+    background: var(--black);
+    border-bottom: 1px solid #292929;
+    position: relative;
+    z-index: 10;
+}
+
+.navbar {
+    max-width: 1300px;
+    min-height: 90px;
+    margin: auto;
+    padding: 10px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand img {
+    width: 115px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #dddddd;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--lime);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-actions form {
+    margin: 0;
+}
+
+
+/* BOTÕES */
+
+.btn-primary,
+.btn-outline {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 23px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    border: 1px solid var(--lime);
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--lime);
+    color: var(--black);
+}
+
+.btn-primary:hover {
+    background: white;
+    border-color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--lime);
+    color: var(--black);
+}
+
+
+/* PÁGINAS DE LOGIN E REGISTO */
+
+.page-main {
+    width: 90%;
+    max-width: 650px;
+    min-height: 65vh;
+
+    margin: 50px auto;
+    padding: 40px;
+
+    background: var(--dark);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.page-main h1 {
+    color: var(--lime);
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.page-main p {
+    margin-top: 15px;
+}
+
+.page-main form {
+    width: 100%;
+}
+
+.page-main form div {
+    margin-bottom: 20px;
+}
+
+.page-main label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.page-main input,
+.page-main select,
+.page-main textarea {
+    width: 100%;
+    padding: 13px;
+
+    background: #101010;
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: 4px;
+
+    font-size: 15px;
+}
+
+.page-main input:focus,
+.page-main select:focus,
+.page-main textarea:focus {
+    outline: none;
+    border-color: var(--lime);
+    box-shadow: 0 0 0 2px rgba(215, 255, 0, 0.15);
+}
+
+.page-main button {
+    padding: 13px 25px;
+    background: var(--lime);
+    color: var(--black);
+
+    border: none;
+    border-radius: 4px;
+
+    font-weight: bold;
+}
+
+.page-main button:hover {
+    background: white;
+}
+
+
+/* HERO SECTION */
+
+.home-main {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+
+    background: var(--black);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 100px 10%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(215, 255, 0, 0.10),
+            transparent 40%
+        ),
+        linear-gradient(120deg, #101010, #191919);
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label,
+.section-heading > span,
+.cta-section > span {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.cta-section h2 span {
+    color: var(--lime);
+}
+
+.hero-content > p {
+    color: #bbbbbb;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-number {
+    position: absolute;
+    right: 10%;
+    bottom: 60px;
+    text-align: right;
+}
+
+.hero-number span {
+    font-size: 90px;
+    line-height: 1;
+    color: rgba(215, 255, 0, 0.12);
+    font-weight: 900;
+}
+
+.hero-number p {
+    color: var(--grey);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* SOBRE NÓS */
+
+.about-section {
+    padding: 100px 12%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+
+    background: #171717;
+}
+
+.section-heading h2 {
+    color: var(--white);
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+.about-text {
+    color: #bbbbbb;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* SERVIÇOS */
+
+.services-section {
+    padding: 100px 10%;
+    background: var(--black);
+}
+
+.services-section .section-heading {
+    margin-bottom: 45px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    min-height: 260px;
+    padding: 30px;
+
+    background: var(--dark-card);
+    border: 1px solid #333;
+
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--lime);
+}
+
+.service-number {
+    color: var(--lime);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.service-card h3 {
+    color: var(--white);
+    font-size: 21px;
+    margin: 35px 0 15px;
+}
+
+.service-card p {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* CHAMADA À AÇÃO */
+
+.cta-section {
+    padding: 100px 20px;
+    text-align: center;
+
+    background: var(--dark);
+}
+
+.cta-section h2 {
+    color: var(--white);
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 35px;
+}
+
+.cta-section .btn-primary {
+    display: inline-flex;
+}
+
+
+/* FOOTER */
+
+.site-footer {
+    background: #080808;
+    border-top: 1px solid #292929;
+    padding: 60px 10% 20px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand img {
+    width: 125px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.footer-brand p {
+    color: var(--grey);
+    margin-top: 10px;
+    max-width: 250px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    color: var(--lime);
+    font-size: 15px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.footer-links a {
+    color: var(--grey);
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--lime);
+}
+
+.footer-bottom {
+    border-top: 1px solid #292929;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* MENSAGENS */
+
+.error {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 4px solid #dc3545;
+    background: #3a1717;
+    color: #ffaaaa;
+}
+
+.success {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 4px solid var(--lime);
+    background: #29320b;
+    color: var(--lime);
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+
+    .hero-number {
+        display: none;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 75px 8%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .brand img {
+        width: 95px;
+        height: 65px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-section,
+    .services-section {
+        padding: 65px 7%;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .page-main {
+        width: 94%;
+        margin: 25px auto;
+        padding: 25px;
+    }
+}
+
+
+/*ÁREA DO MEMBRO (só matéria dos slides de CSS: caixas, cores, variáveis, tabelas e flexbox)*/
+
+/* Zona principal das páginas do membro: mais larga do que a do login */
+.member-main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px;
+    background: var(--dark);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.member-main h1 {
+    color: var(--lime);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.member-main h2 {
+    color: var(--white);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.member-main a {
+    color: var(--lime);
+}
+
+/*Menu de atalhos: os botões ficam lado a lado e passam para a linha seguinte se faltar espaço*/
+.member-menu {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+/* A margem à direita e em baixo separa os botões uns dos outros */
+.member-menu a {
+    color: var(--white);
+    margin: 0 10px 10px 0;
+}
+
+.member-menu a:hover {
+    color: var(--black);
+}
+
+.member-section {
+    margin-top: 35px;
+}
+
+/* Tabelas com as marcações */
+.member-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.member-table th,
+.member-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #303030;
+}
+
+.member-table th {
+    color: var(--grey);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+/* Cartão de cada aula na página das aulas */
+.member-card {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--dark-card);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.member-card h2 {
+    color: var(--lime);
+}
+
+/* Texto secundário (por exemplo, a lista de treinadores) */
+.member-note {
+    color: var(--grey);
+    margin: 10px 0 15px 0;
+}
+
+/* Nome de um treinador dentro de uma "etiqueta" */
+.member-tag {
+    display: inline-block;
+    margin: 5px 5px 0 0;
+    padding: 3px 10px;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    color: var(--white);
+}
+
+/* Estados de uma sessão */
+.member-ok {
+    color: var(--lime);
+    font-weight: bold;
+}
+
+.member-full {
+    color: #ffaaaa;
+    font-weight: bold;
+}
+
+/* Botões dos formulários da área do membro (Inscrever, Cancelar, ...) */
+.member-button,
+.member-button-danger {
+    padding: 8px 18px;
+    border: 1px solid var(--lime);
+    border-radius: 4px;
+    background: var(--lime);
+    color: var(--black);
+    font-weight: bold;
+}
+
+.member-button:hover {
+    background: var(--white);
+    border-color: var(--white);
+}
+
+/* Botão para ações que desfazem algo (cancelar) */
+.member-button-danger {
+    background: transparent;
+    border-color: #dc3545;
+    color: #ffaaaa;
+}
+
+.member-button-danger:hover {
+    background: #dc3545;
+    color: var(--white);
+}
+
+/* Formulários de marcação (treinos e consultas): um campo por linha */
+.member-form div {
+    margin-bottom: 15px;
+}
+
+.member-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.member-form input,
+.member-form select,
+.member-form textarea {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid #444444;
+    border-radius: 4px;
+}
