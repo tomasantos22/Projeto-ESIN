@@ -1,0 +1,289 @@
+/* ÁREA DE ADMINISTRAÇÃO
+   Ficheiro só da administração: usa as variáveis (cores) definidas em style.css
+   (--lime, --dark, --black...) para ficar igual ao resto do site. */
+
+/* Zona principal: mais larga do que a do login (a tabela tem muitas colunas) */
+.admin-main {
+    width: 94%;
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 40px;
+    background: var(--dark);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.admin-main h1 {
+    color: var(--lime);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.admin-main h2 {
+    color: var(--white);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.admin-main a {
+    color: var(--lime);
+}
+
+/* Texto secundário */
+.admin-note {
+    color: var(--grey);
+    margin: 8px 0 15px 0;
+}
+
+/* Menu de atalhos da administração (botões lado a lado, passam à linha seguinte se faltar espaço) */
+.admin-menu {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px 0 30px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #303030;
+}
+
+.admin-main .admin-menu a {
+    margin: 0 10px 10px 0;
+    padding: 8px 16px;
+    color: var(--white);
+    border: 1px solid #444444;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-main .admin-menu a:hover,
+.admin-main .admin-menu a.active {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--black);
+}
+
+/* Cartão que envolve os formulários */
+.admin-card {
+    margin: 25px 0;
+    padding: 25px;
+    background: var(--dark-card);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.admin-card h2 {
+    color: var(--lime);
+}
+
+/* Campos do formulário: lado a lado, passam à linha seguinte se faltar espaço */
+.admin-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-field {
+    flex: 1 1 200px;
+}
+
+.admin-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.admin-field small {
+    display: block;
+    margin-top: 5px;
+    color: var(--grey);
+}
+
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+    width: 100%;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid #444444;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.admin-main input:focus,
+.admin-main select:focus,
+.admin-main textarea:focus {
+    outline: none;
+    border-color: var(--lime);
+}
+
+/* Filtros por cima das tabelas */
+.admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.admin-filters select,
+.admin-filters input {
+    width: auto;
+    min-width: 200px;
+}
+
+/* Botões (tanto <button> como links <a>) */
+.admin-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--lime);
+    color: var(--black);
+    border: 1px solid var(--lime);
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-main a.admin-button {
+    color: var(--black);
+}
+
+.admin-button:hover {
+    background: var(--white);
+    border-color: var(--white);
+}
+
+.admin-button-small {
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+.admin-button-secondary {
+    background: transparent;
+    color: var(--white);
+    border-color: #444444;
+}
+
+.admin-main a.admin-button-secondary {
+    color: var(--white);
+}
+
+.admin-button-secondary:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+.admin-button-danger {
+    background: transparent;
+    color: #ffaaaa;
+    border-color: #dc3545;
+}
+
+.admin-button-danger:hover {
+    background: #dc3545;
+    color: var(--white);
+    border-color: #dc3545;
+}
+
+.admin-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Formulário dentro de uma linha da tabela (botão Eliminar) */
+.admin-inline {
+    display: inline;
+}
+
+/* Tabelas */
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #303030;
+    vertical-align: middle;
+}
+
+.admin-table th {
+    color: var(--grey);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.admin-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.admin-empty {
+    text-align: center;
+    color: var(--grey);
+}
+
+/* Etiquetas de estado e de papel */
+.admin-badge {
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 2px 10px;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-ok     { color: var(--lime);  border-color: var(--lime); }
+.badge-info   { color: #9ad7ff;      border-color: #9ad7ff; }
+.badge-warn   { color: #ffd166;      border-color: #ffd166; }
+.badge-bad    { color: #ffaaaa;      border-color: #dc3545; }
+.badge-muted  { color: var(--grey);  border-color: #444444; }
+
+/* Aviso (por exemplo "ainda não há aulas") */
+.admin-warning {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 4px solid #ffd166;
+    background: #33290b;
+    color: #ffd166;
+}
+
+/* Painel: cartões com números */
+.admin-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.admin-stat {
+    flex: 1 1 180px;
+    padding: 20px;
+    background: var(--dark-card);
+    border: 1px solid #303030;
+    border-radius: 8px;
+}
+
+.admin-stat strong {
+    display: block;
+    color: var(--lime);
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.admin-stat span {
+    color: var(--grey);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.admin-section {
+    margin-top: 35px;
+}

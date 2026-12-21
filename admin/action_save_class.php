@@ -31,7 +31,7 @@ $backUrl = ($isUpdate && $classId !== false)
     : '/admin/classes.php';
 
 // 5. Validar no servidor SE O NOME ESTA VAZIO OU SE PASSA DOS 100 CARACTERES, SE FALHAR DA MENSAGEM DE ERRO (nunca confiar só no HTML do browser).
-if ($name === '' || mb_strlen($name) > 100) {
+if ($name === '' || strlen($name) > 100) {
     addMessage('error', 'O nome é obrigatório (máximo 100 caracteres).');
     redirect($backUrl);
 }

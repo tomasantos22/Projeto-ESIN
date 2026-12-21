@@ -39,10 +39,10 @@ $errors = [];
 if ($isUpdate && $equipmentId === false) { //SE FOR ATUALIZAÇAO E ID NAO FOR INT VALIDO ADICIONA ERRO
     $errors[] = 'Equipamento inválido.';
 }
-if ($name === '' || mb_strlen($name) > 100) { //VERIFICA QUE O NAME NAO ESTA VAZIO E TEM NO MAXIMO 100 CARACTERES
+if ($name === '' || strlen($name) > 100) { //VERIFICA QUE O NAME NAO ESTA VAZIO E TEM NO MAXIMO 100 CARACTERES
     $errors[] = 'O nome é obrigatório (máximo 100 caracteres).';
 }
-if ($type === '' || mb_strlen($type) > 50) { //VERIFICA QUE O TYPE NAO ESTA VAZIO E TEM NO MAXIMO 50 CARACETRES
+if ($name === '' || strlen($name) > 100) { //VERIFICA QUE O TYPE NAO ESTA VAZIO E TEM NO MAXIMO 50 CARACETRES
     $errors[] = 'O tipo é obrigatório (máximo 50 caracteres).';
 }
 if (!in_array($availability, AVAILABILITIES, true)) { //CONFIRMA QUE AVAILABILITY PERTENCE A AVAILABILITIES

@@ -1,6 +1,6 @@
 <?php
 // VISTA: só MOSTRA dados. Quem altera são action_save_assignment.php e action_delete_assignment.php.
-//ABRE PHP, CARREGA AUTH E CSRF, EXIGE PERFIL DE ADMINISTRADOR E ABRE LIGAÇAOO A BASE DE DADOS
+//ATIVA TIPAGEM ESTRITA, CARREGA AUTENTICAÇAO E HELPERS CSRF, EXIGE ROLE DE ADMINISTRADOR E ABRE LIGACAO A DATABASE
 declare(strict_types=1);
 
 require_once __DIR__ . '/../includes/auth.php';
@@ -14,30 +14,31 @@ $db = getDatabaseConnection();
 // ---------------------------------------------------------------
 
 // Aulas para o <select>.
-//VAI BUSCAR TODAS AS AULAS AO CLASS ID E NAME POR ORDEM ALFABETICA PARA O SELECT DE ESCOLHA DE AULA
+// BUSCAR TODAS AS AULAS ORDENADAS POR NOME PARA PREENCHER O SELECT DAS AULAS
 $classes = $db->query('SELECT class_id, name FROM Fitness_Class ORDER BY name')->fetchAll();
 
 // Treinadores para o <select>. O nome está na tabela User e a especialização na Trainer,
-// por isso fazemos um JOIN (Trainer.id é o mesmo id do User).
-//JUNTA O TRAINER COM USER PQ O NOME ESTA EM USER E A ESPECIALIZACAO EM TRAINER (MESMO ID)
+// por isso fazemos um JOIN (Trainer.id é o mesmo id do User). ORDENA ALFABETICAMNETE PELO NOME DO TREINADOR
 $trainers = $db->query(
     'SELECT u.id, u.name, tr.specialization
      FROM Trainer tr
      JOIN User u ON u.id = tr.id
      ORDER BY u.name'
-)->fetchAll();
+)->fetchAll(); //EXECUTA E GUARDA TODOS OS TREINADORES EM TRAINERS
 
 // Lista das atribuições existentes. Cada linha precisa de 4 tabelas:
 // a aula, o treinador (User + Trainer) e o administrador que fez a atribuição (outro User).
 // Usamos dois aliases diferentes da tabela User: "u" (treinador) e "a" (administrador).
-//VAI BUSCAR TODAS AS ATRIBUIÇOES A TRAINER_ASSIGNEMNTE JUNTANDO:
-//FITNESS CLASS C PARA NOME DA AULA
-// USER U PATA NOME DO TREINADOR
-// TRAINER TR PARA ESPECIALIZAÇAO
-//USER A PARA NOME DO ADMINISTRADOR QUE ATRIBUIU
+//INICIA A CONSULTA DAS ATRIBUIÇOES EXISTENTES, CLASS NAME É NOME DA AULA, TRAINER NAME É NOME DO TREINADOR, TR.SPECIALIZATION É A ESPECIALIZACAO DO TREINADOR, ADMIN NAME É O NOME DO ADMINISTRADOR QUE CRIOU A ATRIBUICAO
+//PRIMEIRO JOIN: JUNTA A ULA
+//SEGUNDO JOIN JUNTA O USER COMO U PARA OBTER O NOME DO TREINADOR
+//TERCEURO JOIN: JUNRA TRAINER PARA OBTER A ESPECIALIZACOA
+//QUARTO JOIN JUMTA A O USER COM A PARA OBTER O NOME DO ADMINISTRADOR
+//ORDENA POR NOME DA AULA E DEPOIS NOME DO TRAINADOR
+//GUARDA TODAS AS ATRIBUIÇOES EM ASSIGNEMNETS
 $assignments = $db->query(
     'SELECT t.trainer, t.fitness_class, t.start_date,
-            c.name AS class_name,
+            c.name AS class_name, 
             u.name AS trainer_name,
             tr.specialization,
             a.name AS admin_name
@@ -52,87 +53,83 @@ $assignments = $db->query(
 // ---------------------------------------------------------------
 // 2. HTML
 // ---------------------------------------------------------------
-$pageTitle = 'Treinadores'; //DEFINE O TITULO DA PAGINA
+$pageTitle = 'Treinadores'; //TITULO PAGINNA
 require __DIR__ . '/../templates/admin_header.php';
 ?>
 
-<h1 class="h3 mb-4">Atribuição de treinadores às aulas</h1> <!-- TITULO PRINCIPAL -->
+<h1>Treinadores das aulas</h1> <!-- TITULO PRINCPIPAL -->
+<p class="admin-note">Atribui treinadores às aulas. Cada treinador só pode ser atribuído uma vez a cada aula.</p> <!-- NOTA EXPLICATIVA -->
 
-<?php if (!$classes || !$trainers): ?> <!-- SE NAO HOUVER PELO MENOS UMA AULA E UM TREINADOR MOSTRA UM AVISO AMARELO E NAO MOSTRA FORMULARIO -->
-    <div class="alert alert-warning">
-        Para atribuir treinadores é preciso haver pelo menos uma aula e um treinador.
-    </div>
-<?php else: ?>
+<?php if (!$classes || !$trainers): ?> <!-- SE NAO HOUVER AULAS OU NAO HOUVER TREINADORES MOSTRA AVISO E NAO DEIXA CRIAR ATRIBUIÇOES -->
+    <p class="admin-warning">Para atribuir treinadores é preciso haver pelo menos uma aula e um treinador.</p>
+<?php else: ?> <!-- CASO CONTRARIO, RENDERIZA FORMULARIO E TABELA -->
 
-<div class="card mb-4">
-    <div class="card-body">
-        <h2 class="h5">Nova atribuição</h2>
+<section class="admin-card"> <!-- CARTAO DO FORMULARIO -->
+    <h2>Nova atribuição</h2> <!-- TITULO DO FORMULARIO -->
 
-        <form method="post" action="/admin/action_save_assignment.php"> <!-- ENVIA A NOVA ATRIBUIÇAO POR POST -->
-            <?php csrfField(); ?> <!-- ADICIONA TOKEN CSRF -->
+    <form method="post" action="/admin/action_save_assignment.php"> <!-- ENVIA O POST PARA SAVE ASSIGNMENT -->
+        <?php csrfField(); ?> <!-- TOKEN CSRF -->
 
-            <div class="row g-3 mb-3">
-                <div class="col-md-4">
-                    <label for="fitness_class">Aula</label> <!-- SELECT PATA TODAS AS AULAS, VALUE=ID DA AULA -->
-                    <select class="form-control" id="fitness_class" name="fitness_class" required>
-                        <?php foreach ($classes as $class): ?>
-                            <option value="<?= (int) $class['class_id'] ?>"><?= e($class['name']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label for="trainer">Treinador</label> <!-- SELECT COM TODOS OS TREINADORES COM NOME E ESPECIALIZACAO -->
-                    <select class="form-control" id="trainer" name="trainer" required>
-                        <?php foreach ($trainers as $trainer): ?>
-                            <option value="<?= (int) $trainer['id'] ?>">
-                                <?= e($trainer['name']) ?> (<?= e($trainer['specialization']) ?>)
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label for="start_date">Data de início</label> <!-- DEFINIR A DATA DE INCIO -->
-                    <?php /* Por defeito, a data de hoje */ ?>
-                    <input class="form-control" type="date" id="start_date" name="start_date" required
-                           value="<?= e(date('Y-m-d')) ?>">
-                </div>
+        <div class="admin-fields"> <!-- CONTENTORES -->
+            <div class="admin-field">
+                <label for="fitness_class">Aula</label> <!-- CAMPO AULA -->
+                <select id="fitness_class" name="fitness_class" required> <!-- DROPDOWN OBRIGATORIO DE AULAS -->
+                    <?php foreach ($classes as $class): ?> <!-- CICLO PELAS AULAS -->
+                        <option value="<?= (int) $class['class_id'] ?>"><?= e($class['name']) ?></option> <!-- O VALOR ENVIADO NO POST QUANDO ESCOLHER A AULA FORÇADO A INT. GERA CADA OPCAO DO SELECT COM O CLASS ID NUMERICO NO VALUE E O NOME DA AULA ESCAPADO DO TEXTO VISIVEL -->
+                    <?php endforeach; ?>
+                </select>
             </div>
+            <div class="admin-field">
+                <label for="trainer">Treinador</label> <!-- CAMPO TREINADOR -->
+                <select id="trainer" name="trainer" required> <!-- DOWTOWN OBRIGATORIO DE TREINADORES -->
+                    <?php foreach ($trainers as $trainer): ?> <!-- CICLOS PELOS TREINADORES -->
+                        <option value="<?= (int) $trainer['id'] ?>"> <!-- MOSTRA NOME E ESPECIALIZACAO JUNTOS -->
+                            <?= e($trainer['name']) ?> (<?= e($trainer['specialization']) ?>)
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="admin-field">
+                <label for="start_date">Data de início</label> <!-- CAMPO DATA -->
+                <?php /* Por defeito, a data de hoje */ ?> <!-- INPUT DE DATA OBRIGATORIO E PREPREENCHIDO COM A DATA ATUAL -->
+                <input type="date" id="start_date" name="start_date" required value="<?= e(date('Y-m-d')) ?>">
+            </div>
+        </div>
 
-            <button class="btn btn-primary" type="submit">Atribuir</button> <!-- BOTAO DE SUBMETER -->
-        </form>
-    </div>
-</div>
+        <button class="admin-button" type="submit">Atribuir</button> <!-- BOTAO DE SUBMISSAO -->
+    </form>
+</section>
 
-<table class="table table-striped">  <!-- TABELA -->
-    <thead>
-        <tr><th>Aula</th><th>Treinador</th><th>Especialização</th><th>Início</th><th>Atribuído por</th><th></th></tr> <!-- COLUNAS  DA TAVELA -->
-    </thead>
-    <tbody>
-        <!-- 5 CAMPOS, NA 6 COLUNA FORMULARIO POST PARA DELETE ASSIGNMENTE, TOKEN CSRF E BOTAO REMOBER -->
-    <?php foreach ($assignments as $assignment): ?>
+<!-- TABELAS-->
+<div class="admin-table-wrap">
+    <table class="admin-table">
         <tr>
-            <td><?= e($assignment['class_name']) ?></td>
-            <td><?= e($assignment['trainer_name']) ?></td>
-            <td><?= e($assignment['specialization']) ?></td>
-            <td><?= e($assignment['start_date']) ?></td>
-            <td><?= e($assignment['admin_name']) ?></td>
-            <td class="text-end">
-                <?php /* A chave da atribuição é composta (treinador + aula), por isso enviamos os dois ids */ ?>
-                <form method="post" action="/admin/action_delete_assignment.php" class="d-inline"
-                      onsubmit="return confirm('Remover este treinador da aula?');">
-                    <?php csrfField(); ?>
-                    <input type="hidden" name="trainer" value="<?= (int) $assignment['trainer'] ?>">
-                    <input type="hidden" name="fitness_class" value="<?= (int) $assignment['fitness_class'] ?>">
-                    <button class="btn btn-sm btn-danger" type="submit">Remover</button>
-                </form>
-            </td>
+            <th>Aula</th><th>Treinador</th><th>Especialização</th><th>Início</th><th>Atribuído por</th><th></th> <!-- CABEÇALHO COM 6 COLUNAS -->
         </tr>
-    <?php endforeach; ?>
-    <?php if (!$assignments): ?>
-        <tr><td colspan="6" class="text-center text-muted">Ainda não há atribuições.</td></tr> <!-- SE NAO HOUVER ATRIBUIÇOES APARECE MENSAGEM -->
-    <?php endif; ?>
-    </tbody>
-</table>
+        <?php foreach ($assignments as $assignment): ?> <!-- CICLO POR ATRIBUIÇAO -->
+            <tr>
+                <td><?= e($assignment['class_name']) ?></td>
+                <td><?= e($assignment['trainer_name']) ?></td>
+                <td><?= e($assignment['specialization']) ?></td>
+                <td><?= e($assignment['start_date']) ?></td>
+                <td><?= e($assignment['admin_name']) ?></td>
+                <td class="admin-actions">
+                   <!-- FORMULARI POST PARA REMOVER COM CONFIRMACAO NO BROWSER, TOKEN CSRF -->
+                    <form method="post" action="/admin/action_delete_assignment.php" class="admin-inline" 
+                          onsubmit="return confirm('Remover este treinador da aula?');">
+                        <?php csrfField(); ?>
+                        <input type="hidden" name="trainer" value="<?= (int) $assignment['trainer'] ?>"> <!-- ENVIA O POST DO ID DO TREINADOR -->
+                        <input type="hidden" name="fitness_class" value="<?= (int) $assignment['fitness_class'] ?>"> <!-- ENVIA POST DO ID DA AULA -->
+                        <button class="admin-button admin-button-small admin-button-danger" type="submit">Remover</button> <!-- BOTAO VERMELHO DE REMOCAO -->
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$assignments): ?> <!-- SE ESTIVER VAZIO MANDA MENSAGEM A OCUPAR AS 6 COLUNAS -->
+            <tr><td colspan="6" class="admin-empty">Ainda não há atribuições.</td></tr>
+        <?php endif; ?>
+    </table>
+</div>
 
 <?php endif; ?>
 

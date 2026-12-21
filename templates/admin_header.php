@@ -1,36 +1,41 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/auth.php';
-require_once __DIR__ . '/../includes/csrf.php';
+// Cabeçalho da área de administração.
+// Não repete o HTML do site: reutiliza o templates/header.php dos colegas (logótipo, menu
+// "Conta / Sair", estilos) e só acrescenta o menu e as mensagens da administração.
+// Assim, se o header do site mudar, a administração muda com ele.
 
-$pageTitle = $pageTitle ?? 'Admin';
+// O header.php usa estas duas variáveis: o título do separador e a classe CSS da zona principal.
+$pageTitle = isset($pageTitle) ? $pageTitle . ' | Admin' : 'Admin';
+$mainClass = 'admin-main';
+
+require __DIR__ . '/header.php';
+
+// Página atual (por exemplo "classes.php"), para destacar o botão do menu.
+$currentPage = basename($_SERVER['SCRIPT_NAME']);
+
+// Atalhos da administração: ficheiro => texto do botão.
+$adminLinks = [
+    'dashboard.php'   => 'Painel',
+    'classes.php'     => 'Aulas',
+    'sessions.php'    => 'Sessões',
+    'assignments.php' => 'Treinadores',
+    'equipment.php'   => 'Equipamento',
+    'users.php'       => 'Utilizadores',
+    'roles.php'       => 'Papéis',
+];
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($pageTitle) ?> - Gym Admin</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<nav class="navbar navbar-expand navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="/admin/dashboard.php">Gym Admin</a>
-        <div class="navbar-nav">
-            <a class="nav-link" href="/admin/classes.php">Aulas</a>
-            <a class="nav-link" href="/admin/sessions.php">Sessões</a>
-            <a class="nav-link" href="/admin/assignments.php">Treinadores</a>
-            <a class="nav-link" href="/admin/equipment.php">Equipamento</a>
-            <a class="nav-link" href="/admin/users.php">Utilizadores</a>
-        </div>
-    </div>
+<?php /* O style.css já é carregado pelo header.php; este ficheiro só tem os estilos da administração */ ?>
+<link rel="stylesheet" href="/css/admin.css">
+
+<nav class="admin-menu">
+    <?php foreach ($adminLinks as $file => $label): ?>
+        <a href="/admin/<?= e($file) ?>" class="<?= $currentPage === $file ? 'active' : '' ?>"><?= e($label) ?></a>
+    <?php endforeach; ?>
 </nav>
 
-<div class="container my-4">
+<?php /* Mensagens guardadas na sessão (aparecem uma só vez). A classe é "error" ou "success", como no resto do site */ ?>
 <?php foreach (takeMessages() as $message): ?>
-    <div class="alert alert-<?= $message['type'] === 'error' ? 'danger' : 'success' ?>">
-        <?= e($message['text']) ?>
-    </div>
+    <p class="<?= e($message['type']) ?>"><?= e($message['text']) ?></p>
 <?php endforeach; ?>
