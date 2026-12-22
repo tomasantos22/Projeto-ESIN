@@ -1,6 +1,8 @@
 <?php
   // Página dos treinadores: mostra o perfil de cada treinador do ginásio
   // (nome, especialização, biografia e as aulas que dá).
+  // Chega-se aqui pelo botão "Treinadores" do painel. Serve para o membro escolher
+  // com quem quer marcar um treino pessoal. Só mostra dados, por isso não tem token CSRF.
 
   // ADAPTAÇÃO AO CÓDIGO: o auth.php inicia a sessão e dá acesso às funções do colega
   require_once('../includes/auth.php');
@@ -11,8 +13,8 @@
   // ADAPTAÇÃO AO CÓDIGO: ligação criada pelo db.php, guardada em $dbh para as funções de database/
   $dbh = getDatabaseConnection();
 
-  require_once('../database/trainer.php');
-  require_once('../database/fitness_class.php');
+  require_once('../database/trainer.php');       // getAllTrainers
+  require_once('../database/fitness_class.php'); // getClassesByTrainer
 
   $error_msg = null;
   try {
@@ -47,9 +49,10 @@
 
 <?php } else { //Se tudo estiver bem, mostra um cartão por treinador?>
 
-  <?php foreach ($trainers as $trainer) { ?>
+  <?php foreach ($trainers as $trainer) { //Um cartão (member-card) por treinador?>
     <article class="member-card">
       <h2><?php echo e($trainer['name']) ?></h2>
+      <!-- member-note (CSS): texto mais pequeno e cinzento, para informação secundária -->
       <p class="member-note">Especialização: <?php echo e($trainer['specialization']) ?></p>
       <p><?php echo e($trainer['biography']) ?></p>
 
@@ -59,7 +62,7 @@
       <?php } else { ?>
         <p class="member-note">
           Aulas:
-          <?php foreach ($trainer['classes'] as $class) { ?>
+          <?php foreach ($trainer['classes'] as $class) { //Uma etiqueta (member-tag) por aula?>
             <span class="member-tag"><?php echo e($class['name']) ?></span>
           <?php } ?>
         </p>
@@ -70,7 +73,7 @@
     </article>
   <?php } ?>
 
-<?php } ?>
+<?php } //Fecha o "else" do erro?>
 
 <?php
   // ADAPTAÇÃO AO CÓDIGO: o footer.php fecha a página aberta no header.php

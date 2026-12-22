@@ -597,7 +597,12 @@ button {
 
 /*ÁREA DO MEMBRO (só matéria dos slides de CSS: caixas, cores, variáveis, tabelas e flexbox)*/
 
+/* As classes "member-..." só são usadas nas páginas da pasta member/.
+   As cores vêm das variáveis definidas no início do ficheiro (var(--lime), var(--dark), ...),
+   por isso a área do membro fica com as mesmas cores do resto do site. */
+
 /* Zona principal das páginas do membro: mais larga do que a do login */
+/* Ligada pelo header.php através de $mainClass = 'member-main' em cada página */
 .member-main {
     width: 90%;
     max-width: 1000px;
@@ -608,6 +613,7 @@ button {
     border-radius: 8px;
 }
 
+/* Título da página (ex.: "Olá, Ana", "Aulas") a verde */
 .member-main h1 {
     color: var(--lime);
     font-size: 30px;
@@ -620,6 +626,7 @@ button {
     margin-bottom: 15px;
 }
 
+/* Ligações (ex.: "Voltar ao painel") a verde, para se verem no fundo escuro */
 .member-main a {
     color: var(--lime);
 }
@@ -637,20 +644,24 @@ button {
     margin: 0 10px 10px 0;
 }
 
+/* Ao passar o rato, o texto fica preto (o fundo do btn-outline do colega fica verde) */
 .member-menu a:hover {
     color: var(--black);
 }
 
+/* Cada secção (ex.: "Próximas aulas") fica afastada da anterior */
 .member-section {
     margin-top: 35px;
 }
 
 /* Tabelas com as marcações */
+/* border-collapse junta as linhas das células numa só (slides de CSS, tabelas) */
 .member-table {
     width: 100%;
     border-collapse: collapse;
 }
 
+/* Só uma linha por baixo de cada célula, para separar as linhas da tabela */
 .member-table th,
 .member-table td {
     padding: 10px;
@@ -658,6 +669,7 @@ button {
     border-bottom: 1px solid #303030;
 }
 
+/* Títulos das colunas em cinzento, pequenos e em maiúsculas */
 .member-table th {
     color: var(--grey);
     font-size: 13px;
@@ -665,6 +677,7 @@ button {
 }
 
 /* Cartão de cada aula na página das aulas */
+/* (também usado nos treinadores, nutricionistas e avaliações) */
 .member-card {
     margin-top: 30px;
     padding: 25px;
@@ -684,6 +697,7 @@ button {
 }
 
 /* Nome de um treinador dentro de uma "etiqueta" */
+/* inline-block: fica na mesma linha que o texto, mas aceita padding e margens (slides de CSS) */
 .member-tag {
     display: inline-block;
     margin: 5px 5px 0 0;
@@ -694,6 +708,7 @@ button {
 }
 
 /* Estados de uma sessão */
+/* member-ok (verde): "Estás inscrito", "Disponível"; member-full (vermelho): "Esgotada", "Em manutenção" */
 .member-ok {
     color: var(--lime);
     font-weight: bold;
@@ -705,6 +720,7 @@ button {
 }
 
 /* Botões dos formulários da área do membro (Inscrever, Cancelar, ...) */
+/* As duas classes partilham o tamanho; o vermelho do botão de cancelar é definido mais abaixo */
 .member-button,
 .member-button-danger {
     padding: 8px 18px;
@@ -733,16 +749,19 @@ button {
 }
 
 /* Formulários de marcação (treinos e consultas): um campo por linha */
+/* (também usados nas avaliações e no perfil) */
 .member-form div {
     margin-bottom: 15px;
 }
 
+/* display: block põe a label numa linha própria, por cima do campo */
 .member-form label {
     display: block;
     margin-bottom: 6px;
     font-weight: bold;
 }
 
+/* Campos escuros com texto branco; ocupam a largura toda, mas no máximo 300px */
 .member-form input,
 .member-form select,
 .member-form textarea {

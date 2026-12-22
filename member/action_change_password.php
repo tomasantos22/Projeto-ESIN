@@ -14,10 +14,12 @@
 
   $dbh = getDatabaseConnection(); // ADAPTAÇÃO AO CÓDIGO: ligação à base de dados
 
-  require_once('../database/user.php');
+  require_once('../database/user.php'); // getPasswordHash, updatePasswordHash
 
+  // Só se muda a palavra-passe do próprio membro com sessão iniciada
   $member_id = $_SESSION['user_id'];
 
+  // Os três campos têm de ter chegado
   if (!isset($_POST['current_password']) || !isset($_POST['new_password']) || !isset($_POST['confirm_password'])) {
     addMessage('error', 'Preenche todos os campos.');
     redirect('/member/profile.php');
@@ -54,6 +56,7 @@
     redirect('/member/profile.php');
   }
 
+  // Impacto no site: a partir de agora, o login só aceita a nova palavra-passe
   addMessage('success', 'Palavra-passe alterada.');
   redirect('/member/profile.php');
 ?>
