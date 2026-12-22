@@ -1,4 +1,4 @@
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php
+// Rodapé da área de administração: fecha o <main> e escreve o rodapé do site
+// (templates/footer.php, dos colegas).
+require __DIR__ . '/footer.php';
