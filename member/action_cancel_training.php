@@ -12,8 +12,9 @@
 
   $dbh = getDatabaseConnection(); // ADAPTAÇÃO AO CÓDIGO: ligação à base de dados
 
-  require_once('../database/personal_training.php');
+  require_once('../database/personal_training.php'); // getUpcomingPersonalSession, cancelPersonalSession
 
+  // O membro com sessão iniciada: é com este id que se confirma que o treino é mesmo dele
   $member_id = $_SESSION['user_id'];
 
   // Treino escolhido (campo escondido session_id)
@@ -37,6 +38,7 @@
     redirect('/member/bookings.php');
   }
 
+  // Impacto no site: o treino sai da tabela e esse horário fica livre para o treinador
   addMessage('success', 'Treino cancelado.');
   redirect('/member/bookings.php');
 ?>

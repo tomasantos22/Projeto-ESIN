@@ -1,6 +1,8 @@
 <?php
   // Página das aulas: mostra todas as aulas do ginásio, os treinadores de cada uma
   // e as próximas sessões (data, horário e lugares livres).
+  // Chega-se aqui pelo botão "Aulas" do painel. É a única página onde o membro se inscreve:
+  // o botão "Inscrever" envia para action_enroll.php, que depois volta a esta página com uma mensagem.
 
   // ADAPTAÇÃO AO CÓDIGO: o auth.php inicia a sessão e dá acesso às funções do colega
   require_once('../includes/auth.php');
@@ -13,10 +15,11 @@
   // ADAPTAÇÃO AO CÓDIGO: ligação criada pelo db.php, guardada em $dbh para as funções de database/
   $dbh = getDatabaseConnection();
 
-  require_once('../database/fitness_class.php');
-  require_once('../database/class_session.php');
-  require_once('../database/class_enrollment.php');
+  require_once('../database/fitness_class.php');    // getAllClasses, getTrainersByClass
+  require_once('../database/class_session.php');    // getUpcomingSessionsByClass, countActiveEnrollments
+  require_once('../database/class_enrollment.php'); // isMemberEnrolled
 
+  // Id do membro com sessão iniciada (para saber em que sessões ele já está inscrito)
   $member_id = $_SESSION['user_id'];
 
   $error_msg = null;
@@ -25,6 +28,7 @@
 
     // Para cada aula, juntamos os treinadores e as próximas sessões.
     // Usamos "$key => $class" para poder acrescentar dados ao array $classes.
+    // Assim o HTML mais abaixo só tem de percorrer um array já com tudo pronto.
     foreach ($classes as $key => $class) {
       $classes[$key]['trainers'] = getTrainersByClass($class['class_id']); //Vamos buscar os treinadores e guardámos dentro da própria aula
 
@@ -62,7 +66,7 @@
 
 <?php if ($error_msg != null) { //Se houver erro, mostra a mensagem?>
 
-  <p class="error"><?php echo e($error_msg) ?></p> 
+  <p class="error"><?php echo e($error_msg) ?></p>
 
 <?php } else if (count($classes) == 0) { //Não houve erro, mas não há aulas?>
 
@@ -71,6 +75,7 @@
 <?php } else { //Se tudo estiver bem, mostra as aulas?>
 
   <?php foreach ($classes as $class) { //Para cada aula um cartão com o name e a descrição?>
+    <!-- member-card (CSS): caixa um pouco mais clara, com o nome da aula a verde -->
     <article class="member-card">
       <h2><?php echo e($class['name']) ?></h2>
       <p><?php echo e($class['description']) ?></p>
@@ -81,7 +86,7 @@
       <?php } else { ?>
         <p class="member-note">
           Treinadores:
-          <?php foreach ($class['trainers'] as $trainer) { ?>
+          <?php foreach ($class['trainers'] as $trainer) { //Uma etiqueta (member-tag) por treinador?>
             <span class="member-tag"><?php echo e($trainer['name']) ?> (<?php echo e($trainer['specialization']) //Se houver treinador, o seu nome e a sua especialização?>)</span>
           <?php } ?>
         </p>
@@ -98,15 +103,17 @@
             <th>Lugares livres</th>
             <th>Estado</th>
           </tr>
-          <?php foreach ($class['sessions'] as $session) { ?>
+          <?php foreach ($class['sessions'] as $session) { //Uma linha por sessão?>
             <tr>
               <td><?php echo e($session['date']) ?></td>
               <td><?php echo e($session['start_time']) ?> - <?php echo e($session['end_time']) ?></td>
+              <!-- Ex.: "7 de 8" = 7 lugares livres numa sessão com capacidade 8 -->
               <td><?php echo e($session['free']) ?> de <?php echo e($session['capacity']) ?></td>
               <td>
                 <?php if ($session['enrolled']) { //Já está inscrito?>
                   <span class="member-ok">Estás inscrito</span>
                 <?php } else if ($session['free'] <= 0) { //Sessão esgotada?>
+                  <!-- Sem botão: não se pode inscrever numa sessão cheia (a ação também o verifica) -->
                   <span class="member-full">Esgotada</span>
                 <?php } else { //Noutros casos aparece o botão de inscrever?>
                   <!-- Formulário POST com token CSRF, inscrever muda dados -->
@@ -124,7 +131,7 @@
     </article>
   <?php } ?>
 
-<?php } ?>
+<?php } //Fecha o "else" do erro?>
 
 <?php
   // ADAPTAÇÃO AO CÓDIGO: o footer.php fecha a página aberta no header.php

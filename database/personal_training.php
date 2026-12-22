@@ -1,8 +1,11 @@
 <?php
   // Funções de acesso à tabela Personal_Training_Session (treinos pessoais).
+  // Um treino pessoal é uma marcação de um membro com um treinador, num dia e horário.
+  // Estado: 'Scheduled' (agendado), 'Completed' (concluído) ou 'Cancelled' (cancelado).
 
   // Devolve os próximos treinos pessoais agendados do membro, com o nome do treinador.
   // O id do treino (personal_session_id) é preciso para o botão "Cancelar" da página de marcações.
+  // Usada em: dashboard.php ("Próximos treinos pessoais") e bookings.php ("Os meus próximos treinos").
   function getUpcomingPersonalSessionsByMember($member) {  //Próximos treinos
     global $dbh;
     $stmt = $dbh->prepare(
@@ -24,6 +27,9 @@
   // Conta os treinos (não cancelados) que se sobrepõem a um horário,
   // do mesmo membro OU do mesmo treinador.
   // Dois horários sobrepõem-se se um começa antes de o outro acabar e acaba depois de o outro começar.
+  // Usada em: action_book_training.php (regra da sobreposição, que era um trigger na Entrega 1).
+  // Impacto no site: um treinador nunca fica com dois treinos à mesma hora,
+  // nem o membro marca dois treinos ao mesmo tempo. Os cancelados não contam (<> 'Cancelled').
   function countPersonalOverlaps($member, $trainer, $date, $start, $end) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -43,6 +49,7 @@
 
   // Conta os treinos (não cancelados) do membro que se sobrepõem a um horário.
   // Usada ao marcar uma consulta: o membro não pode estar num treino à mesma hora.
+  // Usada em: action_book_consultation.php.
   function countMemberPersonalOverlaps($member, $date, $start, $end) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -60,6 +67,9 @@
   }
 
   // Cria um treino pessoal novo, agendado
+  // Usada em: action_book_training.php, depois de todas as verificações.
+  // Impacto no site: o treino aparece no painel e na tabela "Os meus próximos treinos",
+  // e esse horário passa a contar como ocupado para o membro e para o treinador.
   function insertPersonalSession($member, $trainer, $date, $start, $end) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -72,6 +82,8 @@
 
   // Devolve um treino do membro que ainda pode ser cancelado (agendado e de hoje em diante),
   // ou false se não existir, não for deste membro ou já tiver passado.
+  // Usada em: action_cancel_training.php.
+  // Impacto no site: um membro não consegue cancelar o treino de outra pessoa, mesmo mudando o id à mão.
   function getUpcomingPersonalSession($session, $member) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -87,6 +99,8 @@
   }
 
   // Cancela um treino (a linha fica guardada, só muda o estado)
+  // Usada em: action_cancel_training.php.
+  // Impacto no site: o treino sai das tabelas e o horário fica livre para outra marcação.
   function cancelPersonalSession($session) {
     global $dbh;
     $stmt = $dbh->prepare(
