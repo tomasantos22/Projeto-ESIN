@@ -12,6 +12,8 @@ $phone = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi submetido através do método POST
 
+    verifyCsrf();
+
     // Recolher os dados introduzidos no formulário
     $name = $_POST['name'] ?? '';
     $email = $_POST['email'] ?? '';
@@ -163,6 +165,9 @@ os dados do formulário serão enviados para a página register.php -->
 para que se mantenha preenchido caso haja erros -->
 
 <form method="POST" action="/register.php">
+
+    <?php csrfField(); ?>
+    
     <div>
         <label for="name">Nome</label> <!-- Criar etiqueta -->
         <input
