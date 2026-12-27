@@ -1,15 +1,7 @@
--- =====================================================================
--- Gym Management Website - Database script (SQLite)
--- Turma A - Grupo A7
--- Follows the relational model from "Entrega 1".
--- Dates are stored as TEXT 'YYYY-MM-DD' and times as TEXT 'HH:MM'.
--- =====================================================================
-
 PRAGMA foreign_keys = ON;
 
--- ---------------------------------------------------------------------
--- Drop tables (reverse dependency order) so the script can be re-run
--- ---------------------------------------------------------------------
+-- Eliminar as tabelas (pela ordem inversa das dependências), para que o script possa ser executado novamente
+
 DROP TABLE IF EXISTS Session_Equipment;
 DROP TABLE IF EXISTS Review;
 DROP TABLE IF EXISTS Equipment;
@@ -25,9 +17,8 @@ DROP TABLE IF EXISTS Trainer;
 DROP TABLE IF EXISTS Member;
 DROP TABLE IF EXISTS User;
 
--- ---------------------------------------------------------------------
--- Users and roles ({overlapping and complete} generalization)
--- ---------------------------------------------------------------------
+-- Utilizadores e funções/papéis (generalização sobreposta e completa)
+
 CREATE TABLE User (
     id            INTEGER PRIMARY KEY,
     name          TEXT NOT NULL,
@@ -43,7 +34,7 @@ CREATE TABLE Member (
 
 -- REFERENCES User(id) estabelece a relação Member -> User
 -- ON DELETE CASCADE significa que, se um utilizador for eliminado,
--- o respetivo registo de membro também é eliminado automaticamente.
+-- o respetivo registo de membro também é eliminado automaticamente
 
 CREATE TABLE Trainer (
     id             INTEGER PRIMARY KEY REFERENCES User(id) ON DELETE CASCADE,
@@ -61,9 +52,9 @@ CREATE TABLE Administrator (
     id INTEGER PRIMARY KEY REFERENCES User(id) ON DELETE CASCADE
 );
 
--- ---------------------------------------------------------------------
--- Fitness classes
--- ---------------------------------------------------------------------
+
+-- Fitness Classes
+
 CREATE TABLE Fitness_Class (
     class_id      INTEGER PRIMARY KEY,
     name          TEXT NOT NULL,
@@ -101,9 +92,9 @@ CREATE TABLE Class_Enrollment (
     CHECK (status IN ('Active', 'Cancelled', 'Completed'))
 );
 
--- ---------------------------------------------------------------------
+
 -- Personal training and nutrition
--- ---------------------------------------------------------------------
+
 CREATE TABLE Personal_Training_Session (
     personal_session_id INTEGER PRIMARY KEY,
     date                TEXT NOT NULL,
@@ -128,9 +119,9 @@ CREATE TABLE Nutrition_Consultation (
     CHECK (status IN ('Scheduled', 'Completed', 'Cancelled'))
 );
 
--- ---------------------------------------------------------------------
+
 -- Equipment and reviews
--- ---------------------------------------------------------------------
+
 CREATE TABLE Equipment (
     equipment_id INTEGER PRIMARY KEY,
     name         TEXT NOT NULL,
@@ -171,10 +162,9 @@ CREATE TABLE Session_Equipment (
     PRIMARY KEY (personal_training_session, equipment)
 );
 
--- =====================================================================
--- SAMPLE DATA
--- Every sample user has the password: password
--- =====================================================================
+
+-- DADOS DE EXEMPLO
+-- Todos os utilizadores de exemplo têm a palavra-passe: password
 
 INSERT INTO User (id, name, phone, email, password_hash) VALUES
 (1,  'Ana Ribeiro',     '912345671', 'ana.ribeiro@gym.pt',     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
@@ -190,7 +180,7 @@ INSERT INTO User (id, name, phone, email, password_hash) VALUES
 (11, 'Laura Gomes',     NULL,        'laura.gomes@gym.pt',     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
 (12, 'Miguel Lopes',    NULL,        'miguel.lopes@gym.pt',    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
--- Users can have several roles (e.g. Bruno is admin + trainer, Carla is trainer + member)
+-- Os utilizadores podem ter vários papéis (por exemplo, Bruno é administrador e treinador, Carla é treinadora e membro)
 INSERT INTO Administrator (id) VALUES (1), (2);
 
 INSERT INTO Trainer (id, specialization, biography) VALUES
@@ -237,7 +227,7 @@ INSERT INTO Class_Session (session_id, date, start_time, end_time, capacity, sta
 (8, '2027-02-15', '17:00', '18:00',  8, 'Scheduled', 5),
 (9, '2026-12-05', '19:00', '20:00', 20, 'Cancelled', 3);
 
--- Session 4 has capacity 2 and ends up full (useful to test the capacity rule)
+-- A sessão 4 tem capacidade para 2 membros e fica lotada (útil para testar a regra de verificação da capacidade máxima)
 INSERT INTO Class_Enrollment (member, class_session, enrollment_date, status) VALUES
 (7,  1, '2026-11-15', 'Completed'),
 (8,  1, '2026-11-16', 'Completed'),
@@ -295,5 +285,3 @@ INSERT INTO Review
 (6, 'Excelente sessão de treino. Os exercícios foram desafiantes e as explicações ajudaram a melhorar a técnica.','2026-11-20', 5, 7, NULL, 1, NULL),
 (7, 'Treino muito completo e bem organizado. Gostei da variedade dos exercícios e do acompanhamento durante a sessão.','2026-11-27', 5, 8, NULL, 2, NULL),
 (8, 'A consulta foi esclarecedora e ajudou-me a perceber melhor a minha alimentação. Recomendo!','2026-11-20', 5, 7, NULL, NULL, 1);
-
-

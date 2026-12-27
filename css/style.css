@@ -1,601 +1,1330 @@
-/* CONFIGURAÇÕES GERAIS */
+/* 1. CONFIGURAÇÕES GERAIS */
 
+/* 
+   :root representa o elemento principal do documento HTML.
+   É utilizado para definir variáveis CSS globais, que podem
+   ser reutilizadas em qualquer parte do ficheiro
+*/
 :root {
-    --black: #101010;
-    --dark: #181818;
-    --dark-card: #202020;
-    --white: #ffffff;
-    --grey: #aaaaaa;
-    --lime: #d7ff00;
+    --black: #101010;       /* Cor preta principal do website */
+    --dark: #181818;        /* Cinzento escuro utilizado nos fundos */
+    --dark-card: #202020;   /* Cor de fundo dos cartões */
+    --white: #ffffff;       /* Cor branca */
+    --grey: #aaaaaa;        /* Cinzento utilizado em textos secundários */
+    --lime: #d7ff00;        /* Verde fluorescente característico do GRIND */
 }
 
+
+/*
+   Seletor universal (*):
+   Aplica estas propriedades a todos os elementos HTML
+*/
 * {
     box-sizing: border-box;
+    /* A largura e altura incluem o conteúdo, padding e border */
+
     margin: 0;
+    /* Remove as margens predefinidas dos elementos */
+
     padding: 0;
+    /* Remove os espaçamentos interiores predefinidos */
 }
 
+
+/*
+   Define o comportamento do deslocamento da página.
+   Quando o utilizador navega para uma secção através de um link,
+   o deslocamento é realizado de forma suave
+*/
 html {
     scroll-behavior: smooth;
 }
 
+
+/*
+   Configurações gerais do corpo da página.
+   Estas propriedades são herdadas por muitos elementos internos
+*/
 body {
     font-family: Arial, Helvetica, sans-serif;
+    /* Define o tipo de letra utilizado no website */
+
     background: var(--black);
+    /* Define o fundo principal através da variável --black */
+
     color: var(--white);
+    /* Define a cor geral do texto como branco */
+
     line-height: 1.6;
+    /* Define a altura das linhas para melhorar a legibilidade */
 }
 
+
+/*
+   Configurações gerais dos links
+*/
 a {
     text-decoration: none;
+    /* Remove o sublinhado predefinido dos links */
+
     color: inherit;
+    /* Faz com que o link herde a cor do elemento pai */
 }
 
+
+/*
+   Configurações gerais dos botões
+*/
 button {
     font-family: inherit;
+    /* Utiliza o mesmo tipo de letra do elemento pai */
+
     cursor: pointer;
+    /* Altera o cursor para uma mão quando passa sobre o botão */
 }
 
+/* 2. HEADER E NAVEGAÇÃO */
 
-/* HEADER E NAVEGAÇÃO */
 
+/*
+   Área superior do website, onde se encontra a navegação
+*/
 .site-header {
     background: var(--black);
+    /* Define o fundo preto do header */
+
     border-bottom: 1px solid #292929;
+    /* Adiciona uma linha inferior para separar o header do conteúdo */
+
     position: relative;
+    /* Permite posicionar elementos relativamente ao header */
+
     z-index: 10;
+    /* Define a prioridade de sobreposição do header */
 }
 
+
+/*
+   Organiza o conteúdo da barra de navegação
+*/
 .navbar {
     max-width: 1300px;
+    /* Impede que a barra de navegação ultrapasse 1300 píxeis */
+
     min-height: 90px;
+    /* Define uma altura mínima de 90 píxeis */
+
     margin: auto;
+    /* Centra horizontalmente a barra de navegação */
+
     padding: 10px 35px;
+    /* Define 10 píxeis de espaçamento vertical
+       e 35 píxeis de espaçamento horizontal */
 
     display: flex;
+    /* Ativa o modelo Flexbox para organizar os elementos */
+
     align-items: center;
+    /* Alinha os elementos verticalmente ao centro */
+
     justify-content: space-between;
+    /* Distribui os elementos horizontalmente,
+       colocando espaço entre eles */
+
     gap: 30px;
+    /* Define 30 píxeis de espaço entre os elementos */
 }
 
+
+/*
+   Organiza o logótipo do website
+*/
 .brand {
     display: flex;
+    /* Ativa o Flexbox */
+
     align-items: center;
+    /* Alinha o logótipo verticalmente ao centro */
 }
 
+
+/*
+   Define as dimensões e o comportamento da imagem do logótipo
+*/
 .brand img {
     width: 115px;
+    /* Define a largura do logótipo */
+
     height: 75px;
+    /* Define a altura do logótipo */
+
     object-fit: contain;
+    /* Mantém as proporções originais da imagem,
+       evitando que fique deformada */
 }
 
+
+/*
+   Organiza os links de navegação horizontalmente
+*/
 .nav-links {
     display: flex;
+    /* Ativa o Flexbox */
+
     align-items: center;
+    /* Alinha os links verticalmente ao centro */
+
     gap: 35px;
+    /* Define a distância entre os links */
 }
 
+
+/*
+   Define a aparência dos links da navegação
+*/
 .nav-links a {
     color: #dddddd;
+    /* Define a cor dos links */
+
     font-size: 14px;
+    /* Define o tamanho da letra */
+
     font-weight: bold;
+    /* Coloca o texto a negrito */
+
     text-transform: uppercase;
+    /* Converte o texto para maiúsculas */
+
     transition: color 0.2s;
+    /* Suaviza as alterações de cor durante 0,2 segundos */
 }
 
+
+/*
+   Efeito aplicado quando o cursor passa sobre um link.
+   A pseudoclasse :hover permite alterar a aparência
+   de um elemento durante a interação do utilizador
+*/
 .nav-links a:hover {
     color: var(--lime);
+    /* Altera a cor do link para verde fluorescente */
 }
 
+
+/*
+   Organiza os botões e outras ações da navegação
+*/
 .nav-actions {
     display: flex;
+    /* Coloca os elementos horizontalmente */
+
     align-items: center;
+    /* Alinha os elementos verticalmente ao centro */
+
     gap: 12px;
+    /* Define o espaçamento entre os elementos */
 }
 
+
+/*
+   Remove as margens dos formulários existentes na navegação
+*/
 .nav-actions form {
     margin: 0;
 }
 
 
-/* BOTÕES */
+/* 3. BOTÕES */
 
+
+/*
+   Seletor agrupado:
+   Aplica as mesmas propriedades aos dois tipos de botão,
+   evitando repetir código
+*/
 .btn-primary,
 .btn-outline {
     display: inline-flex;
+    /* Ativa o Flexbox, mantendo o botão em linha
+       com os restantes elementos */
+
     justify-content: center;
+    /* Centra horizontalmente o conteúdo do botão */
+
     align-items: center;
+    /* Centra verticalmente o conteúdo do botão */
 
     padding: 12px 23px;
+    /* Define o espaçamento interior do botão */
+
     font-size: 13px;
+    /* Define o tamanho da letra */
+
     font-weight: bold;
+    /* Coloca o texto a negrito */
+
     text-transform: uppercase;
+    /* Converte o texto para maiúsculas */
 
     border: 1px solid var(--lime);
+    /* Define uma borda de 1 píxel na cor verde */
+
     transition: 0.2s ease;
+    /* Suaviza as alterações visuais do botão */
 }
 
+
+/*
+   Estilo do botão principal
+*/
 .btn-primary {
     background: var(--lime);
+    /* Define o fundo verde fluorescente */
+
     color: var(--black);
+    /* Define o texto preto */
 }
 
+
+/*
+   Efeito do botão principal quando o cursor passa sobre ele
+*/
 .btn-primary:hover {
     background: white;
+    /* Altera o fundo para branco */
+
     border-color: white;
+    /* Altera também a cor da borda para branco */
 }
 
+
+/*
+   Estilo do botão secundário
+*/
 .btn-outline {
     background: transparent;
+    /* Torna o fundo transparente */
+
     color: var(--white);
+    /* Define o texto branco */
 }
 
+
+/*
+   Efeito do botão secundário ao passar o cursor
+*/
 .btn-outline:hover {
     background: var(--lime);
+    /* Altera o fundo para verde */
+
     color: var(--black);
+    /* Altera o texto para preto */
 }
 
 
-/* PÁGINAS DE LOGIN E REGISTO */
+/* 4. PÁGINAS DE LOGIN E REGISTO */
 
+
+/*
+   Área principal dos formulários de autenticação
+*/
 .page-main {
     width: 90%;
+    /* Ocupa 90% da largura disponível */
+
     max-width: 650px;
+    /* Limita a largura máxima a 650 píxeis */
+
     min-height: 65vh;
+    /* Define uma altura mínima equivalente a 65% da altura do ecrã */
 
     margin: 50px auto;
+    /* Define 50 píxeis de margem vertical
+       e centra horizontalmente o formulário */
+
     padding: 40px;
+    /* Cria espaço entre o conteúdo e os limites do formulário */
 
     background: var(--dark);
+    /* Define o fundo cinzento escuro */
+
     border: 1px solid #303030;
+    /* Adiciona uma borda discreta */
+
     border-radius: 8px;
+    /* Arredonda os cantos do formulário */
 }
 
+
+/*
+   Estilo dos títulos principais dos formulários
+*/
 .page-main h1 {
     color: var(--lime);
+    /* Define a cor verde do título */
+
     margin-bottom: 25px;
+    /* Cria espaço abaixo do título */
+
     font-size: 30px;
+    /* Define o tamanho da letra */
 }
 
+
+/*
+   Define o espaçamento superior dos parágrafos
+   existentes na área dos formulários
+*/
 .page-main p {
     margin-top: 15px;
 }
 
+
+/*
+   Faz com que o formulário ocupe toda a largura disponível
+*/
 .page-main form {
     width: 100%;
 }
 
+
+/*
+   Separa verticalmente os diferentes campos do formulário
+*/
 .page-main form div {
     margin-bottom: 20px;
 }
 
+
+/*
+   Configura as etiquetas dos campos
+*/
 .page-main label {
     display: block;
+    /* Faz com que cada etiqueta ocupe uma linha própria */
+
     margin-bottom: 8px;
+    /* Cria espaço entre a etiqueta e o campo correspondente */
+
     font-weight: bold;
+    /* Coloca o texto a negrito */
 }
 
+
+/*
+   Aplica o mesmo estilo aos campos de texto,
+   listas de seleção e áreas de texto
+*/
 .page-main input,
 .page-main select,
 .page-main textarea {
     width: 100%;
+    /* Faz com que os campos ocupem toda a largura disponível */
+
     padding: 13px;
+    /* Define o espaçamento interior dos campos */
 
     background: #101010;
+    /* Define o fundo escuro */
+
     color: white;
+    /* Define a cor do texto introduzido */
 
     border: 1px solid #444;
+    /* Adiciona uma borda cinzenta */
+
     border-radius: 4px;
+    /* Arredonda ligeiramente os cantos */
 
     font-size: 15px;
+    /* Define o tamanho da letra */
 }
 
+
+/*
+   Pseudoclasse :focus:
+   Aplica estas propriedades quando um campo é selecionado
+   pelo utilizador, por exemplo, ao clicar nele
+*/
 .page-main input:focus,
 .page-main select:focus,
 .page-main textarea:focus {
     outline: none;
+    /* Remove o contorno predefinido do navegador */
+
     border-color: var(--lime);
+    /* Altera a borda para verde fluorescente */
+
     box-shadow: 0 0 0 2px rgba(215, 255, 0, 0.15);
+    /* Adiciona uma sombra verde subtil à volta do campo */
 }
 
+
+/*
+   Estilo dos botões existentes nos formulários
+*/
 .page-main button {
     padding: 13px 25px;
+    /* Define o espaçamento interior do botão */
+
     background: var(--lime);
+    /* Define o fundo verde */
+
     color: var(--black);
+    /* Define o texto preto */
 
     border: none;
+    /* Remove a borda */
+
     border-radius: 4px;
+    /* Arredonda os cantos */
 
     font-weight: bold;
+    /* Coloca o texto a negrito */
 }
 
+
+/*
+   Altera o fundo do botão quando o cursor passa sobre ele
+*/
 .page-main button:hover {
     background: white;
 }
 
 
-/* HERO SECTION */
+/* 5. HERO SECTION - PÁGINA INICIAL */
 
+
+/*
+   Área principal da página inicial.
+   Remove as limitações de largura e os estilos de cartão
+   que possam ser aplicados às restantes páginas
+*/
 .home-main {
     width: 100%;
+    /* Ocupa toda a largura disponível */
+
     max-width: none;
+    /* Remove qualquer limite de largura máxima */
+
     min-height: 0;
+    /* Remove a altura mínima */
+
     margin: 0;
+    /* Remove as margens exteriores */
+
     padding: 0;
+    /* Remove os espaçamentos interiores */
 
     background: var(--black);
+    /* Define o fundo preto */
+
     border: none;
+    /* Remove a borda */
+
     border-radius: 0;
+    /* Remove os cantos arredondados */
+
     box-shadow: none;
+    /* Remove qualquer sombra */
 }
 
+
+/*
+   Secção principal de apresentação do website.
+   Contém a imagem de fundo, o título, a descrição e os botões
+*/
 .hero {
-    min-height: 650px;
-    padding: 100px 10%;
+    min-height: 100vh;
+    /* Define uma altura mínima igual à altura total do ecrã */
+
+    padding: 80px 10%;
+    /* Define 80 píxeis de espaçamento vertical
+       e 10% de espaçamento horizontal */
 
     display: flex;
+    /* Ativa o Flexbox para organizar o conteúdo */
+
     align-items: center;
-    justify-content: space-between;
+    /* Centra verticalmente o conteúdo */
+
+    justify-content: flex-start;
+    /* Alinha o conteúdo no início do eixo horizontal,
+       ou seja, à esquerda */
 
     position: relative;
-    overflow: hidden;
+    /* Permite posicionar elementos internos relativamente à hero */
 
-    background:
-        radial-gradient(
-            ellipse at 85% 50%,
-            rgba(215, 255, 0, 0.10),
-            transparent 40%
+    overflow: hidden;
+    /* Esconde elementos que ultrapassem os limites da secção */
+
+    background-image:
+        /* Primeira camada: escurece a fotografia para melhorar
+           a visibilidade do texto */
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
         ),
-        linear-gradient(120deg, #101010, #191919);
+
+        /* Segunda camada: fotografia de fundo da página inicial */
+        url("../images/backgroundindex.png");
+
+    background-size: 100% 100%;
+    /* Faz a imagem ocupar toda a largura e altura da secção.
+       Pode provocar alguma deformação da fotografia */
+
+    background-position: center;
+    /* Centra a imagem de fundo */
+
+    background-repeat: no-repeat;
+    /* Impede que a imagem se repita */
+
+    background-color: #101010;
+    /* Define a cor de fundo caso a imagem não carregue */
 }
 
+
+/*
+   Agrupa o título, o parágrafo e os botões da secção inicial
+*/
 .hero-content {
     max-width: 750px;
+    /* Limita a largura máxima do conteúdo */
+
     position: relative;
+    /* Permite controlar o posicionamento do conteúdo */
+
     z-index: 2;
+    /* Coloca o conteúdo à frente de elementos com prioridade inferior */
 }
 
+
+/*
+   Seletor agrupado:
+   Aplica o mesmo estilo às etiquetas da hero,
+   aos subtítulos das secções e à etiqueta da chamada à ação
+*/
 .hero-label,
 .section-heading > span,
 .cta-section > span {
     display: inline-block;
+    /* Permite controlar dimensões e espaçamentos
+       mantendo o elemento em linha */
+
     color: var(--lime);
+    /* Define a cor verde fluorescente */
+
     font-size: 13px;
+    /* Define o tamanho da letra */
+
     font-weight: bold;
+    /* Coloca o texto a negrito */
+
     letter-spacing: 4px;
+    /* Aumenta o espaço entre as letras */
+
     margin-bottom: 20px;
+    /* Cria espaço abaixo da etiqueta */
 }
 
+
+/*
+   Estilo do título principal da página inicial
+*/
 .hero h1 {
     color: var(--white);
+    /* Define o texto a branco */
+
     font-size: clamp(42px, 6vw, 82px);
+    /* Adapta o tamanho da letra à largura do ecrã.
+       O mínimo é 42px, o valor preferencial é 6vw
+       e o máximo é 82px */
+
     line-height: 1.05;
+    /* Define a distância entre linhas */
+
     font-weight: 900;
+    /* Utiliza um peso de letra muito forte */
+
     letter-spacing: -3px;
+    /* Aproxima as letras */
+
     margin-bottom: 25px;
+    /* Cria espaço abaixo do título */
 }
 
+
+/*
+   Destaca em verde as palavras que estão dentro de um span
+   nos títulos das diferentes secções
+*/
 .hero h1 span,
 .section-heading h2 span,
 .cta-section h2 span {
     color: var(--lime);
+    /* Define a cor verde fluorescente */
 }
 
+
+/*
+   Estilo do parágrafo da secção inicial.
+   O símbolo > seleciona apenas os parágrafos
+   que são filhos diretos de .hero-content
+*/
 .hero-content > p {
     color: #bbbbbb;
+    /* Define a cor cinzenta do texto */
+
     font-size: 18px;
+    /* Define o tamanho da letra */
+
     margin-bottom: 35px;
+    /* Cria espaço abaixo do parágrafo */
 }
 
+
+/*
+   Organiza os botões da secção inicial
+*/
 .hero-buttons {
     display: flex;
+    /* Coloca os botões lado a lado */
+
     flex-wrap: wrap;
+    /* Permite que os botões passem para outra linha
+       quando não existe espaço suficiente */
+
     gap: 15px;
+    /* Define o espaço entre os botões */
 }
 
+
+/*
+   Posiciona o indicador numérico 01
+   e o texto YOUR JOURNEY STARTS HERE
+*/
 .hero-number {
     position: absolute;
+    /* Permite posicionar o elemento relativamente à hero,
+       que tem position: relative */
+
     right: 10%;
+    /* Coloca o elemento a 10% do limite direito */
+
     bottom: 60px;
+    /* Coloca o elemento a 60 píxeis do fundo */
+
     text-align: right;
+    /* Alinha o texto à direita */
 }
 
+
+/*
+   Estilo do número 01
+*/
 .hero-number span {
     font-size: 90px;
+    /* Define o tamanho do número */
+
     line-height: 1;
-    color: rgba(215, 255, 0, 0.12);
+    /* Define a altura da linha */
+
+    color: rgba(215, 255, 0, 0.65);
+    /* Define o verde com 65% de opacidade */
+
     font-weight: 900;
+    /* Coloca o número com um peso de letra muito forte */
 }
 
+
+/*
+   Estilo do texto YOUR JOURNEY STARTS HERE
+*/
 .hero-number p {
-    color: var(--grey);
+    color: #ffffff;
+    /* Define o texto a branco */
+
+    opacity: 0.9;
+    /* Define uma opacidade de 90% */
+
     font-size: 11px;
+    /* Define o tamanho da letra */
+
     letter-spacing: 3px;
+    /* Aumenta o espaçamento entre letras */
+
+    line-height: 1.8;
+    /* Define a altura das linhas */
+
+    font-weight: 500;
+    /* Define um peso de letra intermédio */
 }
 
 
-/* SOBRE NÓS */
+/* 6. SECÇÃO SOBRE NÓS */
 
+
+/*
+   Organiza o conteúdo da secção Sobre Nós em duas colunas
+*/
 .about-section {
     padding: 100px 12%;
+    /* Define o espaçamento interior da secção */
+
     display: grid;
+    /* Ativa o CSS Grid */
+
     grid-template-columns: 1fr 1fr;
+    /* Cria duas colunas com a mesma proporção */
+
     align-items: center;
+    /* Alinha verticalmente o conteúdo ao centro */
+
     gap: 70px;
+    /* Define o espaço entre as duas colunas */
 
     background: #171717;
+    /* Define o fundo da secção */
 }
 
+
+/*
+   Estilo dos títulos das secções
+*/
 .section-heading h2 {
     color: var(--white);
+    /* Define a cor branca do título */
+
     font-size: clamp(30px, 4vw, 48px);
+    /* Adapta o tamanho da letra ao ecrã,
+       com um mínimo de 30px e um máximo de 48px */
+
     line-height: 1.15;
+    /* Define a altura das linhas */
+
     font-weight: 900;
+    /* Utiliza um peso de letra muito forte */
 }
 
+
+/*
+   Estilo do texto descritivo da secção Sobre Nós
+*/
 .about-text {
     color: #bbbbbb;
+    /* Define a cor cinzenta */
+
     font-size: 16px;
+    /* Define o tamanho da letra */
+
     line-height: 1.9;
+    /* Aumenta a distância entre linhas para melhorar a leitura */
 }
 
 
-/* SERVIÇOS */
+/* 7. SECÇÃO DE SERVIÇOS */
 
+
+/*
+   Define o espaçamento e o fundo da secção de serviços
+*/
 .services-section {
     padding: 100px 10%;
+    /* Define o espaçamento interior */
+
     background: var(--black);
+    /* Define o fundo preto */
 }
 
+
+/*
+   Cria espaço entre o título da secção e os cartões
+*/
 .services-section .section-heading {
     margin-bottom: 45px;
 }
 
+
+/*
+   Organiza os cartões de serviços numa grelha de três colunas
+*/
 .services-grid {
     display: grid;
+    /* Ativa o CSS Grid */
+
     grid-template-columns: repeat(3, 1fr);
+    /* Cria três colunas com a mesma largura */
+
     gap: 22px;
+    /* Define o espaço entre os cartões */
 }
 
+
+/*
+   Define a aparência individual de cada cartão
+*/
 .service-card {
     min-height: 260px;
+    /* Define a altura mínima do cartão */
+
     padding: 30px;
+    /* Define o espaçamento interior */
 
     background: var(--dark-card);
+    /* Define o fundo do cartão */
+
     border: 1px solid #333;
+    /* Adiciona uma borda cinzenta */
 
     transition: transform 0.25s, border-color 0.25s;
+    /* Suaviza o movimento do cartão e a alteração da borda */
 }
 
+
+/*
+   Efeito aplicado ao cartão quando o cursor passa sobre ele
+*/
 .service-card:hover {
     transform: translateY(-7px);
+    /* Desloca o cartão 7 píxeis para cima */
+
     border-color: var(--lime);
+    /* Altera a borda para verde */
 }
 
+
+/*
+   Estilo do número de cada serviço
+*/
 .service-number {
     color: var(--lime);
+    /* Define a cor verde */
+
     font-size: 15px;
+    /* Define o tamanho da letra */
+
     font-weight: bold;
+    /* Coloca o número a negrito */
 }
 
+
+/*
+   Estilo dos títulos dos cartões
+*/
 .service-card h3 {
     color: var(--white);
+    /* Define a cor branca */
+
     font-size: 21px;
+    /* Define o tamanho da letra */
+
     margin: 35px 0 15px;
+    /* Define 35px de margem superior,
+       0px nas laterais e 15px de margem inferior */
 }
 
+
+/*
+   Estilo das descrições dos cartões
+*/
 .service-card p {
     color: var(--grey);
+    /* Define a cor cinzenta */
+
     font-size: 14px;
+    /* Define o tamanho da letra */
+
     line-height: 1.8;
+    /* Define a altura das linhas */
 }
 
 
-/* CHAMADA À AÇÃO */
+/* 8. CHAMADA À AÇÃO (CALL TO ACTION) */
 
+
+/*
+   Secção destinada a incentivar o utilizador
+   a realizar uma ação, como criar uma conta
+*/
 .cta-section {
     padding: 100px 20px;
+    /* Define o espaçamento interior */
+
     text-align: center;
+    /* Centra horizontalmente o conteúdo */
 
     background: var(--dark);
+    /* Define o fundo cinzento escuro */
 }
 
+
+/*
+   Estilo do título da chamada à ação
+*/
 .cta-section h2 {
     color: var(--white);
+    /* Define o texto a branco */
+
     font-size: clamp(35px, 5vw, 60px);
+    /* Adapta o tamanho da letra à dimensão do ecrã */
+
     line-height: 1.15;
+    /* Define a altura das linhas */
+
     margin-bottom: 35px;
+    /* Cria espaço abaixo do título */
 }
 
+
+/*
+   Apresenta o botão principal como um elemento Flexbox em linha
+*/
 .cta-section .btn-primary {
     display: inline-flex;
 }
 
 
-/* FOOTER */
+/* 9. FOOTER */
 
+
+/*
+   Área inferior do website
+*/
 .site-footer {
     background: #080808;
+    /* Define o fundo escuro do footer */
+
     border-top: 1px solid #292929;
+    /* Cria uma linha de separação na parte superior */
+
     padding: 60px 10% 20px;
+    /* Define 60px no topo, 10% nas laterais e 20px no fundo */
 }
 
+
+/*
+   Organiza o conteúdo do footer em três colunas
+*/
 .footer-content {
     max-width: 1200px;
+    /* Limita a largura máxima do conteúdo */
+
     margin: auto;
+    /* Centra horizontalmente o conteúdo */
+
     display: grid;
+    /* Ativa o CSS Grid */
+
     grid-template-columns: 2fr 1fr 1fr;
+    /* Cria três colunas.
+       A primeira ocupa o dobro do espaço das restantes */
+
     gap: 50px;
+    /* Define o espaço entre as colunas */
+
     padding-bottom: 45px;
+    /* Cria espaço abaixo do conteúdo */
 }
 
+
+/*
+   Define as dimensões da imagem do logótipo no footer
+*/
 .footer-brand img {
     width: 125px;
+    /* Define a largura da imagem */
+
     height: 80px;
+    /* Define a altura da imagem */
+
     object-fit: contain;
+    /* Mantém as proporções originais da imagem */
 }
 
+
+/*
+   Estilo da descrição do ginásio no footer
+*/
 .footer-brand p {
     color: var(--grey);
+    /* Define a cor cinzenta */
+
     margin-top: 10px;
+    /* Cria espaço acima do parágrafo */
+
     max-width: 250px;
+    /* Limita a largura do texto */
 }
 
+
+/*
+   Organiza os links do footer verticalmente
+*/
 .footer-links {
     display: flex;
+    /* Ativa o Flexbox */
+
     flex-direction: column;
+    /* Organiza os elementos em coluna */
+
     gap: 12px;
+    /* Define o espaço entre os links */
 }
 
+
+/*
+   Estilo dos títulos das diferentes colunas do footer
+*/
 .footer-links h3 {
     color: var(--lime);
+    /* Define a cor verde */
+
     font-size: 15px;
+    /* Define o tamanho da letra */
+
     margin-bottom: 8px;
+    /* Cria espaço abaixo do título */
+
     text-transform: uppercase;
+    /* Converte o texto para maiúsculas */
 }
 
+
+/*
+   Estilo dos links do footer
+*/
 .footer-links a {
     color: var(--grey);
+    /* Define a cor cinzenta */
+
     font-size: 14px;
+    /* Define o tamanho da letra */
+
     transition: color 0.2s;
+    /* Suaviza as alterações de cor */
 }
 
+
+/*
+   Altera a cor dos links quando o cursor passa sobre eles
+*/
 .footer-links a:hover {
     color: var(--lime);
+    /* Altera a cor para verde */
 }
 
+
+/*
+   Área inferior do footer, normalmente utilizada
+   para apresentar informação de copyright
+*/
 .footer-bottom {
     border-top: 1px solid #292929;
+    /* Cria uma linha de separação superior */
+
     padding-top: 20px;
+    /* Cria espaço acima do conteúdo */
+
     text-align: center;
+    /* Centra horizontalmente o texto */
 }
 
+
+/*
+   Estilo do texto de copyright
+*/
 .footer-bottom p {
     color: #777;
+    /* Define uma cor cinzenta mais escura */
+
     font-size: 12px;
+    /* Define um tamanho de letra reduzido */
 }
 
 
-/* MENSAGENS */
+/* 10. MENSAGENS DE ERRO E SUCESSO */
 
+
+/*
+   Estilo das mensagens de erro apresentadas pelo PHP.
+   Exemplo: credenciais inválidas ou dados incorretos
+*/
 .error {
     margin: 15px 0;
+    /* Define margens verticais de 15px */
+
     padding: 12px 15px;
+    /* Define o espaçamento interior */
+
     border-left: 4px solid #dc3545;
+    /* Cria uma borda vermelha à esquerda */
+
     background: #3a1717;
+    /* Define um fundo vermelho escuro */
+
     color: #ffaaaa;
+    /* Define a cor clara do texto */
 }
 
+
+/*
+   Estilo das mensagens de sucesso apresentadas pelo PHP.
+   Exemplo: registo efetuado com sucesso
+*/
 .success {
     margin: 15px 0;
+    /* Define margens verticais */
+
     padding: 12px 15px;
+    /* Define o espaçamento interior */
+
     border-left: 4px solid var(--lime);
+    /* Cria uma borda verde à esquerda */
+
     background: #29320b;
+    /* Define um fundo verde escuro */
+
     color: var(--lime);
+    /* Define o texto a verde fluorescente */
 }
 
 
-/* RESPONSIVIDADE */
+/* 11. RESPONSIVIDADE - ECRÃS ATÉ 850 PÍXEIS */
 
+
+/*
+   Media query:
+   As regras seguintes só são aplicadas quando a largura
+   do ecrã é igual ou inferior a 850 píxeis.
+
+   Permite adaptar o website a tablets e ecrãs mais pequenos
+*/
 @media (max-width: 850px) {
 
+    /*
+       Permite que os elementos da navegação passem
+       para várias linhas quando não existe espaço suficiente
+    */
     .navbar {
         flex-wrap: wrap;
+        /* Permite a quebra de linha dos elementos */
+
         justify-content: center;
+        /* Centra horizontalmente os elementos */
+
         padding: 15px 20px;
+        /* Reduz o espaçamento da navegação */
     }
 
+
+    /*
+       Reduz a distância entre os links de navegação
+    */
     .nav-links {
         gap: 18px;
     }
 
+
+    /*
+       Reduz o espaçamento horizontal da hero
+    */
     .hero {
         padding: 80px 7%;
     }
 
+
+    /*
+       Esconde o indicador 01 em ecrãs mais pequenos,
+       evitando que ocupe espaço desnecessário
+    */
     .hero-number {
         display: none;
     }
 
+
+    /*
+       Transforma a secção Sobre Nós numa única coluna
+    */
     .about-section {
         grid-template-columns: 1fr;
+        /* Passa de duas colunas para uma */
+
         gap: 30px;
+        /* Reduz o espaço entre os elementos */
+
         padding: 75px 8%;
+        /* Reduz o espaçamento interior */
     }
 
+
+    /*
+       Organiza os cartões de serviços numa única coluna
+    */
     .services-grid {
         grid-template-columns: 1fr;
     }
 
+
+    /*
+       Passa o footer para duas colunas
+    */
     .footer-content {
         grid-template-columns: 1fr 1fr;
     }
 }
 
+
+/* 12. RESPONSIVIDADE - ECRÃS ATÉ 550 PÍXEIS */
+
+
+/*
+   Media query para telemóveis.
+   As regras seguintes são aplicadas quando a largura
+   do ecrã é igual ou inferior a 550 píxeis
+*/
 @media (max-width: 550px) {
 
+    /*
+       Reduz o espaço entre os elementos da navegação
+    */
     .navbar {
         gap: 12px;
     }
 
+
+    /*
+       Reduz as dimensões do logótipo em telemóveis
+    */
     .brand img {
         width: 95px;
         height: 65px;
     }
 
+
+    /*
+       Faz com que os links ocupem toda a largura disponível,
+       ficando centrados e podendo passar para várias linhas
+    */
     .nav-links {
         width: 100%;
+        /* Ocupa toda a largura disponível */
+
         justify-content: center;
+        /* Centra os links */
+
         flex-wrap: wrap;
+        /* Permite que os links passem para outras linhas */
+
         gap: 15px;
+        /* Define o espaço entre os links */
     }
 
-    .nav-links a {
-        font-size: 11px;
-    }
 
-    .nav-actions {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .hero {
-        min-height: 520px;
-        padding: 65px 7%;
-    }
-
-    .hero h1 {
-        letter-spacing: -1px;
-    }
-
-    .hero-content > p {
-        font-size: 15px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .about-section,
-    .services-section {
-        padding: 65px 7%;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .page-main {
-        width: 94%;
-        margin: 25px auto;
-        padding: 25px;
-    }
-}
+    /*
+       Reduz o tamanho da letra
 
 
-/*ÁREA DO MEMBRO (só matéria dos slides de CSS: caixas, cores, variáveis, tabelas e flexbox)*/
+/* ÁREA DO MEMBRO */
 
 /* As classes "member-..." só são usadas nas páginas da pasta member/.
    As cores vêm das variáveis definidas no início do ficheiro (var(--lime), var(--dark), ...),
@@ -603,6 +1332,7 @@ button {
 
 /* Zona principal das páginas do membro: mais larga do que a do login */
 /* Ligada pelo header.php através de $mainClass = 'member-main' em cada página */
+
 .member-main {
     width: 90%;
     max-width: 1000px;

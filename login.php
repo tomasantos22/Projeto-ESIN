@@ -25,6 +25,7 @@ if (isLoggedIn()) {
 
 // Verifica se o formulário do login foi submetido através do método POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     verifyCsrf(); // Verifica se o token CSRF enviado pelo formulário é válido
 
     $email = strtolower(trim($_POST['email'] ?? '')); // Recolher o email introduzido no formulário
@@ -60,24 +61,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Entrar';
+$pageTitle = 'Iniciar sessão';
 require_once __DIR__ . '/templates/header.php';
 
+// Apresentar mensagens temporárias ao utilizador, como mensagens de sucesso, erro ou aviso no HTML
 foreach (takeMessages() as $message): ?>
     <p class="<?= e($message['type']) ?>">
         <?= e($message['text']) ?>
     </p>
 <?php endforeach; ?>
 
-<h1>Iniciar sessão</h1>
-
-<?php if ($error !== ''): ?>
-    <p class="error">
+<?php
+// Mostrar mensagens de erro se existirem no HTML
+if ($error !== ''): ?>
+    <p class="error"> 
         <?= e($error) ?>
     </p>
 <?php endif; ?>
 
+<h1>Iniciar sessão</h1>
+
+<!-- Início do formulário HTML, através do método POST, 
+os dados do formulário serão enviados para a página register.php -->
+<!-- value guarda o valor do nome introduzido pelo utilizador no formulário,
+para que se mantenha preenchido caso haja erros -->
+
 <form method="POST" action="/login.php">
+
     <?php csrfField(); ?>
 
     <div>
