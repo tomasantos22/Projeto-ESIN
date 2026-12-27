@@ -10,7 +10,7 @@ requireRole('admin');
 $db = getDatabaseConnection();
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Pesquisa opcional por nome ou email: /admin/users.php?q=ana
@@ -62,7 +62,7 @@ $roleBadges = [ //MAPEIA A COLUNA IS_* PARA TEXTO VISIBEL E A CLASSE CSS DA ETIQ
 $myId = currentUserId(); //GUARDA ID DO ADMINISTRADOR ATUALMENTE AUTENTICADO
 
 // ---------------------------------------------------------------
-// 2. HTML
+//  HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Utilizadores';
 require __DIR__ . '/../templates/admin_header.php';
@@ -99,7 +99,7 @@ require __DIR__ . '/../templates/admin_header.php';
             </div>
             <div class="admin-field">
                 <label for="password">Password</label> <!-- CAMPO PASSWPRD, OBRIGATORIO AO CRIAR E OPCIONAL AO EDITAR -->
-                <?php /* Ao criar é obrigatória. Ao editar, em branco = manter a atual */ ?>
+                 <!-- Ao criar é obrigatória. Ao editar, em branco = manter a atual -->  
                 <input type="password" id="password" name="password" minlength="8"
                        autocomplete="new-password" <?= $editUser ? '' : 'required' ?>>
                 <?php if ($editUser): ?>

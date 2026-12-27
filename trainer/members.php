@@ -10,7 +10,7 @@ $db = getDatabaseConnection();
 $me = currentUserId();
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Filtro opcional por sessão: /trainer/members.php?session=4 (vem do botão "Ver inscritos").
@@ -53,7 +53,7 @@ $enrollments = $stmt->fetchAll(); //GUARDA TODAS AS INSCRIÇOES DEVOLVIDAS
 $statusBadges = ['Active' => 'badge-ok', 'Completed' => 'badge-info', 'Cancelled' => 'badge-muted'];
 
 // ---------------------------------------------------------------
-// 2. HTML
+//  HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Membros'; //TITULO DE PAGINA PARA CABEÇALHO
 require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE STAFF

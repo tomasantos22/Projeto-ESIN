@@ -10,7 +10,7 @@ requireRole('admin');
 $db = getDatabaseConnection();
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+//  Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // BUSCA TODOS OS UTILIZADORES PARA O SELECT DE ESCOLHA
@@ -50,7 +50,7 @@ $roleLabels = [ //MAPEIA AS CHAVES INTERNAS PARA ROTULOS EM PORTUGUES
 ];
 
 // ---------------------------------------------------------------
-// 2. HTML
+// HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Papéis';
 require __DIR__ . '/../templates/admin_header.php';

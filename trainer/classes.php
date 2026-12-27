@@ -10,7 +10,7 @@ $db = getDatabaseConnection();
 $me = currentUserId();
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+//  Consultar os dados antes de escrever HTML
 // ---------------------------------------------------------------
 
 // Aulas atribuídas a este treinador (Trainer_Assignment liga o treinador à aula).
@@ -53,7 +53,7 @@ foreach ($stmt->fetchAll() as $session) { //PERCORRE TODAS AS SESSOES DEVOLVIDAS
 }
 
 // ---------------------------------------------------------------
-// 2. HTML
+// HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Aulas'; //TITULO DA PAGINA PARA CABEÇALHO
 require __DIR__ . '/../templates/staff_header.php';//INCLUI CABEÇALHO COMUM DE STAFF

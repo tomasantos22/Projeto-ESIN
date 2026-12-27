@@ -20,10 +20,13 @@ $adminLinks = [
     'dashboard.php'   => 'Painel',
     'classes.php'     => 'Aulas',
     'sessions.php'    => 'Sessões',
+    'enrollments.php' => 'Inscrições',
     'assignments.php' => 'Treinadores',
     'equipment.php'   => 'Equipamento',
     'users.php'       => 'Utilizadores',
     'roles.php'       => 'Papéis',
+    'profiles.php'    => 'Perfis',
+    'appointments.php' => 'Treinos e consultas',
 ];
 ?>
 <?php /* O style.css já é carregado pelo header.php; este ficheiro só tem os estilos da administração */ ?>

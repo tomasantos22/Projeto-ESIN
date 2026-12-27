@@ -9,7 +9,7 @@ requireRole('admin');
 $db = getDatabaseConnection();
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados antes de escrever HTML
 // ---------------------------------------------------------------
 
 // Números do resumo: cada subquery conta uma coisa. date('now') é a data de hoje no SQLite.
@@ -81,7 +81,7 @@ $consultations = $db->query( //EXECUTA A CONSULTA DAS PROXIMAS CONSULTAS
 //GUARDA TODAS AS CONSUTLAS DEVOLVIDAS
 
 // ---------------------------------------------------------------
-// 2. HTML
+// HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Painel';
 require __DIR__ . '/../templates/admin_header.php';

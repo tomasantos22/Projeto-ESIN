@@ -13,7 +13,7 @@ $db = getDatabaseConnection();
 const SESSION_STATUSES = ['Scheduled', 'Completed', 'Cancelled'];
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+//Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // VAI BUSCAR TODAS AS AULAS ORDENADAS PELO NOME PARA PREENCHER OS SELECT DO FORMULARIO E FILTRO
@@ -77,7 +77,7 @@ $statusBadges = ['Scheduled' => 'badge-info', 'Completed' => 'badge-ok', 'Cancel
 $selectedClass = $editSession['fitness_class'] ?? $filterClass;
 
 // ---------------------------------------------------------------
-// 2. HTML
+//  HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Sessões'; //TITULO DA PAGINA
 require __DIR__ . '/../templates/admin_header.php';
@@ -98,7 +98,7 @@ require __DIR__ . '/../templates/admin_header.php';
     <form method="post" action="/admin/action_save_session.php">
         <?php csrfField(); ?>
         <?php if ($editSession): ?>
-            <?php /* APENAS QUANDO SE ESTA A EDITAR, ENVIA O SESSION ID ESCONDIDO PARA FAZER UPDATE EM VEZ DE INSERT NO SAVE SESSION*/ ?>
+             <!--APENAS QUANDO SE ESTA A EDITAR, ENVIA O SESSION ID ESCONDIDO PARA FAZER UPDATE EM VEZ DE INSERT NO SAVE SESSION --> 
             <input type="hidden" name="session_id" value="<?= (int) $editSession['session_id'] ?>">
         <?php endif; ?>
 
@@ -153,7 +153,7 @@ require __DIR__ . '/../templates/admin_header.php';
     </form>
 </section>
 
-<?php /* Filtros: GET, porque só lêem dados (não precisam de token). Aula e estado combinam-se */ ?>
+ <!--  Filtros: GET, porque só lêem dados (não precisam de token). Aula e estado combinam-se-->  
 <form method="get" class="admin-filters"> <!-- FORMULARIO GET -->
     <select name="class">  <!-- FILTRAR POR AULA, MANTENDO SELECTED EM FILTERCLASS -->
         <option value="">Todas as aulas</option>

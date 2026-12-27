@@ -15,7 +15,7 @@ $me = currentUserId();
 const TRAINING_STATUSES = ['Scheduled', 'Completed', 'Cancelled']; //LISTA BRANCA DOS ESTADOS VALIDOS
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+//  Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Filtro opcional por estado: /trainer/sessions.php?status=Completed
@@ -55,7 +55,7 @@ $statusBadges = ['Scheduled' => 'badge-info', 'Completed' => 'badge-ok', 'Cancel
 $today = date('Y-m-d'); //GUARDA  A DATA DE HOJE EM FORMATO ISO PARA COMPARAR COM A DATA DE TREINO
 
 // ---------------------------------------------------------------
-// 2. HTML
+// HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Treinos pessoais'; //TITULO DA PAGINA PARA CABEÇALHO
 require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE STAFF

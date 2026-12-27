@@ -10,7 +10,7 @@ requireRole('admin');
 $db = getDatabaseConnection();
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Aulas para o <select>.
@@ -51,7 +51,7 @@ $assignments = $db->query(
 )->fetchAll();
 
 // ---------------------------------------------------------------
-// 2. HTML
+//  HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Treinadores'; //TITULO PAGINNA
 require __DIR__ . '/../templates/admin_header.php';
@@ -91,7 +91,7 @@ require __DIR__ . '/../templates/admin_header.php';
             </div>
             <div class="admin-field">
                 <label for="start_date">Data de início</label> <!-- CAMPO DATA -->
-                <?php /* Por defeito, a data de hoje */ ?> <!-- INPUT DE DATA OBRIGATORIO E PREPREENCHIDO COM A DATA ATUAL -->
+              <!--  Por defeito, a data de hoje --> <!-- INPUT DE DATA OBRIGATORIO E PREPREENCHIDO COM A DATA ATUAL -->
                 <input type="date" id="start_date" name="start_date" required value="<?= e(date('Y-m-d')) ?>">
             </div>
         </div>

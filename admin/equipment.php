@@ -13,7 +13,7 @@ $db = getDatabaseConnection();
 const AVAILABILITIES = ['Available', 'In use', 'Maintenance'];
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Filtro opcional: /admin/equipment.php?availability=Maintenance
@@ -56,7 +56,7 @@ $equipmentList = $stmt->fetchAll(); //GUARDA OS EQUIPAMENTOS DEVOLVIDOS
 $availabilityBadges = ['Available' => 'badge-ok', 'In use' => 'badge-warn', 'Maintenance' => 'badge-bad'];
 
 // ---------------------------------------------------------------
-// 2. HTML
+//  HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Equipamento'; //TITULO DA PAGINA
 require __DIR__ . '/../templates/admin_header.php';
@@ -71,7 +71,7 @@ require __DIR__ . '/../templates/admin_header.php';
     <form method="post" action="/admin/action_save_equipment.php"> <!-- ENVIA POR POST O SCRIPT PARA SAVE -->
         <?php csrfField(); ?> <!-- TOKEN CSRF -->
         <?php if ($editEquipment): ?> <!-- SO SE SE ESTIVER A EDITAR, ENVIA O EQUIPMENT ID ESCONDIDO PARA O SCRIPT DECVIDIR ENTRE UPDATE E INSERT -->
-            <?php /* Só existe ao editar: o script de ação usa-o para decidir entre UPDATE e INSERT */ ?>
+             <!-- Só existe ao editar: o script de ação usa-o para decidir entre UPDATE e INSERT -->  
             <input type="hidden" name="equipment_id" value="<?= (int) $editEquipment['equipment_id'] ?>">
         <?php endif; ?>
 
@@ -82,7 +82,7 @@ require __DIR__ . '/../templates/admin_header.php';
             </div>
             <div class="admin-field">
                 <label for="type">Tipo</label> <!-- CAMPO TIPO -->
-                <?php /* list="..." liga o campo a uma <datalist>: sugere os tipos existentes, mas deixa escrever outro */ ?>
+                 <!-- list="..." liga o campo a uma <datalist>: sugere os tipos existentes, mas deixa escrever outro --> 
                 <input id="type" name="type" maxlength="50" required list="type-list"
                        value="<?= e($editEquipment['type'] ?? '') ?>">
                 <datalist id="type-list"> <!-- LISTA DE SUGESTOES -->

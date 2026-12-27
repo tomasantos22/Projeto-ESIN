@@ -12,7 +12,7 @@ $db = getDatabaseConnection();
 $me = currentUserId(); //GUARDA ID DO TREINADOR COM SESSAO INICIADA
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Nome do treinador.
@@ -83,7 +83,7 @@ $stmt->execute([$me]); //EXECUTA COM O ID DO TREINADOR
 $trainings = $stmt->fetchAll();//GUARDA OS TREINOS DEVOLVIDOS
  
 // ---------------------------------------------------------------
-// 2. HTML
+// HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Painel do treinador'; //DEFINE TITULO DA PAGINA
 require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE STAFF

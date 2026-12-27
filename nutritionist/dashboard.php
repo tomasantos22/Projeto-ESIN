@@ -12,7 +12,7 @@ $db = getDatabaseConnection();
 $me = currentUserId(); //GUARDA ID DO NUTRICIONISTA COM SESSAP INICIADA
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+//  Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Nome do nutricionista.
@@ -53,7 +53,7 @@ $stmt->execute([$me]); //EXECUTA COM O ID DO NUTRICIONISTA
 $consultations = $stmt->fetchAll(); //GUARDA TODAS AS CONSULTAS DEVOLVIDAS
 
 // ---------------------------------------------------------------
-// 2. HTML
+//HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Painel do nutricionista'; //DEFINE TITULO DA PAGINA PARA O CABEÇALHO
 require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE STAFF

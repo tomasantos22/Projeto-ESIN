@@ -15,7 +15,7 @@ $me = currentUserId(); //GUARDA O ID DO NUTRICIONISTA AUTENTICADO PARA ISOLAR AS
 const CONSULTATION_STATUSES = ['Scheduled', 'Completed', 'Cancelled']; //LISTA BRANCA DE ESTADOS VALIDOS
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Filtro opcional por estado: /nutritionist/consultations.php?status=Completed
@@ -49,12 +49,12 @@ $statusBadges = ['Scheduled' => 'badge-info', 'Completed' => 'badge-ok', 'Cancel
 $today = date('Y-m-d'); //GUARDA A DATA DE HOJE PARA VERIFICAR SE A CONSULTA JÁ PODE SER CONCLUÍDA
 
 // ---------------------------------------------------------------
-// 2. HTML
+// HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Consultas'; //TITULO DA PÁGINA PARA CABEÇALHO
 require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE STAFF
 ?>
-<!-- HTML -->
+
 <h1>Consultas</h1> <!-- TITULO PRINCIPAL DA PÁGINA -->
 <p class="admin-note">Marca como concluída uma consulta que já aconteceu, ou cancela uma consulta agendada.</p> <!-- NOTA COM REGRAS DE TRANSIÇÃO DE ESTADO -->
 

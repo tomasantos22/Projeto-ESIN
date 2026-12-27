@@ -9,7 +9,7 @@ requireRole('admin'); //SO PODE SER ADMINISTRADOR
 $db = getDatabaseConnection(); //Abre a ligação à base de dados e guarda-a na variável $db.
 
 // ---------------------------------------------------------------
-// 1. Consultar os dados ANTES de escrever HTML
+// Consultar os dados ANTES de escrever HTML
 // ---------------------------------------------------------------
 
 // Modo de edição: /admin/classes.php?edit=3 pré-preenche o formuláriO.
@@ -45,7 +45,7 @@ $classes = $db->query( //VAI BUSCAR TODAS AS AILAS
 )->fetchAll();
 
 // ---------------------------------------------------------------
-// 2. HTML
+//  HTML
 // ---------------------------------------------------------------
 $pageTitle = 'Aulas'; //TITULO D PAGINA
 require __DIR__ . '/../templates/admin_header.php';
@@ -57,7 +57,7 @@ require __DIR__ . '/../templates/admin_header.php';
 <section class="admin-card"> <!-- ABRE CARTAO DO FORMULARIO -->
     <h2><?= $editClass ? 'Editar aula' : 'Nova aula' ?></h2> <!-- SE EDITCLASS TIVER DADOS MOSTRA EDITAR AULA, CASO SEJA NULL MOSTRA NOVA AULA -->
 
-    <?php /* O formulário submete para o script de AÇÃO, e não para esta página */ ?>
+    <!--  O formulário submete para o script de AÇÃO, e não para esta página -->
     <form method="post" action="/admin/action_save_class.php"> <!-- CRIA SE O POST PARA ENVIAR OS DADOS PARA SAVE CLASS -->
         <?php csrfField(); ?> <!-- CAMPO ESCONDIDO COM TOKEN DE SEGURANÇA -->
         <?php if ($editClass): ?> <!-- SE ESTIVERMOS A EDITAR: -->
@@ -100,7 +100,7 @@ require __DIR__ . '/../templates/admin_header.php';
                 <td><?= e($class['description']) ?></td> <!-- MOSTRA DESCRICAO -->
                 <td><?= (int) $class['sessions'] ?></td> <!-- MOSTRA NUMERO DE SESSOES CONTADO PELA 1 SUBQUERY FORÇADO A INTEIRO -->
                 <td> <!-- TREINADORES -->
-                    <?php /* Nomes dos treinadores; se for NULL (sem atribuições) mostra um aviso */ ?>
+                     <!--   Nomes dos treinadores; se for NULL (sem atribuições) mostra um aviso -->
                     <?php if ($class['trainer_names'] !== null): ?> <!-- VERIFICA SE A 2 SUBQUERY ENCONTROU ALGUM TREINADOR -->
                         <?= e($class['trainer_names']) ?> <!-- SE ENCONTROU ESCREVE OS NOMES -->
                     <?php else: ?> <!-- SE NAO -->
@@ -112,7 +112,7 @@ require __DIR__ . '/../templates/admin_header.php';
                     <a class="admin-button admin-button-small" 
                        href="/admin/classes.php?edit=<?= (int) $class['class_id'] ?>">Editar</a> <!-- BOTAO EDITAR: LINK GET QUE RECARREGA ESTA MESMA PAGINA COM EDIT=ID -->
 
-                    <?php /* FORMULARIO POST PARA ELIMINAR A AULA, ANTES DE ENVIAR PEDE CONFIRMAÇAO AO UTILIZADOR */ ?>
+                     <!-- FORMULARIO POST PARA ELIMINAR A AULA, ANTES DE ENVIAR PEDE CONFIRMAÇAO AO UTILIZADOR --> 
                     <form method="post" action="/admin/action_delete_class.php" class="admin-inline"
                           onsubmit="return confirm('Eliminar esta aula apaga também as sessões, inscrições e avaliações. Continuar?');">
                         <?php csrfField(); ?> <!-- TOKEN CSRF PARA PROTEGER O PEDIDO DE ELIMINACAO -->
