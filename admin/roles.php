@@ -101,14 +101,9 @@ require __DIR__ . '/../templates/admin_header.php';
                 </td>
                 <td> <!-- COLUNA ACAO-->
                     <?php if ($data !== false): ?> <!-- 1: O TULIZADOR JA TEM PAPEIS LOGO A ACAO É REMOVER-->
-                        <!-- FORMULARIO POST PARA REMOCAO COM CONFIRMACAO NO BROWSER-->
-                        <form method="post" action="/admin/action_remove_role.php" class="admin-inline"
-                              onsubmit="return confirm('Remover este papel apaga também os dados que dependem dele (inscrições, treinos, consultas, atribuições...). Continuar?');">
-                            <?php csrfField(); ?> <!-- CAMPO OCULTO COM TOKEN CSRF-->
-                            <input type="hidden" name="user_id" value="<?= (int) $selected['id'] ?>"> <!-- ENVIA CHAVE OCULTA DO PAPEL A REMOVER -->
-                            <input type="hidden" name="role" value="<?= e($role) ?>">
-                            <button class="admin-button admin-button-small admin-button-danger" type="submit">Remover</button> <!-- BOTAO VERMELHO DE REMOCAO-->
-                        </form>
+                        <!-- BOTAO REMOVER: LINK PARA A PAGINA DE CONFIRMACAO , ENVIA O ID DO UTILIZADOR E O PAPEL PELO URL -->
+                       <a class="admin-button admin-button-small admin-button-danger"
+                            href="/admin/confirm.php?do=remove_role&amp;id=<?= (int) $selected['id'] ?>&amp;role=<?= e($role) ?>">Remover</a>
 
                         <!-- 2:NAO TEM PAPEL E É TRAINER OU NUTRICIONIST-->
                     <?php elseif ($role === 'trainer' || $role === 'nutritionist'): ?>

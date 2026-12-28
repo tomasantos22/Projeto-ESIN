@@ -114,14 +114,10 @@ require __DIR__ . '/../templates/admin_header.php';
                 <td><?= e($assignment['start_date']) ?></td>
                 <td><?= e($assignment['admin_name']) ?></td>
                 <td class="admin-actions">
-                   <!-- FORMULARI POST PARA REMOVER COM CONFIRMACAO NO BROWSER, TOKEN CSRF -->
-                    <form method="post" action="/admin/action_delete_assignment.php" class="admin-inline" 
-                          onsubmit="return confirm('Remover este treinador da aula?');">
-                        <?php csrfField(); ?>
-                        <input type="hidden" name="trainer" value="<?= (int) $assignment['trainer'] ?>"> <!-- ENVIA O POST DO ID DO TREINADOR -->
-                        <input type="hidden" name="fitness_class" value="<?= (int) $assignment['fitness_class'] ?>"> <!-- ENVIA POST DO ID DA AULA -->
-                        <button class="admin-button admin-button-small admin-button-danger" type="submit">Remover</button> <!-- BOTAO VERMELHO DE REMOCAO -->
-                    </form>
+                   
+  <!-- BOTAO REMOVER: LINK PARA A PAGINA DE CONFIRMACAO, ENVIA OS DOIS IDS (TREINADOR E AULA) PELO URL -->
+              <a class="admin-button admin-button-small admin-button-danger"
+                  href="/admin/confirm.php?do=delete_assignment&amp;trainer=<?= (int) $assignment['trainer'] ?>&amp;class=<?= (int) $assignment['fitness_class'] ?>">Remover</a>
                 </td>
             </tr>
         <?php endforeach; ?>

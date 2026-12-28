@@ -112,13 +112,9 @@ require __DIR__ . '/../templates/admin_header.php';
                     <a class="admin-button admin-button-small" 
                        href="/admin/classes.php?edit=<?= (int) $class['class_id'] ?>">Editar</a> <!-- BOTAO EDITAR: LINK GET QUE RECARREGA ESTA MESMA PAGINA COM EDIT=ID -->
 
-                     <!-- FORMULARIO POST PARA ELIMINAR A AULA, ANTES DE ENVIAR PEDE CONFIRMAÇAO AO UTILIZADOR --> 
-                    <form method="post" action="/admin/action_delete_class.php" class="admin-inline"
-                          onsubmit="return confirm('Eliminar esta aula apaga também as sessões, inscrições e avaliações. Continuar?');">
-                        <?php csrfField(); ?> <!-- TOKEN CSRF PARA PROTEGER O PEDIDO DE ELIMINACAO -->
-                        <input type="hidden" name="class_id" value="<?= (int) $class['class_id'] ?>"> <!-- ENVIA ESCONDIDO O ID DA AULA A ELIMINAR -->
-                        <button class="admin-button admin-button-small admin-button-danger" type="submit">Eliminar</button> <!-- BOTAO VERMELHO ELIMINAR -->
-                    </form>
+                     <!--  BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT) --> 
+                    <a class="admin-button admin-button-small admin-button-danger"
+   href="/admin/confirm.php?do=delete_class&amp;id=<?= (int) $class['class_id'] ?>">Eliminar</a>
                 </td>
             </tr>
         <?php endforeach; ?>

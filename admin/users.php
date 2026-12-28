@@ -151,13 +151,9 @@ require __DIR__ . '/../templates/admin_header.php';
                     <?php if ((int) $user['id'] === $myId): ?> <!-- SE FOR NA PROPRIA CONTA MOSTRA O BOTAO DESATIVADO (DISABLE) -->
                         <!--  Um admin não pode eliminar a própria conta--> 
                         <button class="admin-button admin-button-small admin-button-danger" type="button" disabled>Eliminar</button>
-                    <?php else: ?> <!-- PARA OS OUTROS UTILIZADORES, FORMULARIO POST DE ELIMINACAO COM CONFIRMACAO -->
-                        <form method="post" action="/admin/action_delete_user.php" class="admin-inline"
-                              onsubmit="return confirm('Eliminar este utilizador apaga também todos os dados associados (inscrições, treinos, consultas, avaliações). Continuar?');">
-                            <?php csrfField(); ?> <!-- TOKEN CSRF -->
-                            <input type="hidden" name="user_id" value="<?= (int) $user['id'] ?>"> <!-- ENVIA O ID DO UTILIZADOR ESCONDIDO A ELIMINAR -->
-                            <button class="admin-button admin-button-small admin-button-danger" type="submit">Eliminar</button> <!-- BOTAO VERMELHO DE ELIMINACAO -->
-                        </form>
+                    <?php else: ?> <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT), ENVIA O ID DO UTILIZADOR PELO URL -->
+                        <a class="admin-button admin-button-small admin-button-danger"
+                          href="/admin/confirm.php?do=delete_user&amp;id=<?= (int) $user['id'] ?>">Eliminar</a>
                     <?php endif; ?>
                 </td>
             </tr>
