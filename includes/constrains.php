@@ -198,7 +198,7 @@ function validateConsultationOverlapUpdate(
     // Se existir uma sobreposição, impedir a atualização
     if ($hasOverlap === 1) {
         throw new RuntimeException(
-            'This consultation overlaps another booking.'
+            'Esta consulta de nutrição tem sobreposição com outra marcação .'
         );
     }
 }

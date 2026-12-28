@@ -103,7 +103,7 @@ function currentUserHasRole(string $role): bool
 function requireLogin(): void
 {
     if (!isLoggedIn()) { // Verifica se o utilizador não tem sessão iniciada
-        addMessage('error', 'Porfavor faça login para continuar.');
+        addMessage('error', 'Por favor faça login para continuar.');
         redirect('/login.php');
     }
 }
