@@ -144,12 +144,9 @@ require __DIR__ . '/../templates/admin_header.php';
                 <td class="admin-actions"> <!-- COLUNA DE AÇOES --> 
                     <a class="admin-button admin-button-small" 
                        href="/admin/equipment.php?edit=<?= (int) $item['equipment_id'] ?>">Editar</a> <!-- BOTAO EDITAR, ENTRA EM MODO EDICAO E CRIA FORMULARIO POST PARA ELIMINAR COM CONFIRMACAO -->
-                    <form method="post" action="/admin/action_delete_equipment.php" class="admin-inline"
-                          onsubmit="return confirm('Eliminar este equipamento também o remove dos treinos pessoais onde foi usado. Continuar?');">
-                        <?php csrfField(); ?> <!-- TOKEN CSRF -->
-                        <input type="hidden" name="equipment_id" value="<?= (int) $item['equipment_id'] ?>">
-                        <button class="admin-button admin-button-small admin-button-danger" type="submit">Eliminar</button> <!-- BOTAO VERMELHO ELIMINAR -->
-                    </form>
+                    <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT), ENVIA O ID DO EQUIPAMENTO PELO URL -->
+                    <a class="admin-button admin-button-small admin-button-danger"
+                       href="/admin/confirm.php?do=delete_equipment&amp;id=<?= (int) $item['equipment_id'] ?>">Eliminar</a>
                 </td>
             </tr>
         <?php endforeach; ?>

@@ -105,14 +105,9 @@ require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE
                                 <button class="admin-button admin-button-small" type="submit">Concluir</button> <!-- BOTAO DE SUBMISSAO PARA CONCLUIR -->
                             </form>
                         <?php endif; ?>
-                        <!-- FORMULARIO POST PARA CANCELAR O TREINO COM CONFIRMAÇAO NO BROWSER ANTES DE ENVIAR -->
-                        <form method="post" action="/trainer/action_training_status.php" class="admin-inline" 
-                              onsubmit="return confirm('Cancelar este treino?');">
-                            <?php csrfField(); ?>
-                            <input type="hidden" name="session_id" value="<?= (int) $training['personal_session_id'] ?>">
-                            <input type="hidden" name="status" value="Cancelled"> <!-- INDICA NOVO ESTADO PRETENDIDO (CANCELLED) -->
-                            <button class="admin-button admin-button-small admin-button-danger" type="submit">Cancelar</button> <!-- BOTAO VERMELHO DE CANCELAMENTO -->
-                        </form>
+                        <!-- BOTAO REMOVER: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT), ENVIA O ID DO UTILIZADOR E O PAPEL PELO URL -->
+                          <a class="admin-button admin-button-small admin-button-danger"
+                             href="/admin/confirm.php?do=remove_role&amp;id=<?= (int) $selected['id'] ?>&amp;role=<?= e($role) ?>">Remover</a>
                     <?php endif; ?>
                 </td>
             </tr>

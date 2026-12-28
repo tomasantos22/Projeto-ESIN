@@ -198,13 +198,9 @@ require __DIR__ . '/../templates/admin_header.php';
                 <td class="admin-actions"> <!-- COLUNA DE ACOES -->
                     <a class="admin-button admin-button-small"
                        href="/admin/sessions.php?edit=<?= (int) $session['session_id'] ?>">Editar</a> <!-- BOTAO DE EDITAR -->
-                       <!-- APAGA VIA POST PARA DELETE SESSIONA, TOKEN CSRF, MANDA O ID ESCONDIDO POR POST PARA DELEET SESSION -->
-                    <form method="post" action="/admin/action_delete_session.php" class="admin-inline" 
-                          onsubmit="return confirm('Eliminar esta sessão apaga também as inscrições. Continuar?');">
-                        <?php csrfField(); ?>
-                        <input type="hidden" name="session_id" value="<?= (int) $session['session_id'] ?>">
-                        <button class="admin-button admin-button-small admin-button-danger" type="submit">Eliminar</button> <!-- BOTAO ELIMINAR-->
-                    </form>
+                       <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO , ENVIA O ID DA SESSAO PELO URL -->
+                    <a class="admin-button admin-button-small admin-button-danger"
+                      href="/admin/confirm.php?do=delete_session&amp;id=<?= (int) $session['session_id'] ?>">Eliminar</a>
                 </td>
             </tr>
         <?php endforeach; ?>

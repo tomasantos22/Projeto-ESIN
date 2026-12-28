@@ -99,14 +99,9 @@ require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE
                                 <button class="admin-button admin-button-small" type="submit">Concluir</button> <!-- BOTÃO DE SUBMISSÃO PARA CONCLUIR -->
                             </form>
                         <?php endif; ?>
-                        <!-- FORMULÁRIO POST PARA CANCELAR A CONSULTA COM CONFIRMAÇÃO NO BROWSER ANTES DE ENVIAR-->
-                        <form method="post" action="/nutritionist/action_consultation_status.php" class="admin-inline" 
-                              onsubmit="return confirm('Cancelar esta consulta?');">
-                            <?php csrfField(); ?> <!-- INSERE TOKEN CSRF -->
-                            <input type="hidden" name="consultation_id" value="<?= (int) $consultation['consultation_id'] ?>"> <!-- ENVIA O ID NUMÉRICO DA CONSULTA -->
-                            <input type="hidden" name="status" value="Cancelled"> <!-- INDICA O NOVO ESTADO PRETENDIDO (CANCELLED) -->
-                            <button class="admin-button admin-button-small admin-button-danger" type="submit">Cancelar</button> <!-- BOTÃO VERMELHO DE CANCELAMENTO -->
-                        </form>
+                        <!-- BOTAO REMOVER: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT), ENVIA O ID DO UTILIZADOR E O PAPEL PELO URL -->
+                             <a class="admin-button admin-button-small admin-button-danger"
+                                 href="/admin/confirm.php?do=remove_role&amp;id=<?= (int) $selected['id'] ?>&amp;role=<?= e($role) ?>">Remover</a>
                     <?php endif; ?>
                 </td>
             </tr>
