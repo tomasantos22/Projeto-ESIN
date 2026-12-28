@@ -105,9 +105,9 @@ require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE
                                 <button class="admin-button admin-button-small" type="submit">Concluir</button> <!-- BOTAO DE SUBMISSAO PARA CONCLUIR -->
                             </form>
                         <?php endif; ?>
-                        <!-- Botão Cancelar: abre a página de confirmação deste treino -->
-                        <a class="admin-button admin-button-small admin-button-danger"
-                        href="/trainer/confirm.php?do=cancel_training&amp;id=<?= (int) $training['personal_session_id'] ?>">Cancelar</a>
+                        <!-- BOTAO CANCELAR: LINK PARA A PAGINA DE CONFIRMACAO, ENVIA O ID DO TREINO PELO URL -->
+                             <a class="admin-button admin-button-small admin-button-danger"
+                                href="/trainer/confirm.php?id=<?= (int) $training['personal_session_id'] ?>">Cancelar</a>
                     <?php endif; ?>
                 </td>
             </tr>

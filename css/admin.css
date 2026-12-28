@@ -287,3 +287,12 @@
 .admin-section {
     margin-top: 35px;
 }
+
+/* Botao de eliminar quando e um link */
+.admin-main a.admin-button-danger {
+    color: #ffaaaa;
+}
+
+.admin-main a.admin-button-danger:hover {
+    color: var(--white);
+}

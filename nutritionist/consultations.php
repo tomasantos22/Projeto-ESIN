@@ -99,9 +99,9 @@ require __DIR__ . '/../templates/staff_header.php'; //INCLUI CABEÇALHO COMUM DE
                                 <button class="admin-button admin-button-small" type="submit">Concluir</button> <!-- BOTÃO DE SUBMISSÃO PARA CONCLUIR -->
                             </form>
                         <?php endif; ?>
-                        <!-- Botão Cancelar: abre a página de confirmação desta consulta -->
-                        <a class="admin-button admin-button-small admin-button-danger"
-                        href="/nutritionist/confirm.php?do=cancel_consultation&amp;id=<?= (int) $consultation['consultation_id'] ?>">Cancelar</a>
+                        <!-- BOTAO CANCELAR: LINK PARA A PAGINA DE CONFIRMACAO, ENVIA O ID DA CONSULTA PELO URL -->
+                             <a class="admin-button admin-button-small admin-button-danger"
+                                 href="/nutritionist/confirm.php?id=<?= (int) $consultation['consultation_id'] ?>">Cancelar</a>
                     <?php endif; ?>
                 </td>
             </tr>
