@@ -1,6 +1,8 @@
 <?php
   // Ação: marcar uma consulta de nutrição.
   // Funciona como o action_book_training.php, mas para as consultas.
+  // Recebe o formulário "Marcar consulta de nutrição" da página de marcações e volta lá com uma mensagem.
+  // As verificações são feitas por ordem: se uma falhar, nada é gravado.
 
   // ADAPTAÇÃO AO CÓDIGO: sessão, papéis, addMessage() e redirect()
   require_once('../includes/auth.php');
@@ -12,15 +14,16 @@
 
   $dbh = getDatabaseConnection(); // ADAPTAÇÃO AO CÓDIGO: ligação à base de dados
 
-  require_once('../database/nutritionist.php');
-  require_once('../database/personal_training.php');
-  require_once('../database/nutrition_consultation.php');
-  require_once('../database/schedule.php');
+  require_once('../database/nutritionist.php');           // getNutritionistById
+  require_once('../database/personal_training.php');      // countMemberPersonalOverlaps
+  require_once('../database/nutrition_consultation.php'); // countConsultationOverlaps, insertConsultation
+  require_once('../database/schedule.php');               // isValidBookingTime
 
   // O membro é sempre o utilizador com sessão iniciada (nunca um id enviado pelo formulário)
   $member_id = $_SESSION['user_id'];
 
   // Os quatro campos do formulário têm de ter chegado
+  // (o "required" do HTML pode ser contornado, por isso voltamos a verificar aqui no servidor)
   if (!isset($_POST['nutritionist']) || !isset($_POST['date']) || !isset($_POST['start_time']) || !isset($_POST['end_time'])) {
     addMessage('error', 'Preenche todos os campos.');
     redirect('/member/bookings.php');
@@ -61,13 +64,14 @@
       redirect('/member/bookings.php');
     }
 
-    // 4. Gravar a consulta
+    // 4. Gravar a consulta (fica com o estado 'Scheduled')
     insertConsultation($member_id, $nutritionist_id, $date, $start, $end);
   } catch (PDOException $e) {
     addMessage('error', 'Não foi possível marcar a consulta. Tente novamente.');
     redirect('/member/bookings.php');
   }
 
+  // Impacto no site: a consulta aparece em "As minhas próximas consultas" e no painel
   addMessage('success', 'Consulta marcada com sucesso!');
   redirect('/member/bookings.php');
 ?>

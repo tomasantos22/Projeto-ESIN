@@ -1,8 +1,12 @@
 <?php
   // Funções de acesso à tabela Nutrition_Consultation (consultas de nutrição).
+  // Uma consulta é uma marcação de um membro com um nutricionista, num dia e horário.
+  // Estado: 'Scheduled' (agendada), 'Completed' (concluída) ou 'Cancelled' (cancelada).
+  // As funções são iguais às de personal_training.php, mas para as consultas.
 
   // Devolve as próximas consultas agendadas do membro, com o nome do nutricionista.
   // O id da consulta (consultation_id) é preciso para o botão "Cancelar" da página de marcações.
+  // Usada em: dashboard.php ("Próximas consultas de nutrição") e bookings.php ("As minhas próximas consultas").
   function getUpcomingConsultationsByMember($member) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -23,6 +27,9 @@
 
   // Conta as consultas (não canceladas) que se sobrepõem a um horário,
   // do mesmo membro OU do mesmo nutricionista.
+  // Dois horários sobrepõem-se se um começa antes de o outro acabar e acaba depois de o outro começar.
+  // Usada em: action_book_consultation.php (regra da sobreposição, que era um trigger na Entrega 1).
+  // Impacto no site: um nutricionista nunca fica com duas consultas à mesma hora.
   function countConsultationOverlaps($member, $nutritionist, $date, $start, $end) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -41,6 +48,7 @@
 
   // Conta as consultas (não canceladas) do membro que se sobrepõem a um horário.
   // Usada ao marcar um treino: o membro não pode estar numa consulta à mesma hora.
+  // Usada em: action_book_training.php.
   function countMemberConsultationOverlaps($member, $date, $start, $end) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -58,6 +66,8 @@
   }
 
   // Cria uma consulta nova, agendada
+  // Usada em: action_book_consultation.php, depois de todas as verificações.
+  // Impacto no site: a consulta aparece no painel e em "As minhas próximas consultas".
   function insertConsultation($member, $nutritionist, $date, $start, $end) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -70,6 +80,7 @@
 
   // Devolve uma consulta do membro que ainda pode ser cancelada (agendada e de hoje em diante),
   // ou false se não existir, não for deste membro ou já tiver passado.
+  // Usada em: action_cancel_consultation.php (ninguém cancela a consulta de outra pessoa).
   function getUpcomingConsultation($consultation, $member) {
     global $dbh;
     $stmt = $dbh->prepare(
@@ -85,6 +96,8 @@
   }
 
   // Cancela uma consulta (a linha fica guardada, só muda o estado)
+  // Usada em: action_cancel_consultation.php.
+  // Impacto no site: a consulta sai das tabelas e o horário fica livre.
   function cancelConsultation($consultation) {
     global $dbh;
     $stmt = $dbh->prepare(

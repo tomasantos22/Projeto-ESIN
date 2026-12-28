@@ -3,6 +3,8 @@
   // Recebe o formulário (POST) da página de marcações, faz as verificações,
   // grava na base de dados e volta à página de marcações com uma mensagem.
   // Segue o modelo do action_add_to_cart.php do exemplo web_security_sql_xss_csrf.
+  // Não mostra HTML. As verificações são feitas por ordem: se uma falhar, o membro volta logo
+  // à página de marcações com a mensagem de erro e nada é gravado.
 
   // ADAPTAÇÃO AO CÓDIGO: sessão, papéis, addMessage() e redirect()
   require_once('../includes/auth.php');
@@ -14,15 +16,16 @@
 
   $dbh = getDatabaseConnection(); // ADAPTAÇÃO AO CÓDIGO: ligação à base de dados
 
-  require_once('../database/trainer.php');
-  require_once('../database/personal_training.php');
-  require_once('../database/nutrition_consultation.php');
-  require_once('../database/schedule.php');
+  require_once('../database/trainer.php');                // getTrainerById
+  require_once('../database/personal_training.php');      // countPersonalOverlaps, insertPersonalSession
+  require_once('../database/nutrition_consultation.php'); // countMemberConsultationOverlaps
+  require_once('../database/schedule.php');               // isValidBookingTime
 
   // O membro é sempre o utilizador com sessão iniciada (nunca um id enviado pelo formulário)
   $member_id = $_SESSION['user_id'];
 
   // Os quatro campos do formulário têm de ter chegado
+  // (o "required" do HTML pode ser contornado, por isso voltamos a verificar aqui no servidor)
   if (!isset($_POST['trainer']) || !isset($_POST['date']) || !isset($_POST['start_time']) || !isset($_POST['end_time'])) {
     addMessage('error', 'Preenche todos os campos.');
     redirect('/member/bookings.php');
@@ -41,6 +44,7 @@
 
   try {
     // 1. O treinador escolhido tem de existir
+    //    (alguém pode mudar o valor da lista à mão e enviar um id que não é de um treinador)
     if (getTrainerById($trainer_id) == false) {
       addMessage('error', 'Treinador inválido.');
       redirect('/member/bookings.php');
@@ -64,13 +68,14 @@
       redirect('/member/bookings.php');
     }
 
-    // 4. Gravar o treino
+    // 4. Gravar o treino (fica com o estado 'Scheduled')
     insertPersonalSession($member_id, $trainer_id, $date, $start, $end);
   } catch (PDOException $e) {
     addMessage('error', 'Não foi possível marcar o treino. Tente novamente.');
     redirect('/member/bookings.php');
   }
 
+  // Impacto no site: o treino aparece em "Os meus próximos treinos" e no painel
   addMessage('success', 'Treino marcado com sucesso!');
   redirect('/member/bookings.php');
 ?>

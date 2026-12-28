@@ -1,6 +1,11 @@
 <?php
   // Página das marcações: o membro marca treinos pessoais e consultas de nutrição
   // e vê (e pode cancelar) os que já tem marcados.
+  // Chega-se aqui pelo botão "Treinos e consultas" do painel e pelas ligações "Marcar ..." das
+  // páginas dos treinadores e dos nutricionistas. Tem quatro formulários, cada um com a sua ação:
+  //   marcar treino -> action_book_training.php      marcar consulta -> action_book_consultation.php
+  //   cancelar treino -> action_cancel_training.php  cancelar consulta -> action_cancel_consultation.php
+  // Todas as ações voltam a esta página com uma mensagem de sucesso ou de erro.
 
   // ADAPTAÇÃO AO CÓDIGO: o auth.php inicia a sessão e dá acesso às funções do colega
   require_once('../includes/auth.php');
@@ -13,11 +18,12 @@
   // ADAPTAÇÃO AO CÓDIGO: ligação criada pelo db.php, guardada em $dbh para as funções de database/
   $dbh = getDatabaseConnection();
 
-  require_once('../database/trainer.php');
-  require_once('../database/nutritionist.php');
-  require_once('../database/personal_training.php');
-  require_once('../database/nutrition_consultation.php');
+  require_once('../database/trainer.php');                // getAllTrainers
+  require_once('../database/nutritionist.php');           // getAllNutritionists
+  require_once('../database/personal_training.php');      // getUpcomingPersonalSessionsByMember
+  require_once('../database/nutrition_consultation.php'); // getUpcomingConsultationsByMember
 
+  // Id do membro com sessão iniciada: só aparecem as marcações dele
   $member_id = $_SESSION['user_id'];
 
   $error_msg = null;
@@ -56,9 +62,11 @@
   <!-- Formulário para marcar um treino pessoal (POST com token CSRF, porque grava dados) -->
   <section class="member-section">
     <h2>Marcar treino pessoal</h2>
+    <!-- member-form (CSS): um campo por linha, com a label por cima -->
     <form class="member-form" action="action_book_training.php" method="post">
-      <?php csrfField(); ?>
+      <?php csrfField(); //campo escondido com o token CSRF?>
       <div>
+        <!-- O "for" da label liga-a ao campo com o mesmo id: clicar no texto seleciona o campo -->
         <label for="trainer">Treinador</label>
         <select id="trainer" name="trainer" required>
           <?php foreach ($trainers as $trainer) { //Uma opção por treinador: o valor enviado é o id?>
@@ -67,9 +75,13 @@
         </select>
       </div>
       <div>
+        <!-- type="date" mostra um calendário e envia a data no formato AAAA-MM-DD;
+             required impede enviar o formulário vazio (a ação volta a verificar tudo) -->
         <label for="training_date">Data</label>
         <input type="date" id="training_date" name="date" required>
       </div>
+      <!-- type="time" envia a hora no formato HH:MM -->
+
       <div>
         <label for="training_start">Hora de início</label>
         <input type="time" id="training_start" name="start_time" required>
@@ -86,11 +98,11 @@
   <section class="member-section">
     <h2>Marcar consulta de nutrição</h2>
     <form class="member-form" action="action_book_consultation.php" method="post">
-      <?php csrfField(); ?>
+      <?php csrfField(); //campo escondido com o token CSRF?>
       <div>
         <label for="nutritionist">Nutricionista</label>
         <select id="nutritionist" name="nutritionist" required>
-          <?php foreach ($nutritionists as $nutritionist) { ?>
+          <?php foreach ($nutritionists as $nutritionist) { //Uma opção por nutricionista: o valor enviado é o id?>
             <option value="<?php echo e($nutritionist['id']) ?>"><?php echo e($nutritionist['name']) ?> (<?php echo e($nutritionist['specialization']) ?>)</option>
           <?php } ?>
         </select>
@@ -124,12 +136,13 @@
           <th>Hora</th>
           <th></th>
         </tr>
-        <?php foreach ($personal_sessions as $row) { ?>
+        <?php foreach ($personal_sessions as $row) { //Uma linha por treino?>
           <tr>
             <td><?php echo e($row['trainer_name']) ?></td>
             <td><?php echo e($row['date']) ?></td>
             <td><?php echo e($row['start_time']) ?> - <?php echo e($row['end_time']) ?></td>
             <td>
+              <!-- Cancelar muda dados: formulário POST com token CSRF e o id do treino escondido -->
               <form action="action_cancel_training.php" method="post">
                 <?php csrfField(); ?>
                 <input type="hidden" name="session_id" value="<?php echo e($row['personal_session_id']) ?>">
@@ -155,12 +168,13 @@
           <th>Hora</th>
           <th></th>
         </tr>
-        <?php foreach ($consultations as $row) { ?>
+        <?php foreach ($consultations as $row) { //Uma linha por consulta?>
           <tr>
             <td><?php echo e($row['nutritionist_name']) ?></td>
             <td><?php echo e($row['date']) ?></td>
             <td><?php echo e($row['start_time']) ?> - <?php echo e($row['end_time']) ?></td>
             <td>
+              <!-- Igual ao cancelar treino, mas envia o id da consulta para action_cancel_consultation.php -->
               <form action="action_cancel_consultation.php" method="post">
                 <?php csrfField(); ?>
                 <input type="hidden" name="consultation_id" value="<?php echo e($row['consultation_id']) ?>">
@@ -173,7 +187,7 @@
     <?php } ?>
   </section>
 
-<?php } ?>
+<?php } //Fecha o "else" do erro?>
 
 <?php
   // ADAPTAÇÃO AO CÓDIGO: o footer.php fecha a página aberta no header.php

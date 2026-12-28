@@ -1,6 +1,8 @@
 <?php
   // Página dos equipamentos: mostra todos os equipamentos do ginásio,
   // o tipo de cada um e se está disponível, em uso ou em manutenção.
+  // Chega-se aqui pelo botão "Equipamentos" do painel. O membro só consulta:
+  // quem muda o estado dos equipamentos é a administração. Por isso não há formulários nem token CSRF.
 
   // ADAPTAÇÃO AO CÓDIGO: o auth.php inicia a sessão e dá acesso às funções do colega
   require_once('../includes/auth.php');
@@ -11,7 +13,7 @@
   // ADAPTAÇÃO AO CÓDIGO: ligação criada pelo db.php, guardada em $dbh para as funções de database/
   $dbh = getDatabaseConnection();
 
-  require_once('../database/equipment.php');
+  require_once('../database/equipment.php'); // getAllEquipment
 
   $error_msg = null;
   try {
@@ -56,9 +58,9 @@
             // Disponível fica a verde, em manutenção fica a vermelho.
             if ($item['availability'] == 'Available') {
           ?>
-            <span class="member-ok">Disponível</span>
+            <span class="member-ok">Disponível</span> <!-- member-ok (CSS): verde e a negrito -->
           <?php } else if ($item['availability'] == 'Maintenance') { ?>
-            <span class="member-full">Em manutenção</span>
+            <span class="member-full">Em manutenção</span> <!-- member-full (CSS): vermelho e a negrito -->
           <?php } else { //O único outro estado possível é 'In use'?>
             Em uso
           <?php } ?>
@@ -67,7 +69,7 @@
     <?php } ?>
   </table>
 
-<?php } ?>
+<?php } //Fecha o "else" do erro?>
 
 <?php
   // ADAPTAÇÃO AO CÓDIGO: o footer.php fecha a página aberta no header.php

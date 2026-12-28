@@ -8,7 +8,7 @@ O projeto foi desenvolvido por três membros (Grupo A7), com a seguinte divisão
 - Criação e estruturação da base de dados SQLite.
 - Implementação da ligação PHP à base de dados através de PDO.
 - Implementação do registo, login e logout.
-- Implementação da gestão de passwords com "password_hash()" e "password_verify()".
+- Implementação da gestão de passwords com `password_hash()` e `password_verify()`.
 - Implementação do controlo de sessões e permissões.
 - Desenvolvimento dos componentes comuns do website: header, footer e navegação.
 - Implementação de funções de validação e regras de integridade.
