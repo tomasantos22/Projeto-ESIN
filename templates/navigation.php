@@ -17,24 +17,19 @@
             <?php if (isLoggedIn()): ?>
 
                 <?php if (currentUserHasRole('admin')): ?>
-                    <a href="/admin/dashboard.php" class="btn-outline">
-                        Conta
-                    </a>
+                    <a href="/admin/dashboard.php" class="btn-outline">Admin</a>
+                <?php endif; ?>
 
-                <?php elseif (currentUserHasRole('trainer')): ?>
-                    <a href="/trainer/dashboard.php" class="btn-outline">
-                        Conta
-                    </a>
+                <?php if (currentUserHasRole('trainer')): ?>
+                    <a href="/trainer/dashboard.php" class="btn-outline">Treinador</a>
+                <?php endif; ?>
 
-                <?php elseif (currentUserHasRole('nutritionist')): ?>
-                    <a href="/nutritionist/dashboard.php" class="btn-outline">
-                        Conta
-                    </a>
+                <?php if (currentUserHasRole('nutritionist')): ?>
+                    <a href="/nutritionist/dashboard.php" class="btn-outline">Nutricionista</a>
+                <?php endif; ?>
 
-                <?php elseif (currentUserHasRole('member')): ?>
-                    <a href="/member/dashboard.php" class="btn-outline">
-                        Conta
-                    </a>
+                <?php if (currentUserHasRole('member')): ?>
+                    <a href="/member/dashboard.php" class="btn-outline">Membro</a>
                 <?php endif; ?>
 
                 <form method="POST" action="/logout.php">
