@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
     // Verifica se o nome está vazio ou se excede 100 caracteres
     // || operador lógico "ou"
     if ($name === '' || strlen($name) > 100) {
-        $errors[] = 'Porfavor, introduza um nome válido.';
+        $errors[] = 'Por favor, introduza um nome válido.';
     }
 
     // Verifica se o email tem um formato reconhecido como válido e se não excede 254 caracteres
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         strlen($email) > 254
     ) {
-        $errors[] = 'Porfavor, introduza um email válido.';
+        $errors[] = 'Por favor, introduza um email válido.';
     }
 
     // Verifica se o número de telefone não excede 30 caracteres

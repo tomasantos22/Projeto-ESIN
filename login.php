@@ -28,16 +28,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     verifyCsrf(); // Verifica se o token CSRF enviado pelo formulário é válido
 
-    $email = strtolower(trim($_POST['email'] ?? '')); // Recolher o email introduzido no formulário
-    $password = $_POST['password'] ?? ''; // Recolher a palavra-passe introduzida no formulário
+    // Recolher o email introduzido no formulário
+    // ?? serve para dar um valor de reserva caso o da esquerda não exista (ou seja null)
+    $email = $_POST['email'] ?? ''; // Usa o email enviado pelo formulário; se não existir, usa texto vazio
+
+    if (is_string($email)) {
+        $email = strtolower(trim($email)); // Remove espaços e passa para minúsculas
+    } else {
+        $email = ''; // Não é texto: fica vazio
+    }
+
+    // Recolher a palavra-passe introduzida no formulário
+    $password = $_POST['password'] ?? '';
+
+    if (!is_string($password)) {
+        $password = ''; // Não é texto: fica vazia
+    }
 
     if (
         !filter_var($email, FILTER_VALIDATE_EMAIL) || // Verifica se o email tem um formato válido
-        !is_string($password) || // Verifica se a palavra-passe é uma string
         $password === '' // Verifica se a palavra-passe está vazia
     ) {
-        $error = '.';
+        $error = 'Email ou palavra-passe inválidos.';
     } else {
+
         $userId = checkCredentials($email, $password); // Verifica se as credenciais do utilizador são válidas (estão na base de dados) e retorna o ID do utilizador se forem válidas, caso contrário retorna null
 
         if ($userId !== null) { //Verifica se o ID do utilizador não é nulo, ou seja, se as credenciais são válidas
@@ -81,10 +95,7 @@ if ($error !== ''): ?>
 
 <h1>Iniciar sessão</h1>
 
-<!-- Início do formulário HTML, através do método POST, 
-os dados do formulário serão enviados para a página register.php -->
-<!-- value guarda o valor do nome introduzido pelo utilizador no formulário,
-para que se mantenha preenchido caso haja erros -->
+<?php // Os dados são enviados por POST para login.php; o value mantém o email preenchido em caso de erro ?>
 
 <form method="POST" action="/login.php">
 

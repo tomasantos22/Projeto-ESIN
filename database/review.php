@@ -127,7 +127,7 @@
   }
 
   // ---------- TREINOS PESSOAIS ----------
-  // (regra acrescentada pelo colega no constrains.php: o treino tem de ser do membro e estar concluído)
+  // O treino tem de ser do membro e estar concluído
   // Estas funções fazem o mesmo que as das aulas, mas para os treinos. A diferença no site é que a média
   // e os comentários aparecem no cartão do TREINADOR (um treinador tem vários treinos avaliados).
 
@@ -232,7 +232,7 @@
   }
 
   // ---------- CONSULTAS DE NUTRIÇÃO ----------
-  // (regra acrescentada pelo colega no constrains.php: a consulta tem de ser do membro e estar concluída)
+  // A consulta tem de ser do membro e estar concluída
   // Iguais às dos treinos, mas para as consultas: a média e os comentários aparecem no cartão do NUTRICIONISTA.
 
   // Devolve as consultas concluídas do membro, com o nome do nutricionista

@@ -58,6 +58,15 @@ A estrutura principal do projeto está organizada da seguinte forma:
 - `register.php` - página de registo.
 - `logout.php` - processo de encerramento da sessão.
 
+## Utilizadores de teste
+
+Todos os utilizadores de teste têm a palavra-passe: password
+
+- Administrador: ana.ribeiro@gym.pt
+- Treinador: diogo.ferreira@gym.pt
+- Nutricionista: eva.martins@gym.pt
+- Membro: goncalo.almeida@gym.pt
+
 ## Como Executar o Website
 
 ### Passo 1 – Extrair o projeto

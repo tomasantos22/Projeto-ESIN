@@ -67,8 +67,7 @@
 
     } else if (isset($_POST['personal_session_id'])) {
       // ---------- AVALIAR UM TREINO PESSOAL ----------
-      // ADAPTAÇÃO AO CÓDIGO: regra acrescentada pelo colega (validateReviewRequiresPersonalTraining
-      // no constrains.php), feita aqui com COUNT em vez de EXISTS, que não foi dado nas aulas.
+      // Só pode avaliar um treino pessoal seu e já concluído
       $session_id = $_POST['personal_session_id'];
 
       // 1. O treino tem de ser deste membro e estar concluído
@@ -86,8 +85,7 @@
 
     } else if (isset($_POST['consultation_id'])) {
       // ---------- AVALIAR UMA CONSULTA ----------
-      // ADAPTAÇÃO AO CÓDIGO: regra acrescentada pelo colega (validateReviewRequiresConsultation
-      // no constrains.php), feita aqui com COUNT em vez de EXISTS, que não foi dado nas aulas.
+      // Só pode avaliar uma consulta sua e já concluída
       $consultation_id = $_POST['consultation_id'];
 
       // 1. A consulta tem de ser deste membro e estar concluída
