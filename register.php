@@ -43,9 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Verificar se o formulário foi s
         $errors[] = 'Por favor, introduza um email válido.';
     }
 
-    // Verifica se o número de telefone não excede 30 caracteres
-    if (strlen($phone) > 30) {
-        $errors[] = 'O número de telefone é muito longo.';
+    // O telefone é opcional; só aceita algarismos, espaços e "+" (máximo 30 caracteres)
+    // preg_match() verifica se o texto segue um padrão em que ^ é o início, $ o fim e * permite zero ou mais caracteres
+    if (!preg_match('/^[0-9 +]*$/', $phone) || strlen($phone) > 30) {
+        $errors[] = 'O número de telefone é inválido.';
     }
 
     // Verifica se a palavra-passe tem pelo menos 8 caracteres
