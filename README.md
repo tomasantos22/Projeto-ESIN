@@ -62,10 +62,10 @@ A estrutura principal do projeto está organizada da seguinte forma:
 
 Todos os utilizadores de teste têm a palavra-passe: password
 
-Administrador: ana.ribeiro@gym.pt
-Treinador: diogo.ferreira@gym.pt
-Nutricionista: eva.martins@gym.pt
-Membro: goncalo.almeida@gym.pt
+- Administrador: ana.ribeiro@gym.pt
+- Treinador: diogo.ferreira@gym.pt
+- Nutricionista: eva.martins@gym.pt
+- Membro: goncalo.almeida@gym.pt
 
 ## Como Executar o Website
 
