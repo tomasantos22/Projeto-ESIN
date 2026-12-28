@@ -112,7 +112,7 @@ require __DIR__ . '/../templates/admin_header.php';
                     <a class="admin-button admin-button-small" 
                        href="/admin/classes.php?edit=<?= (int) $class['class_id'] ?>">Editar</a> <!-- BOTAO EDITAR: LINK GET QUE RECARREGA ESTA MESMA PAGINA COM EDIT=ID -->
 
-                     <!--  BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT) --> 
+                     <!--  BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO --> 
                     <a class="admin-button admin-button-small admin-button-danger"
    href="/admin/confirm.php?do=delete_class&amp;id=<?= (int) $class['class_id'] ?>">Eliminar</a>
                 </td>
