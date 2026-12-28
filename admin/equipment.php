@@ -144,7 +144,7 @@ require __DIR__ . '/../templates/admin_header.php';
                 <td class="admin-actions"> <!-- COLUNA DE AÇOES --> 
                     <a class="admin-button admin-button-small" 
                        href="/admin/equipment.php?edit=<?= (int) $item['equipment_id'] ?>">Editar</a> <!-- BOTAO EDITAR, ENTRA EM MODO EDICAO E CRIA FORMULARIO POST PARA ELIMINAR COM CONFIRMACAO -->
-                    <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT), ENVIA O ID DO EQUIPAMENTO PELO URL -->
+                    <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO , ENVIA O ID DO EQUIPAMENTO PELO URL -->
                     <a class="admin-button admin-button-small admin-button-danger"
                        href="/admin/confirm.php?do=delete_equipment&amp;id=<?= (int) $item['equipment_id'] ?>">Eliminar</a>
                 </td>

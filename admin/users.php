@@ -151,7 +151,7 @@ require __DIR__ . '/../templates/admin_header.php';
                     <?php if ((int) $user['id'] === $myId): ?> <!-- SE FOR NA PROPRIA CONTA MOSTRA O BOTAO DESATIVADO (DISABLE) -->
                         <!--  Um admin não pode eliminar a própria conta--> 
                         <button class="admin-button admin-button-small admin-button-danger" type="button" disabled>Eliminar</button>
-                    <?php else: ?> <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO (SEM JAVASCRIPT), ENVIA O ID DO UTILIZADOR PELO URL -->
+                    <?php else: ?> <!-- BOTAO ELIMINAR: LINK PARA A PAGINA DE CONFIRMACAO, ENVIA O ID DO UTILIZADOR PELO URL -->
                         <a class="admin-button admin-button-small admin-button-danger"
                           href="/admin/confirm.php?do=delete_user&amp;id=<?= (int) $user['id'] ?>">Eliminar</a>
                     <?php endif; ?>
